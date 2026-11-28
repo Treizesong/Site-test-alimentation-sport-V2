@@ -276,6 +276,53 @@
     }
     .btn:hover { background: color-mix(in srgb, var(--accent) 88%, #000); }
     .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .btn:disabled { opacity: 0.6; cursor: progress; }
+
+    /* Adaptation par Claude */
+    .ia-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+      gap: 24px;
+      align-items: start;
+    }
+    .ia-saisie, .ia-sortie, .ia-resultat { display: grid; gap: 14px; }
+    textarea {
+      width: 100%;
+      min-height: 110px;
+      resize: vertical;
+      font: inherit;
+      color: inherit;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+    }
+    .ia-statut { font-size: 0.9rem; color: var(--muted); }
+    .ia-statut:empty { display: none; }
+    .ia-statut.erreur { color: var(--danger); font-weight: 600; }
+    .ia-vide {
+      border: 1px dashed var(--line);
+      border-radius: 12px;
+      padding: 28px 20px;
+      color: var(--muted);
+      text-align: center;
+    }
+    .ia-titre { font-size: 1.25rem; letter-spacing: -0.01em; }
+    .ia-alerte {
+      border-left: 3px solid var(--energy);
+      background: color-mix(in srgb, var(--energy) 8%, var(--surface));
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: 0.92rem;
+    }
+    .ia-perime { color: var(--energy); font-weight: 600; font-size: 0.88rem; }
+    .ia h4 { font-family: var(--font-display); font-size: 0.95rem; margin: 0 0 8px; }
+    .ia-texte { white-space: pre-wrap; }
 
     /* Résultats du calculateur */
     .results { display: grid; gap: 22px; position: sticky; top: 20px; }
@@ -494,7 +541,7 @@
     }
 
     @media (max-width: 860px) {
-      .layout { grid-template-columns: 1fr; }
+      .layout, .ia-grid { grid-template-columns: 1fr; }
       .results { position: static; }
     }
     @media (max-width: 560px) {
@@ -525,7 +572,7 @@
          ===================================================== -->
     <div class="view" id="vue-calculateur">
       <div class="intro">
-        <h1>Calculez votre dépense énergétique quotidienne</h1>
+        <h1>Calculez votre dépense énergétique</h1>
         <p class="lede">Estimez l’énergie que votre corps dépense chaque jour, puis l’apport calorique qui correspond à votre objectif.</p>
       </div>
 
@@ -852,6 +899,31 @@
           <div class="nutri" id="reco-nutri"></div>
         </section>
       </div>
+
+      <!-- ADAPTATION PAR CLAUDE : la page envoie la demande à /api/programme (fonction serveur Vercel) -->
+      <section class="panel ia" id="ia" aria-labelledby="ia-titre-section">
+        <div class="ia-grid">
+          <div class="ia-saisie">
+            <div class="panel-head">
+              <p class="res-label">Avec l’API Claude</p>
+              <h2 id="ia-titre-section">Adaptez ce programme à vos contraintes</h2>
+              <p class="hint">Décrivez ce que le questionnaire ne couvre pas&nbsp;: une douleur, des horaires, un sport que vous pratiquez déjà. Claude ajuste le programme recommandé ci-dessus.</p>
+            </div>
+            <div class="field">
+              <label for="ia-contraintes">Vos contraintes</label>
+              <textarea id="ia-contraintes" maxlength="500" rows="4" placeholder="Ex. : genou fragile, pas plus de 40 minutes le matin, je fais déjà du vélo le dimanche"></textarea>
+              <p class="hint"><span id="ia-compteur">0</span>/500 caractères. Ce texte et vos réponses au questionnaire sont envoyés à Claude (Anthropic) pour générer la réponse. Votre âge et votre poids ne sont pas transmis.</p>
+            </div>
+            <button type="button" class="btn" id="ia-bouton">Adapter mon programme</button>
+            <p class="ia-statut" id="ia-statut" role="status"></p>
+          </div>
+          <div class="ia-sortie" aria-live="polite">
+            <p class="ia-perime" id="ia-perime" hidden>Vos critères ont changé depuis cette adaptation&nbsp;: relancez-la.</p>
+            <div class="ia-vide" id="ia-vide">La réponse de Claude s’affichera ici.</div>
+            <div class="ia-resultat" id="ia-resultat" hidden></div>
+          </div>
+        </div>
+      </section>
 
       <section class="catalogue" aria-labelledby="cat-titre">
         <h2 id="cat-titre">Les autres programmes</h2>
@@ -1368,11 +1440,131 @@
         afficherNutrition();
 
         $("autres").innerHTML = classement.slice(1).map(carteHTML).join("");
+
+        // Une adaptation affichée ne correspond plus aux nouveaux critères
+        etat.programme = p;
+        if (!$("ia-resultat").hidden) $("ia-perime").hidden = false;
       }
 
 
       /* =====================================================
-         4. DÉMARRAGE ET ÉVÉNEMENTS
+         4. ADAPTATION PAR CLAUDE
+         La page n'appelle jamais Claude directement : elle envoie la demande
+         à la fonction serveur /api/programme (fichier api/programme.js),
+         qui détient la clé API et appelle Claude.
+         ===================================================== */
+      const API_PROGRAMME = "/api/programme";
+      const HORS_LIGNE = "La personnalisation par Claude ne fonctionne que sur le site en ligne (Vercel), pas dans l’aperçu.";
+
+      // Le texte lisible d'un choix coché (« Salle de sport » plutôt que « salle »)
+      function texteChoix(input) {
+        const titre = input.closest(".choice")?.querySelector(".choice-title");
+        if (titre) return titre.textContent;
+        const lie = formProg.querySelector('label[for="' + input.id + '"]');
+        if (lie) return lie.textContent;
+        return input.closest(".pick")?.querySelector("span")?.textContent || input.value;
+      }
+
+      function criteresLisibles() {
+        const un = (name) => {
+          const coche = formProg.querySelector('input[name="' + name + '"]:checked');
+          return coche ? texteChoix(coche) : "";
+        };
+        return {
+          objectif: un("objectif"),
+          muscle: un("muscle"),
+          activites: [...formProg.querySelectorAll('input[name="pref"]:checked')].map(texteChoix),
+          seances: un("seances"),
+          duree: un("duree"),
+          niveau: un("niveau"),
+          materiel: un("materiel")
+        };
+      }
+
+      function statutIA(message, erreur) {
+        const s = $("ia-statut");
+        s.textContent = message;
+        s.className = "ia-statut" + (erreur ? " erreur" : "");
+      }
+
+      // Affiche la réponse avec textContent uniquement : aucun HTML venu de l'IA n'est interprété
+      function afficherAdaptation(data) {
+        const zone = $("ia-resultat");
+        zone.replaceChildren();
+        const ajoute = (parent, tag, classe, texte) => {
+          const el = document.createElement(tag);
+          if (classe) el.className = classe;
+          if (texte) el.textContent = texte;
+          parent.appendChild(el);
+          return el;
+        };
+        const r = data.programme;
+        if (r) {
+          ajoute(zone, "p", "res-label", "Programme adapté par Claude");
+          ajoute(zone, "h3", "ia-titre", r.titre);
+          if (r.resume) ajoute(zone, "p", "reco-resume", r.resume);
+          if (r.alerte) ajoute(zone, "p", "ia-alerte", r.alerte);
+          const bloc = ajoute(zone, "div");
+          ajoute(bloc, "h4", "", "Votre semaine adaptée");
+          const ol = ajoute(bloc, "ol", "semaine");
+          r.semaine.forEach((s) => {
+            const li = ajoute(ol, "li");
+            ajoute(li, "b", "", s.titre);
+            ajoute(li, "span", "", s.contenu);
+          });
+          if (r.conseils.length) {
+            const bloc2 = ajoute(zone, "div");
+            ajoute(bloc2, "h4", "", "Conseils");
+            const ul = ajoute(bloc2, "ul", "checks");
+            r.conseils.forEach((c) => ajoute(ul, "li", "", c));
+          }
+        } else {
+          ajoute(zone, "p", "ia-texte", data.texte || "Claude n’a pas renvoyé de réponse.");
+        }
+        ajoute(zone, "p", "note", "Généré par Claude (" + (data.modele || "modèle inconnu") + "). Vérifiez-le avant de vous lancer : il ne remplace pas l’avis d’un professionnel.");
+        zone.hidden = false;
+        $("ia-vide").hidden = true;
+        $("ia-perime").hidden = true;
+      }
+
+      async function adapter() {
+        const contraintes = $("ia-contraintes").value.trim();
+        if (!contraintes) {
+          statutIA("Décrivez au moins une contrainte avant de lancer l’adaptation.", true);
+          return;
+        }
+        const bouton = $("ia-bouton");
+        const p = etat.programme;
+        bouton.disabled = true;
+        bouton.textContent = "Claude adapte votre programme…";
+        statutIA("Quelques secondes de patience.", false);
+        try {
+          const reponse = await fetch(API_PROGRAMME, {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({
+              criteres: criteresLisibles(),
+              programme: { nom: p.nom, resume: p.resume, semaine: p.semaine },
+              contraintes
+            })
+          });
+          let data = null;
+          try { data = await reponse.json(); } catch (e) { data = null; }
+          if (!data || reponse.status === 404) throw new Error(HORS_LIGNE);
+          if (!reponse.ok) throw new Error(data.error || "Erreur " + reponse.status + ".");
+          afficherAdaptation(data);
+          statutIA("", false);
+        } catch (e) {
+          statutIA(e instanceof TypeError ? HORS_LIGNE : e.message, true);
+        } finally {
+          bouton.disabled = false;
+          bouton.textContent = "Adapter mon programme";
+        }
+      }
+
+
+      /* =====================================================
+         5. DÉMARRAGE ET ÉVÉNEMENTS
          ===================================================== */
       formCalc.addEventListener("input", calculer);
       formCalc.addEventListener("change", calculer);
@@ -1387,6 +1579,11 @@
 
       formProg.addEventListener("change", recommander);
       formProg.addEventListener("submit", (e) => e.preventDefault());
+
+      $("ia-bouton").addEventListener("click", adapter);
+      $("ia-contraintes").addEventListener("input", (e) => {
+        $("ia-compteur").textContent = e.target.value.length;
+      });
 
       window.addEventListener("hashchange", afficherVue);
 
