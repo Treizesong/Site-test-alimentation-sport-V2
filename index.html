@@ -932,6 +932,26 @@
     .cta { transition: border-color 0.2s, transform 0.2s; }
     .cta:hover { transform: translateY(-2px); }
     .cta .fleche { transition: transform 0.2s; }
+    .cta-final {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 26px 28px;
+      border-radius: 20px;
+      background: var(--accent);
+      color: var(--on-accent);
+      text-decoration: none;
+      box-shadow: 0 18px 36px -20px color-mix(in srgb, var(--accent) 80%, transparent);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .cta-final > span:nth-child(2) { flex: 1; display: grid; gap: 4px; }
+    .cta-final small { font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.85; }
+    .cta-final b { font-family: var(--font-display); font-size: clamp(1.3rem, 1rem + 1.2vw, 1.75rem); line-height: 1.2; letter-spacing: -0.01em; }
+    .cta-final .etape { width: 2.4em; height: 2.4em; font-size: 1rem; margin: 0; background: var(--on-accent); color: var(--accent); }
+    .cta-final .fleche { font-size: 2rem; font-weight: 700; transition: transform 0.2s; }
+    .cta-final:hover { transform: translateY(-3px); box-shadow: 0 24px 40px -20px color-mix(in srgb, var(--accent) 90%, transparent); }
+    .cta-final:hover .fleche { transform: translateX(6px); }
+    .cta-final:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
     .cta:hover .fleche { transform: translateX(5px); }
     .prog-card { transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s; }
     .prog-card:hover {
@@ -994,7 +1014,7 @@
           <h1>Calculez votre dépense énergétique</h1>
           <p class="lede">Estimez l’énergie que votre corps dépense chaque jour, puis l’apport calorique qui correspond à votre objectif.</p>
           <ul class="hero-tags">
-            <li>3 formules reconnues</li>
+            <li>Formule Mifflin-St Jeor</li>
             <li>Perte, maintien ou prise de masse</li>
             <li>Résultat instantané</li>
           </ul>
@@ -1110,32 +1130,6 @@
             </div>
           </fieldset>
 
-          <fieldset>
-            <legend>Formule du métabolisme de base</legend>
-            <div class="choices">
-              <label class="choice">
-                <input type="radio" name="formule" id="f-mifflin" value="mifflin" checked>
-                <span><span class="choice-title">Mifflin-St Jeor</span><span class="choice-desc">Recommandée pour la plupart des adultes</span></span>
-                <span class="choice-side" id="bmr-mifflin">1&#8239;718 kcal</span>
-              </label>
-              <label class="choice">
-                <input type="radio" name="formule" id="f-harris" value="harris">
-                <span><span class="choice-title">Harris-Benedict révisée</span><span class="choice-desc">La formule historique, révisée en 1984</span></span>
-                <span class="choice-side" id="bmr-harris">1&#8239;777 kcal</span>
-              </label>
-              <label class="choice">
-                <input type="radio" name="formule" id="f-katch" value="katch" disabled>
-                <span><span class="choice-title">Katch-McArdle</span><span class="choice-desc">Pour qui connaît sa masse grasse</span></span>
-                <span class="choice-side" id="bmr-katch">masse grasse requise</span>
-              </label>
-            </div>
-            <div class="field">
-              <label for="mg">Masse grasse (facultatif)</label>
-              <div class="input"><input id="mg" name="mg" type="number" inputmode="decimal" min="3" max="60" step="0.1" placeholder="ex. 18"><span>%</span></div>
-              <p class="hint">Mesurée par impédancemètre ou pince à plis. Elle active la formule Katch-McArdle.</p>
-            </div>
-          </fieldset>
-
           <button type="submit" class="btn" id="calculer">Calculer</button>
         </form>
 
@@ -1183,11 +1177,6 @@
               </div>
             </div>
 
-            <a class="cta" href="#programme">
-              <span><small>Étape suivante</small><b>Trouvez le programme sportif adapté à votre objectif</b></span>
-              <span class="fleche" aria-hidden="true">→</span>
-            </a>
-
             <div>
               <h3>Votre dépense selon le niveau d’activité</h3>
               <div class="table-wrap">
@@ -1209,25 +1198,19 @@
         <div class="formulas">
           <div class="formula">
             <h3>Mifflin-St Jeor (1990)</h3>
-            <p>La référence actuelle pour la plupart des adultes.</p>
+            <p>La formule de référence : c’est la plus précise pour la majorité des adultes dans les études comparatives, celle que retiennent les diététiciens et la plus utilisée en musculation et en nutrition sportive.</p>
             <code>Homme&nbsp;: 10 × P + 6,25 × T − 5 × A + 5</code>
             <code>Femme&nbsp;: 10 × P + 6,25 × T − 5 × A − 161</code>
-          </div>
-          <div class="formula">
-            <h3>Harris-Benedict révisée (1984)</h3>
-            <p>La formule historique de 1919, révisée par Roza et Shizgal.</p>
-            <code>Homme&nbsp;: 88,362 + 13,397 × P + 4,799 × T − 5,677 × A</code>
-            <code>Femme&nbsp;: 447,593 + 9,247 × P + 3,098 × T − 4,330 × A</code>
-          </div>
-          <div class="formula">
-            <h3>Katch-McArdle</h3>
-            <p>Fondée sur la masse maigre, donc plus précise si vous connaissez votre masse grasse.</p>
-            <code>370 + 21,6 × masse maigre (kg)</code>
-            <code>Masse maigre = P × (1 − masse grasse / 100)</code>
           </div>
         </div>
         <p class="note">P&nbsp;: poids en kg. T&nbsp;: taille en cm. A&nbsp;: âge en années.</p>
       </section>
+
+      <a class="cta-final" href="#programme">
+        <span class="etape">2</span>
+        <span><small>Étape suivante</small><b>Trouvez le programme sportif adapté à votre objectif</b></span>
+        <span class="fleche" aria-hidden="true">→</span>
+      </a>
     </div>
 
     <!-- =====================================================
@@ -1679,26 +1662,10 @@
         age:    { min: 18,  max: 100, message: "Âge : entre 18 et 100 ans." },
         poids:  { min: 30,  max: 300, message: "Poids : entre 30 et 300 kg." },
         taille: { min: 120, max: 230, message: "Taille : entre 120 et 230 cm." },
-        mg:     { min: 3,   max: 60,  message: "Masse grasse : entre 3 et 60 %, ou laissez le champ vide." }
       };
 
-      // Formules du métabolisme de base (kcal par jour)
-      const FORMULES = {
-        mifflin: {
-          nom: "Mifflin-St Jeor",
-          calcul: (v) => 10 * v.poids + 6.25 * v.taille - 5 * v.age + (v.sexe === "h" ? 5 : -161)
-        },
-        harris: {
-          nom: "Harris-Benedict révisée",
-          calcul: (v) => v.sexe === "h"
-            ? 88.362 + 13.397 * v.poids + 4.799 * v.taille - 5.677 * v.age
-            : 447.593 + 9.247 * v.poids + 3.098 * v.taille - 4.330 * v.age
-        },
-        katch: {
-          nom: "Katch-McArdle",
-          calcul: (v) => 370 + 21.6 * v.poids * (1 - v.mg / 100)
-        }
-      };
+      // Métabolisme de base (kcal par jour) : formule de Mifflin-St Jeor, la référence actuelle
+      const metabolismeDeBase = (v) => 10 * v.poids + 6.25 * v.taille - 5 * v.age + (v.sexe === "h" ? 5 : -161);
 
       const formCalc = $("calc");
 
@@ -1727,11 +1694,6 @@
           if (!ok) erreurs.push(l.message);
           v[id] = n;
         });
-        const mg = lireNombre("mg");
-        const mgOk = mg === null || (isFinite(mg) && mg >= LIMITES.mg.min && mg <= LIMITES.mg.max);
-        marquer("mg", !mgOk);
-        if (!mgOk) erreurs.push(LIMITES.mg.message);
-        v.mg = mgOk ? mg : null;
         return { v, erreurs };
       }
 
@@ -1750,12 +1712,6 @@
       function calculer() {
         const { v, erreurs } = lireSaisies();
 
-        // Katch-McArdle n'est disponible qu'avec une masse grasse valide
-        const katch = $("f-katch");
-        katch.disabled = v.mg === null;
-        if (katch.disabled && katch.checked) $("f-mifflin").checked = true;
-        v.formule = formCalc.elements.formule.value;
-
         afficherErreurs(erreurs);
         if (erreurs.length > 0) {
           etat.calories = null;
@@ -1763,19 +1719,11 @@
           return;
         }
 
-        // Métabolisme de base selon chaque formule, affiché à côté des choix
-        Object.keys(FORMULES).forEach((cle) => {
-          $("bmr-" + cle).textContent = (cle === "katch" && v.mg === null)
-            ? "masse grasse requise"
-            : kcal(FORMULES[cle].calcul(v));
-        });
-
-        const bmr = Math.round(FORMULES[v.formule].calcul(v));
+        const bmr = Math.round(metabolismeDeBase(v));
         const tdee = Math.round(bmr * v.activite);
 
         animerNombre($("tdee"), Math.round(tdee));
         $("bmr").textContent = kcal(bmr);
-        $("formule-nom").textContent = FORMULES[v.formule].nom;
 
         const partBmr = Math.round((bmr / tdee) * 100);
         $("bar-bmr").style.width = partBmr + "%";
