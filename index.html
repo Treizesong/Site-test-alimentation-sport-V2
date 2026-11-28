@@ -587,6 +587,34 @@
     }
     .plat-macros .kcal { --m: var(--energy); }
     .plan-actions { text-align: center; }
+    /* Étape 2 : profil */
+    .profil { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
+    .profil-bloc h2 { display: flex; align-items: center; }
+    .texte {
+      width: 100%;
+      font: inherit;
+      color: inherit;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .texte:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); }
+    .generer { display: grid; gap: 10px; }
+    button.cta-final { font: inherit; border: 0; width: 100%; text-align: left; cursor: pointer; }
+    button.cta-final:disabled { cursor: progress; opacity: 0.8; transform: none; }
+    .generer-statut { font-size: 0.92rem; color: var(--muted); }
+    .generer-statut:empty { display: none; }
+    .generer-statut.erreur { color: var(--danger); font-weight: 600; }
+    .tabs a.verrouille:not([aria-current]) { opacity: 0.55; }
+    /* Étape 3 : le choix de Claude */
+    .choix { display: grid; gap: 16px; }
+    .choix-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .choix-col h3 { font-size: 0.95rem; margin-bottom: 8px; }
+    .exos li.adapte { border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--line)); }
+    .exos .adapte-note { grid-column: 1; font-size: 0.8rem; color: var(--accent); font-weight: 600; }
+    .exos li.retire { opacity: 0.6; }
+    .exos li.retire b { text-decoration: line-through; }
     .etape {
       display: inline-grid;
       place-items: center;
@@ -964,7 +992,7 @@
     .choice, .pick span, .segmented label { transition: border-color 0.2s, background 0.2s, color 0.2s; }
 
     @media (max-width: 860px) {
-      .layout, .ia-grid, .guide-grid, .jour-grid { grid-template-columns: 1fr; }
+      .layout, .ia-grid, .guide-grid, .jour-grid, .profil, .choix-grid { grid-template-columns: 1fr; }
       .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .results { position: static; }
       .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr); }
@@ -1468,12 +1496,12 @@
     <div class="view" id="vue-mon-programme" hidden>
       <section class="panel plan-vide" id="plan-vide">
         <h1>Votre programme sur 12 semaines</h1>
-        <p class="lede">Votre programme se construit à partir des deux premières étapes : votre dépense énergétique donne vos calories et vos macros, le questionnaire choisit vos séances.</p>
+        <p class="lede">Votre programme se construit à partir des deux premières étapes : votre dépense énergétique donne vos calories et vos macros, et Claude choisit vos séances à partir de votre profil. Il apparaîtra ici dès que vous aurez cliqué sur « Générer mon programme ».</p>
         <ol class="etapes-liste">
           <li><span class="etape">1</span><span><b>Dépense énergétique</b> <span id="vide-calcul"></span></span><a href="#calculateur">Vérifier</a></li>
-          <li><span class="etape">2</span><span><b>Programme sportif</b> <span id="vide-programme"></span></span><a href="#profil">Répondre</a></li>
+          <li><span class="etape">2</span><span><b>Votre profil</b> <span id="vide-programme"></span></span><a href="#profil">Remplir</a></li>
         </ol>
-        <a class="btn btn-large" href="#profil">Continuer vers l’étape 2</a>
+        <a class="btn btn-large" href="#profil">Remplir mon profil</a>
       </section>
 
       <div class="plan" id="plan" hidden>
@@ -1504,9 +1532,24 @@
         </div>
 
         <p class="plan-change" id="plan-change" hidden>
-          <span id="plan-change-texte"></span>
-          <button type="button" class="btn" id="plan-change-bouton">Passer à ce programme</button>
+          <span>Votre profil a changé depuis la génération de ce programme. Régénérez-le pour en tenir compte : vos séances déjà faites sont conservées.</span>
+          <button type="button" class="btn" id="plan-change-bouton">Régénérer mon programme</button>
         </p>
+
+        <section class="panel choix" aria-labelledby="choix-titre">
+          <div class="panel-head">
+            <p class="res-label" id="choix-source"></p>
+            <h2 id="choix-titre"></h2>
+          </div>
+          <p class="ia-alerte" id="choix-alerte" hidden></p>
+          <div class="choix-grid">
+            <div class="choix-col"><h3>Les raisons</h3><ul class="checks" id="choix-raisons"></ul></div>
+            <div class="choix-col"><h3>Adapté à votre santé</h3><ul class="checks" id="choix-adaptations"></ul></div>
+            <div class="choix-col"><h3>Conseils</h3><ul class="checks" id="choix-conseils"></ul></div>
+          </div>
+          <p class="note" id="choix-note"></p>
+          <button type="button" class="btn" id="choix-reessayer" hidden>Réessayer avec Claude</button>
+        </section>
 
         <section class="panel recap" aria-labelledby="recap-titre">
           <div class="panel-head">
@@ -1520,9 +1563,9 @@
               <a href="#calculateur">Modifier le calcul</a>
             </div>
             <div class="recap-bloc">
-              <h3><span class="etape">2</span>Vos réponses au questionnaire</h3>
+              <h3><span class="etape">2</span>Votre profil</h3>
               <dl id="recap-questionnaire"></dl>
-              <a href="#profil">Modifier mes réponses</a>
+              <a href="#profil">Modifier mon profil</a>
             </div>
           </div>
         </section>
@@ -1608,7 +1651,7 @@
     <footer>
       <p>Estimations et programmes indicatifs pour un adulte en bonne santé, qui ne remplacent pas l’avis d’un médecin, d’un diététicien ou d’un coach. Non adaptés pendant la grossesse ou l’allaitement. Après une longue pause ou en cas de problème de santé, consultez un médecin avant de reprendre le sport.</p>
       <p>L’apport conseillé pour perdre du poids ne descend jamais sous 1&#8239;500 kcal par jour pour un homme et 1&#8239;200 kcal pour une femme, seuils couramment retenus en l’absence de suivi médical.</p>
-      <p>Les calculs se font dans votre navigateur. Vos réponses et le suivi de votre programme sont enregistrés uniquement sur cet appareil, jamais sur un serveur.</p>
+      <p>Les calculs se font dans votre navigateur. Vos réponses et le suivi de votre programme sont enregistrés uniquement sur cet appareil. Seul votre profil de l’étape 2 est envoyé à Claude (Anthropic), au moment où vous générez votre programme.</p>
     </footer>
   </div>
 
@@ -1662,16 +1705,17 @@
 
       /* =====================================================
          1. NAVIGATION ENTRE LES DEUX PAGES
-         L'adresse se termine par #calculateur ou #programme.
+         L'adresse se termine par #calculateur, #profil ou #mon-programme.
          ===================================================== */
       const VUES = {
         calculateur: { id: "vue-calculateur", titre: "Calculateur de dépense énergétique" },
-        programme:   { id: "vue-programme",   titre: "Programme sportif" },
+        profil:      { id: "vue-profil",      titre: "Votre profil" },
         "mon-programme": { id: "vue-mon-programme", titre: "Mon programme sur 12 semaines" }
       };
 
       function afficherVue() {
         let nom = location.hash.slice(1);
+        if (nom === "programme") nom = "profil"; // ancienne adresse de l'étape 2
         if (!VUES[nom]) nom = "calculateur";
         Object.keys(VUES).forEach((cle) => {
           $(VUES[cle].id).hidden = cle !== nom;
@@ -1681,7 +1725,6 @@
         });
         document.title = VUES[nom].titre;
         if (nom === "mon-programme") afficherPlan();
-        placerGuide(nom);
         window.scrollTo(0, 0);
       }
 
@@ -1749,7 +1792,6 @@
         afficherErreurs(erreurs);
         if (erreurs.length > 0) {
           etat.calories = null;
-          afficherNutrition();
           return;
         }
 
@@ -1789,7 +1831,6 @@
 
         // Transmis à la page Programme
         etat.calories = { perte: perte, maintien: tdee, prise: tdee + SURPLUS };
-        afficherNutrition();
 
         // Tableau : dépense pour chaque niveau d'activité
         const corps = $("niveaux");
@@ -2044,93 +2085,30 @@
         return { programme: p, score: Math.round((points / 13) * 100), exclu: false, raisons, limites };
       }
 
-      // CHOIX DU PROGRAMME
-      // Aujourd'hui : des règles simples (la fonction evaluer ci-dessus).
-      // Plus tard, c'est ici que l'API Claude interviendra : on lui enverra les critères
-      // et ce classement, pour qu'elle affine le choix et personnalise le programme.
+      // CHOIX DU PROGRAMME PAR LES RÈGLES
+      // C'est Claude qui choisit (section 4). Ce classement sert de secours
+      // quand Claude ne peut pas être joint.
       function choisirProgramme(criteres) {
         return PROGRAMMES
           .map((p) => evaluer(p, criteres))
           .sort((a, b) => b.score - a.score);
       }
 
-      const listeHTML = (items) => items.map((t) => "<li>" + t + "</li>").join("");
-      const semaineHTML = (p) => p.semaine.map(([titre, texte]) => "<li><b>" + titre + "</b><span>" + texte + "</span></li>").join("");
-      const faits = (p) => [
-        ["Séances", plage(p.seances[0], p.seances[1]) + " par semaine"],
-        ["Durée", "Environ " + p.duree + " min"],
-        ["Niveau", p.niveaux.map((n) => NIVEAUX[n]).join(", ")],
-        ["Matériel", MATERIEL[p.materiel].label]
-      ];
-
-      function carteHTML(r) {
-        const p = r.programme;
-        const alerte = r.exclu
-          ? "Incompatible : " + r.limites[0].charAt(0).toLowerCase() + r.limites[0].slice(1)
-          : (r.limites[0] || "");
-        return '<article class="prog-card' + (r.exclu ? " exclu" : "") + '">' +
-          '<div class="prog-top"><h3>' + p.nom + '</h3><span class="match">' + r.score + " %</span></div>" +
-          '<div class="meter" aria-hidden="true"><span style="width:' + r.score + '%"></span></div>' +
-          '<p class="prog-resume">' + p.resume + "</p>" +
-          '<p class="prog-facts">' + faits(p).map(([, v]) => v).join(" · ") + "</p>" +
-          (alerte ? '<p class="prog-limite">' + alerte + "</p>" : "") +
-          '<details><summary>Voir la semaine type</summary><ol class="semaine">' + semaineHTML(p) + "</ol></details>" +
-          "</article>";
-      }
-
-      // Le lien entre les deux pages : l'apport calorique du calculateur
-      function afficherNutrition() {
-        const bloc = $("reco-nutri");
-        const objectif = formProg.elements.objectif.value;
-        const k = etat.calories;
-        let html = '<p class="nutri-titre">Côté alimentation</p>';
-        if (!k) {
-          html += "<p>Renseignez vos informations dans le calculateur pour connaître votre apport conseillé.</p>" +
-                  '<a href="#calculateur">Ouvrir le calculateur</a>';
-        } else if (k[objectif] === null) {
-          html += "<p>Votre dépense est déjà proche du seuil minimal&nbsp;: demandez conseil à un professionnel de santé avant de réduire vos apports.</p>" +
-                  '<a href="#calculateur">Revoir le calcul</a>';
-        } else {
-          html += "<p>Pour " + OBJECTIFS[objectif] + ", visez environ <strong>" + entier.format(k[objectif]) +
-                  " kcal par jour</strong>, d’après votre calcul de dépense énergétique.</p>" +
-                  '<a href="#calculateur">Revoir le calcul</a>';
-        }
-        bloc.innerHTML = html;
-      }
-
+      // Choix de secours, par les règles du site, si Claude ne peut pas être joint.
+      // Recalculé à chaque changement du profil.
       function recommander() {
-        const classement = choisirProgramme(lireCriteres());
-        const meilleur = classement[0];
-        const p = meilleur.programme;
-
-        $("reco-score").textContent = meilleur.score + " % compatible";
-        $("reco-titre").textContent = p.nom;
-        $("reco-resume").textContent = p.resume;
-        $("reco-faits").innerHTML = faits(p).map(([k, v]) => "<li><span>" + k + "</span><b>" + v + "</b></li>").join("");
-        $("reco-raisons").innerHTML = listeHTML(meilleur.raisons);
-        $("reco-raisons-bloc").hidden = meilleur.raisons.length === 0;
-        $("reco-limites").innerHTML = listeHTML(meilleur.limites);
-        $("reco-limites-bloc").hidden = meilleur.limites.length === 0;
-        $("reco-semaine").innerHTML = semaineHTML(p);
-        afficherNutrition();
-
-        $("autres").innerHTML = classement.slice(1).map(carteHTML).join("");
-
-        // Une adaptation affichée ne correspond plus aux nouveaux critères
-        etat.programme = p;
-        if (!$("ia-resultat").hidden) $("ia-perime").hidden = false;
-        majBoutonCommencer();
+        etat.programme = choisirProgramme(lireCriteres())[0];
       }
 
 
       /* =====================================================
-         4. ADAPTATION PAR CLAUDE
-         La page n'appelle jamais Claude directement : elle envoie la demande
+         4. GÉNÉRATION DU PROGRAMME PAR CLAUDE
+         La page n'appelle jamais Claude directement : elle envoie le profil
          à la fonction serveur /api/programme (fichier api/programme.js),
          qui détient la clé API et appelle Claude.
          ===================================================== */
       const API_PROGRAMME = "/api/programme";
-      const HORS_LIGNE = "La personnalisation par Claude ne fonctionne que sur le site en ligne (Vercel), pas dans l’aperçu.";
+      const echapper = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
       // Le texte lisible d'un choix coché (« Salle de sport » plutôt que « salle »)
       function texteChoix(input) {
@@ -2141,101 +2119,91 @@
         return input.closest(".pick")?.querySelector("span")?.textContent || input.value;
       }
 
-      function criteresLisibles() {
+      // Le profil de l'étape 2, en clair, tel qu'il est envoyé à Claude
+      function profilLisible() {
         const un = (name) => {
           const coche = formProg.querySelector('input[name="' + name + '"]:checked');
           return coche ? texteChoix(coche) : "";
         };
+        const plusieurs = (name) => [...formProg.querySelectorAll('input[name="' + name + '"]:checked')].map(texteChoix);
+        const champ = (name) => formProg.elements[name].value.trim();
         return {
-          objectif: un("objectif"),
-          muscle: un("muscle"),
-          activites: [...formProg.querySelectorAll('input[name="pref"]:checked')].map(texteChoix),
-          seances: un("seances"),
-          duree: un("duree"),
-          niveau: un("niveau"),
-          materiel: un("materiel")
+          objectif: un("objectif"), muscle: un("muscle"), objectifDetail: champ("objectifDetail"),
+          metier: un("metier"), sommeil: un("sommeil"), seances: un("seances"), duree: un("duree"), moments: plusieurs("moments"),
+          niveau: un("niveau"), reprise: un("reprise"), passeDetail: champ("passeDetail"),
+          activites: plusieurs("pref"), materiel: un("materiel"),
+          blessures: plusieurs("blessures"), santeDetail: champ("santeDetail"), contraintes: champ("contraintes")
         };
       }
 
-      function statutIA(message, erreur) {
-        const s = $("ia-statut");
-        s.textContent = message;
-        s.className = "ia-statut" + (erreur ? " erreur" : "");
+      // Empreinte du profil : sert à savoir s'il a changé depuis la génération
+      const empreinteProfil = () => JSON.stringify(profilLisible());
+
+      // Le catalogue envoyé à Claude, avec la liste exacte des exercices de chaque programme
+      function catalogueClaude() {
+        return PROGRAMMES.map((p) => ({
+          id: p.id, nom: p.nom, resume: p.resume, objectifs: p.objectifs, niveaux: p.niveaux,
+          seances: p.seances, duree: p.duree, materiel: p.materiel, activites: p.activites,
+          exercices: [...new Set(SEANCES[p.id].seances.flatMap((s) => (s.exos || []).map((e) => e.nom)))]
+        }));
       }
 
-      // Affiche la réponse avec textContent uniquement : aucun HTML venu de l'IA n'est interprété
-      function afficherAdaptation(data) {
-        const zone = $("ia-resultat");
-        zone.replaceChildren();
-        const ajoute = (parent, tag, classe, texte) => {
-          const el = document.createElement(tag);
-          if (classe) el.className = classe;
-          if (texte) el.textContent = texte;
-          parent.appendChild(el);
-          return el;
+      // Si Claude ne répond pas : le meilleur programme selon les règles du site
+      function choixParLesRegles(raison) {
+        const meilleur = etat.programme;
+        const profil = profilLisible();
+        const sante = profil.blessures.length || profil.santeDetail;
+        return {
+          id: meilleur.programme.id,
+          seances: null,
+          raisons: meilleur.raisons.slice(0, 4),
+          adaptations: [],
+          conseils: [
+            "Échauffez-vous 10 minutes avant chaque séance.",
+            "Augmentez les charges progressivement, jamais au détriment de la technique."
+          ],
+          alerte: sante ? "Vous avez signalé une douleur ou un problème de santé : demandez l’avis d’un médecin avant de commencer, et arrêtez tout exercice qui réveille la douleur." : null,
+          source: "regles",
+          erreur: raison
         };
-        const r = data.programme;
-        if (r) {
-          ajoute(zone, "p", "res-label", "Programme adapté par Claude");
-          ajoute(zone, "h3", "ia-titre", r.titre);
-          if (r.resume) ajoute(zone, "p", "reco-resume", r.resume);
-          if (r.alerte) ajoute(zone, "p", "ia-alerte", r.alerte);
-          const bloc = ajoute(zone, "div");
-          ajoute(bloc, "h4", "", "Votre semaine adaptée");
-          const ol = ajoute(bloc, "ol", "semaine");
-          r.semaine.forEach((s) => {
-            const li = ajoute(ol, "li");
-            ajoute(li, "b", "", s.titre);
-            ajoute(li, "span", "", s.contenu);
-          });
-          if (r.conseils.length) {
-            const bloc2 = ajoute(zone, "div");
-            ajoute(bloc2, "h4", "", "Conseils");
-            const ul = ajoute(bloc2, "ul", "checks");
-            r.conseils.forEach((c) => ajoute(ul, "li", "", c));
-          }
-        } else {
-          ajoute(zone, "p", "ia-texte", "La réponse de Claude n’a pas pu être affichée. Réessayez dans un instant.");
-        }
-        ajoute(zone, "p", "note", "Généré par Claude (" + (data.modele || "modèle inconnu") + "). Vérifiez-le avant de vous lancer : il ne remplace pas l’avis d’un professionnel.");
-        zone.hidden = false;
-        $("ia-vide").hidden = true;
-        $("ia-perime").hidden = true;
       }
 
-      async function adapter() {
-        const contraintes = $("ia-contraintes").value.trim();
-        if (!contraintes) {
-          statutIA("Décrivez au moins une contrainte avant de lancer l’adaptation.", true);
-          return;
-        }
-        const bouton = $("ia-bouton");
-        const p = etat.programme;
+      function statutGeneration(message, erreur) {
+        $("generer-statut").textContent = message;
+        $("generer-statut").className = "generer-statut" + (erreur ? " erreur" : "");
+      }
+
+      async function generer() {
+        const bouton = $("generer");
+        if (bouton.disabled) return;
         bouton.disabled = true;
-        bouton.textContent = "Claude adapte votre programme…";
-        statutIA("Quelques secondes de patience.", false);
+        $("generer-texte").textContent = "Claude analyse votre profil…";
+        statutGeneration("Quelques secondes de patience.", false);
+        let choix;
         try {
           const reponse = await fetch(API_PROGRAMME, {
             method: "POST",
             headers: { "content-type": "application/json" },
-            body: JSON.stringify({
-              criteres: criteresLisibles(),
-              programme: { nom: p.nom, resume: p.resume, semaine: p.semaine },
-              contraintes
-            })
+            body: JSON.stringify({ profil: profilLisible(), catalogue: catalogueClaude() })
           });
           let data = null;
           try { data = await reponse.json(); } catch (e) { data = null; }
-          if (!data || reponse.status === 404) throw new Error(HORS_LIGNE);
-          if (!reponse.ok) throw new Error(data.error || "Erreur " + reponse.status + ".");
-          afficherAdaptation(data);
-          statutIA("", false);
+          if (!data || reponse.status === 404) throw new Error("Claude n’est disponible que sur le site en ligne, pas dans l’aperçu.");
+          if (!reponse.ok || !data.choix || !SEANCES[data.choix.programme_id]) throw new Error(data.error || "Erreur " + reponse.status + ".");
+          const c = data.choix;
+          choix = {
+            id: c.programme_id, seances: c.seances_par_semaine, raisons: c.raisons, adaptations: c.adaptations,
+            conseils: c.conseils, alerte: c.alerte, source: "claude", modele: data.modele || ""
+          };
         } catch (e) {
-          statutIA(e instanceof TypeError ? HORS_LIGNE : e.message, true);
-        } finally {
-          bouton.disabled = false;
-          bouton.textContent = "Adapter mon programme";
+          choix = choixParLesRegles(e instanceof TypeError ? "Claude n’a pas pu être joint." : e.message);
         }
+        creerPlan(choix);
+        bouton.disabled = false;
+        statutGeneration("", false);
+        majEtape2();
+        location.hash = "#mon-programme";
+        if (location.hash === "#mon-programme") afficherVue();
       }
 
 
@@ -2256,9 +2224,9 @@
       formProg.addEventListener("change", recommander);
       formProg.addEventListener("submit", (e) => e.preventDefault());
 
-      $("ia-bouton").addEventListener("click", adapter);
-      $("ia-contraintes").addEventListener("input", (e) => {
-        $("ia-compteur").textContent = e.target.value.length;
+      $("generer").addEventListener("click", generer);
+      $("contraintes").addEventListener("input", (e) => {
+        $("contraintes-compteur").textContent = e.target.value.length;
       });
 
       window.addEventListener("hashchange", afficherVue);
@@ -2686,18 +2654,19 @@
       /* ---------- Sauvegarde dans le navigateur ---------- */
       let plan = null;
       const vue = { semaine: 1, jour: 0 };
-      // Seuls le programme suivi, la date de début et les séances faites sont enregistrés.
-      // Tout le reste (calories, macros, nombre de séances…) découle des étapes 1 et 2.
+      // Sont enregistrés : le programme choisi (par Claude), ses adaptations, la date de début,
+      // les séances faites et l'empreinte du profil utilisé. Les calories, les macros et les
+      // repas découlent toujours de l'étape 1, recalculés à chaque affichage.
       function lirePlan() {
         try { plan = JSON.parse(localStorage.getItem(CLE_PLAN)) || null; } catch (e) { plan = null; }
-        if (plan && (!SEANCES[plan.id] || !Array.isArray(plan.faites))) plan = null;
+        if (plan && (!SEANCES[plan.id] || !Array.isArray(plan.faites) || !plan.choix)) plan = null;
         if (plan) deduirePlan();
       }
       function deduirePlan() {
         const prog = PROGRAMMES.find((p) => p.id === plan.id);
         const objectif = formProg.elements.objectif.value;
         const k = etat.calories;
-        const voulu = Number(formProg.elements.seances.value) || prog.seances[0];
+        const voulu = plan.choix.seances || Number(formProg.elements.seances.value) || prog.seances[0];
         Object.assign(plan, {
           nom: prog.nom, duree: prog.duree, objectif,
           seances: Math.min(prog.seances[1], Math.max(prog.seances[0], voulu)),
@@ -2708,7 +2677,7 @@
       }
       function sauverPlan() {
         try {
-          if (plan) localStorage.setItem(CLE_PLAN, JSON.stringify({ id: plan.id, debut: plan.debut, faites: plan.faites }));
+          if (plan) localStorage.setItem(CLE_PLAN, JSON.stringify({ id: plan.id, debut: plan.debut, faites: plan.faites, choix: plan.choix, empreinte: plan.empreinte }));
           else localStorage.removeItem(CLE_PLAN);
         } catch (e) { /* stockage indisponible : le suivi reste valable jusqu'à la fermeture de la page */ }
       }
@@ -2724,29 +2693,40 @@
         return Math.min(12, Math.max(1, Math.floor(ecart / 7) + 1));
       }
 
-      function commencerPlan() {
+      // Crée le plan à partir du choix de Claude (ou des règles). Une régénération garde
+      // la date de début et les séances déjà faites.
+      function creerPlan(choix) {
         lirePlan();
-        if (plan) {
-          // Programme déjà commencé : on garde la date de début et les séances faites
-          if (plan.id !== etat.programme.id) { plan.id = etat.programme.id; sauverPlan(); }
-          location.hash = "#mon-programme";
-          return;
+        const garde = plan ? { debut: plan.debut, faites: plan.faites } : null;
+        let debut = garde?.debut;
+        if (!debut) {
+          // Le programme commence le lundi de cette semaine, ou le lundi suivant à partir du jeudi
+          const lundi = aMinuit(new Date());
+          const j = jourDeSemaine(lundi);
+          lundi.setDate(lundi.getDate() + (j >= 3 ? 7 - j : -j));
+          debut = lundi.getFullYear() + "-" + String(lundi.getMonth() + 1).padStart(2, "0") + "-" + String(lundi.getDate()).padStart(2, "0");
         }
-        // Le programme commence le lundi de cette semaine, ou le lundi suivant à partir du jeudi
-        const lundi = aMinuit(new Date());
-        const j = jourDeSemaine(lundi);
-        lundi.setDate(lundi.getDate() + (j >= 3 ? 7 - j : -j));
-        plan = {
-          id: etat.programme.id,
-          debut: lundi.getFullYear() + "-" + String(lundi.getMonth() + 1).padStart(2, "0") + "-" + String(lundi.getDate()).padStart(2, "0"),
-          faites: []
-        };
+        plan = { id: choix.id, debut, faites: garde ? garde.faites : [], choix, empreinte: empreinteProfil() };
         sauverPlan();
         deduirePlan();
-        vue.semaine = 1;
-        vue.jour = pasCommence() ? 0 : jourDeSemaine(new Date());
-        afficherPlan.ouvert = true;
-        location.hash = "#mon-programme";
+        if (!garde) {
+          vue.semaine = 1;
+          vue.jour = pasCommence() ? 0 : jourDeSemaine(new Date());
+          afficherPlan.ouvert = true;
+        }
+      }
+
+      // Remplace un exercice selon les adaptations de Claude
+      const normal = (t) => t.toLowerCase().trim();
+      const MOTS_MOUVEMENTS = [[/militaire/i, "militaire"], [/développé/i, "couche"], [/pompe/i, "pompes"], [/fente/i, "fentes"],
+        [/squat/i, "squat"], [/gainage|planche/i, "planche"], [/soulevé/i, "souleve"], [/rowing|tirage horizontal/i, "rowing"],
+        [/traction|tirage vertical/i, "tractions"]];
+      const mouvementDe = (nom) => (MOTS_MOUVEMENTS.find(([re]) => re.test(nom)) || [])[1] || null;
+      function adapterExercice(e) {
+        const a = (plan.choix.adaptations || []).find((x) => normal(x.remplacer) === normal(e.nom));
+        if (!a) return { exo: e };
+        if (!a.par) return { exo: e, retire: true, raison: a.pourquoi };
+        return { exo: { nom: a.par, mvt: mouvementDe(a.par), type: e.type }, remplace: e.nom, raison: a.pourquoi };
       }
 
       /* ---------- Affichage ---------- */
@@ -2767,10 +2747,11 @@
         const k = etat.calories;
         if (!plan) {
           $("vide-calcul").textContent = k ? "Dépense de " + kcal(k.maintien) + " par jour : c’est la base de vos repas." : "À compléter : le calcul contient une erreur.";
-          $("vide-programme").textContent = "Programme recommandé pour l’instant : " + etat.programme.nom + ".";
+          $("vide-programme").textContent = "Remplissez votre profil, puis cliquez sur « Générer mon programme ».";
           return;
         }
         afficherRecap();
+        afficherChoix();
         const actuelle = semaineActuelle();
         if (!afficherPlan.ouvert) {
           vue.semaine = actuelle;
@@ -2790,25 +2771,41 @@
           ? ligne("Dépense totale", kcal(k.maintien) + "/j") + ligne("Apport visé", kcal(plan.kcal) + "/j") +
             ligne("Poids", coef.format(plan.poids).replace(/,0+$/, "") + " kg") + ligne("Activité", activite)
           : ligne("Calcul", "à corriger : vos repas utilisent 2 000 kcal par défaut");
-        const c = criteresLisibles();
-        const prog = PROGRAMMES.find((p) => p.id === plan.id);
+        const c = profilLisible();
         const seances = c.seances + (plan.seances !== Number(formProg.elements.seances.value) ? " (programme : " + plan.seances + ")" : "");
-        $("recap-questionnaire").innerHTML = ligne("Objectif", c.objectif) + ligne("Séances par semaine", seances) +
-          ligne("Temps par séance", c.duree) + ligne("Niveau", c.niveau) + ligne("Matériel", c.materiel);
-        const autre = etat.programme.id !== plan.id;
-        $("plan-change").hidden = !autre;
-        if (autre) {
-          $("plan-change-texte").textContent = "Avec vos réponses actuelles, le programme le plus adapté est « " + etat.programme.nom +
-            " ». Vous suivez « " + prog.nom + " ». Votre suivi est conservé si vous changez.";
-        }
+        $("recap-questionnaire").innerHTML = ligne("Objectif", echapper(c.objectif)) + ligne("Séances par semaine", echapper(seances)) +
+          ligne("Temps par séance", echapper(c.duree)) + ligne("Niveau", echapper(c.niveau)) + ligne("Matériel", echapper(c.materiel)) +
+          ligne("Douleurs signalées", echapper(c.blessures.join(", ") || "aucune"));
+        // Le profil a changé depuis la génération : on propose de régénérer
+        $("plan-change").hidden = plan.empreinte === empreinteProfil();
       }
 
-      // Le bouton de l'étape 2 dit ce qu'il va faire
-      function majBoutonCommencer() {
+      // Le choix de Claude : raisons, adaptations, conseils, alerte (texte inséré sans HTML)
+      function afficherChoix() {
+        const c = plan.choix;
+        const remplir = (id, items) => {
+          $(id).replaceChildren(...items.map((t) => { const li = document.createElement("li"); li.textContent = t; return li; }));
+          $(id).closest(".choix-col").hidden = items.length === 0;
+        };
+        $("choix-source").textContent = c.source === "claude" ? "Choisi et adapté par Claude" : "Choisi par les règles du site";
+        $("choix-titre").textContent = "Pourquoi « " + plan.nom + " »";
+        $("choix-alerte").hidden = !c.alerte;
+        $("choix-alerte").textContent = c.alerte || "";
+        remplir("choix-raisons", c.raisons || []);
+        remplir("choix-adaptations", (c.adaptations || []).map((a) =>
+          (a.par ? a.remplacer + " → " + a.par : a.remplacer + " : retiré") + (a.pourquoi ? ". " + a.pourquoi : "")));
+        remplir("choix-conseils", c.conseils || []);
+        $("choix-note").textContent = c.source === "claude"
+          ? "Généré par Claude" + (c.modele ? " (" + c.modele + ")" : "") + ". Vérifiez-le avant de vous lancer : il ne remplace pas l’avis d’un professionnel."
+          : (c.erreur ? c.erreur + " " : "") + "Le programme a été choisi par les règles du site, sans adaptation à vos blessures.";
+        $("choix-reessayer").hidden = c.source === "claude";
+      }
+
+      // Le bouton de l'étape 2 et l'onglet de l'étape 3 suivent l'existence du programme
+      function majEtape2() {
         lirePlan();
-        $("reco-commencer").textContent = !plan ? "Commencer ce programme sur 12 semaines"
-          : plan.id === etat.programme.id ? "Voir mon programme (mis à jour avec ces réponses)"
-          : "Passer à ce programme (suivi conservé)";
+        $("generer-texte").textContent = plan ? "Régénérer mon programme avec ce profil" : "Générer mon programme";
+        $("nav-mon-programme").classList.toggle("verrouille", !plan);
       }
 
       function afficherTableau(actuelle) {
@@ -2891,10 +2888,15 @@
           if (seance.exos) {
             if (seance.type === "circuit") html += '<p class="seance-info"><strong>Format :</strong> ' + FORMAT_CIRCUIT[ph.cle] + ". Enchaînez les exercices sans pause, puis récupérez 1 min 30 entre les tours.</p>";
             else html += '<p class="seance-info">Environ ' + plan.duree + " min. Échauffez-vous 10 min (cardio léger et quelques séries à vide).</p>";
-            html += '<ol class="exos">' + seance.exos.map((e) => {
+            html += '<ol class="exos">' + seance.exos.map((origine) => {
+              const { exo: e, retire, remplace, raison } = adapterExercice(origine);
+              if (retire) {
+                return '<li class="retire"><b>' + echapper(e.nom) + "</b><span>Retiré pour votre santé" + (raison ? " : " + echapper(raison) : "") + "</span></li>";
+              }
               if (e.mvt && !mouvements.includes(e.mvt)) mouvements.push(e.mvt);
               const dose = seance.type === "circuit" ? (e.type === "gainage" ? "Gainage statique" : "Le plus de répétitions propres possible") : DOSAGE[e.type][ph.cle];
-              return "<li><b>" + e.nom + "</b><span>" + dose + "</span>" +
+              return "<li" + (remplace ? ' class="adapte"' : "") + "><b>" + echapper(e.nom) + "</b><span>" + dose + "</span>" +
+                (remplace ? '<span class="adapte-note">À la place de « ' + echapper(remplace) + " »" + (raison ? " : " + echapper(raison) : "") + "</span>" : "") +
                 (e.mvt ? '<button type="button" class="voir" data-mvt="' + e.mvt + '">▶ Animation</button>' : "") + "</li>";
             }).join("") + "</ol>";
             if (seance.fin) html += '<p class="seance-info">' + seance.fin + "</p>";
@@ -2944,18 +2946,7 @@
         $("jours").querySelector('[data-jour="' + vue.jour + '"]').classList.toggle("fait", oui);
       }
 
-      // Le guide des mouvements est déplacé dans « Mon programme » quand on y est
-      function placerGuide(nom) {
-        const g = $("guide");
-        if (nom === "mon-programme" && plan) {
-          $("guide-place-plan").appendChild(g);
-          g.classList.add("est-visible");
-        } else if (g.parentElement.id === "guide-place-plan") {
-          $("vue-programme").insertBefore(g, $("vue-programme").querySelector(".catalogue"));
-          g.hidden = false;
-          filtrerGuide(null);
-        }
-      }
+      // Le guide des mouvements montre ceux de la séance du jour
       function filtrerGuide(ids) {
         $("guide-choix").querySelectorAll("button").forEach((b) => { b.hidden = !!ids && !ids.includes(b.dataset.id); });
       }
@@ -2982,13 +2973,8 @@
       afficherPlats("tous");
 
       // Interactions
-      $("reco-commencer").addEventListener("click", commencerPlan);
-      $("plan-change-bouton").addEventListener("click", () => {
-        plan.id = etat.programme.id;
-        sauverPlan();
-        afficherPlan();
-        majBoutonCommencer();
-      });
+      $("plan-change-bouton").addEventListener("click", generer);
+      $("choix-reessayer").addEventListener("click", generer);
 
       // Les réponses des étapes 1 et 2 sont gardées dans ce navigateur
       const CLE_PROFIL = "alimentation-sport-profil-v1";
@@ -3045,12 +3031,15 @@
         plan = null;
         sauverPlan();
         afficherPlan.ouvert = false;
-        location.hash = "#programme";
+        majEtape2();
+        location.hash = "#profil";
       });
 
       restaurerProfil();
+      $("contraintes-compteur").textContent = $("contraintes").value.length;
       calculer();
       recommander();
+      majEtape2();
       afficherVue();
     })();
   </script>

@@ -81,6 +81,8 @@ function lireProfil(p) {
     ["Précisions santé", texte(p?.santeDetail, 300)],
     ["Autres contraintes", texte(p?.contraintes, 500)]
   ];
+  const remplies = lignes.filter(([k, v]) => v && !k.startsWith("Zones"));
+  if (!remplies.length) return "";
   return lignes.filter(([, v]) => v).map(([k, v]) => "- " + k + " : " + nettoie(v)).join("\n");
 }
 
