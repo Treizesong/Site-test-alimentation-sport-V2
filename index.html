@@ -540,9 +540,92 @@
       max-width: 80ch;
     }
 
+    /* Bandeaux d'accueil illustrés */
+    .hero {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      align-items: center;
+      gap: 12px 28px;
+      padding: 32px 32px 28px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 85% 20%, color-mix(in srgb, var(--energy) 16%, transparent), transparent 55%),
+        linear-gradient(135deg, color-mix(in srgb, var(--accent) 16%, var(--surface)), var(--surface) 70%);
+    }
+    .hero .intro { gap: 14px; }
+    .hero h1 { font-size: clamp(2rem, 1.3rem + 2.6vw, 3rem); }
+    .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 4px 0 0; padding: 0; }
+    .hero-tags li {
+      font-size: 0.8rem;
+      font-weight: 650;
+      padding: 4px 12px;
+      border-radius: 99px;
+      background: color-mix(in srgb, var(--surface) 70%, transparent);
+      border: 1px solid var(--line);
+    }
+    .hero-art { justify-self: center; width: 100%; max-width: 320px; }
+    .hero-art svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+    /* Couleurs des illustrations : elles suivent le thème clair ou sombre */
+    .ill-disque { fill: color-mix(in srgb, var(--accent) 20%, transparent); }
+    .ill-corps  { fill: var(--accent); }
+    .ill-bras   { stroke: var(--accent); stroke-linecap: round; fill: none; }
+    .ill-detail { stroke: var(--surface); stroke-opacity: 0.55; stroke-width: 2.5; stroke-linecap: round; fill: none; }
+    .ill-encre  { fill: var(--ink); }
+    .ill-barre  { stroke: var(--ink); stroke-linecap: round; fill: none; }
+    .ill-poids  { fill: var(--energy); }
+    .ill-ombre  { fill: var(--ink); opacity: 0.12; }
+    .ill-trou   { fill: var(--surface); }
+    .ill-texte  { fill: var(--surface); font: 700 13px var(--font-display); }
+    .ill-eclat  { stroke: var(--energy); stroke-width: 3; stroke-linecap: round; }
+
+    /* Animations des illustrations (l'origine est donnée dans le repère du dessin) */
+    .ill-avant-g, .ill-avant-d, .ill-flotte, .ill-kettle, .ill-roue, .ill-eclats {
+      transform-box: view-box;
+    }
+    .ill-avant-g { transform-origin: 58px 90px; animation: flexion-g 2.4s ease-in-out infinite; }
+    .ill-avant-d { transform-origin: 202px 90px; animation: flexion-d 2.4s ease-in-out infinite 1.2s; }
+    .ill-eclats { transform-origin: 130px 70px; animation: eclats 2.4s ease-in-out infinite; }
+    .ill-flotte { animation: flotte 3.2s ease-in-out infinite; }
+    .ill-kettle { transform-origin: 80px 112px; animation: balancier 2.8s ease-in-out infinite; }
+    .ill-roue { transform-origin: 192px 160px; animation: roule 12s linear infinite; }
+    @keyframes flexion-g { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(16deg); } }
+    @keyframes flexion-d { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-16deg); } }
+    @keyframes eclats { 0%, 100% { opacity: 0.15; transform: scale(0.9); } 50% { opacity: 1; transform: scale(1.05); } }
+    @keyframes flotte { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    @keyframes balancier { 0%, 100% { transform: rotate(-9deg); } 50% { transform: rotate(9deg); } }
+    @keyframes roule { to { transform: rotate(360deg); } }
+
+    /* Animations de la page */
+    .view:not([hidden]) { animation: apparition 0.4s ease-out; }
+    .js-anim .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .js-anim .reveal.est-visible { opacity: 1; transform: none; }
+    @keyframes apparition { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+    .btn { transition: background 0.2s, transform 0.15s, box-shadow 0.2s; }
+    .btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 18px -8px color-mix(in srgb, var(--accent) 70%, transparent); }
+    .btn:active:not(:disabled) { transform: translateY(0) scale(0.98); }
+    .cta { transition: border-color 0.2s, transform 0.2s; }
+    .cta:hover { transform: translateY(-2px); }
+    .cta .fleche { transition: transform 0.2s; }
+    .cta:hover .fleche { transform: translateX(5px); }
+    .prog-card { transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s; }
+    .prog-card:hover {
+      transform: translateY(-4px);
+      border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+      box-shadow: 0 14px 28px -18px color-mix(in srgb, var(--ink) 60%, transparent);
+    }
+    .meter span { animation: remplir 0.7s ease-out; }
+    @keyframes remplir { from { width: 0; } }
+    .choice, .pick span, .segmented label { transition: border-color 0.2s, background 0.2s, color 0.2s; }
+
     @media (max-width: 860px) {
       .layout, .ia-grid { grid-template-columns: 1fr; }
       .results { position: static; }
+      .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr); }
     }
     @media (max-width: 560px) {
       .wrap { padding: 20px 16px 40px; }
@@ -550,9 +633,11 @@
       .goals { grid-template-columns: 1fr; }
       .tabs { width: 100%; }
       .tabs a { flex: 1; text-align: center; padding: 8px 6px; }
+      .hero { grid-template-columns: 1fr; padding: 22px 18px 18px; }
+      .hero-art { max-width: 180px; grid-row: 1; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .bar-bmr, .res-body { transition: none; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
     }
   </style>
 </head>
@@ -571,10 +656,63 @@
          PAGE 1 : CALCULATEUR DE DÉPENSE ÉNERGÉTIQUE
          ===================================================== -->
     <div class="view" id="vue-calculateur">
-      <div class="intro">
-        <h1>Calculez votre dépense énergétique</h1>
-        <p class="lede">Estimez l’énergie que votre corps dépense chaque jour, puis l’apport calorique qui correspond à votre objectif.</p>
-      </div>
+      <section class="hero">
+        <div class="intro">
+          <h1>Calculez votre dépense énergétique</h1>
+          <p class="lede">Estimez l’énergie que votre corps dépense chaque jour, puis l’apport calorique qui correspond à votre objectif.</p>
+          <ul class="hero-tags">
+            <li>3 formules reconnues</li>
+            <li>Perte, maintien ou prise de masse</li>
+            <li>Résultat instantané</li>
+          </ul>
+        </div>
+        <!-- Illustration : athlète qui contracte les biceps, haltères en main -->
+        <div class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 260 225">
+            <circle class="ill-disque" cx="130" cy="118" r="98"/>
+            <ellipse class="ill-ombre" cx="130" cy="214" rx="62" ry="6"/>
+            <g class="ill-eclats">
+              <line class="ill-eclat" x1="30" y1="62" x2="18" y2="56"/>
+              <line class="ill-eclat" x1="32" y1="80" x2="18" y2="82"/>
+              <line class="ill-eclat" x1="230" y1="62" x2="242" y2="56"/>
+              <line class="ill-eclat" x1="228" y1="80" x2="242" y2="82"/>
+            </g>
+            <!-- Jambes et short -->
+            <path class="ill-bras" stroke-width="20" d="M114 160 L110 204"/>
+            <path class="ill-bras" stroke-width="20" d="M146 160 L150 204"/>
+            <ellipse class="ill-encre" cx="106" cy="208" rx="14" ry="6"/>
+            <ellipse class="ill-encre" cx="154" cy="208" rx="14" ry="6"/>
+            <path class="ill-encre" d="M101 130 H159 L164 166 H136 L130 152 L124 166 H96 Z"/>
+            <!-- Torse en V -->
+            <path class="ill-corps" d="M88 76 C104 64 156 64 172 76 L160 128 C150 140 110 140 100 128 Z"/>
+            <path class="ill-detail" d="M106 94 Q130 104 154 94 M130 100 V130 M116 110 H144 M118 120 H142"/>
+            <rect class="ill-corps" x="122" y="54" width="16" height="16" rx="5"/>
+            <circle class="ill-corps" cx="130" cy="44" r="16"/>
+            <!-- Bras gauche -->
+            <path class="ill-bras" stroke-width="18" d="M92 82 L58 90"/>
+            <ellipse class="ill-corps" cx="74" cy="80" rx="15" ry="11" transform="rotate(-10 74 80)"/>
+            <circle class="ill-corps" cx="90" cy="82" r="14"/>
+            <g class="ill-avant-g">
+              <path class="ill-bras" stroke-width="15" d="M58 90 L54 50"/>
+              <line class="ill-barre" stroke-width="5" x1="36" y1="44" x2="72" y2="44"/>
+              <rect class="ill-poids" x="30" y="32" width="8" height="24" rx="2"/>
+              <rect class="ill-poids" x="70" y="32" width="8" height="24" rx="2"/>
+              <circle class="ill-corps" cx="54" cy="44" r="9"/>
+            </g>
+            <!-- Bras droit -->
+            <path class="ill-bras" stroke-width="18" d="M168 82 L202 90"/>
+            <ellipse class="ill-corps" cx="186" cy="80" rx="15" ry="11" transform="rotate(10 186 80)"/>
+            <circle class="ill-corps" cx="170" cy="82" r="14"/>
+            <g class="ill-avant-d">
+              <path class="ill-bras" stroke-width="15" d="M202 90 L206 50"/>
+              <line class="ill-barre" stroke-width="5" x1="188" y1="44" x2="224" y2="44"/>
+              <rect class="ill-poids" x="182" y="32" width="8" height="24" rx="2"/>
+              <rect class="ill-poids" x="222" y="32" width="8" height="24" rx="2"/>
+              <circle class="ill-corps" cx="206" cy="44" r="9"/>
+            </g>
+          </svg>
+        </div>
+      </section>
 
       <main class="layout">
         <form class="panel form" id="calc" novalidate>
@@ -763,10 +901,49 @@
          PAGE 2 : PROGRAMME SPORTIF
          ===================================================== -->
     <div class="view" id="vue-programme" hidden>
-      <div class="intro">
-        <h1>Trouvez votre programme sportif</h1>
-        <p class="lede">Répondez à quelques questions. Le site compare vos réponses aux programmes disponibles et vous propose celui qui vous correspond le mieux.</p>
-      </div>
+      <section class="hero">
+        <div class="intro">
+          <h1>Trouvez votre programme sportif</h1>
+          <p class="lede">Répondez à quelques questions. Le site compare vos réponses aux programmes disponibles et vous propose celui qui vous correspond le mieux.</p>
+          <ul class="hero-tags">
+            <li>Musculation</li>
+            <li>Cardio</li>
+            <li>Poids du corps</li>
+            <li>Adapté par Claude</li>
+          </ul>
+        </div>
+        <!-- Illustration : barre olympique, kettlebell et disque de 20 kg -->
+        <div class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 260 225">
+            <circle class="ill-disque" cx="130" cy="118" r="98"/>
+            <ellipse class="ill-ombre" cx="130" cy="210" rx="96" ry="6"/>
+            <g class="ill-flotte">
+              <line class="ill-barre" stroke-width="7" x1="14" y1="58" x2="246" y2="58"/>
+              <rect class="ill-encre" x="58" y="50" width="6" height="16" rx="2"/>
+              <rect class="ill-encre" x="196" y="50" width="6" height="16" rx="2"/>
+              <rect class="ill-poids" x="30" y="22" width="14" height="72" rx="4"/>
+              <rect class="ill-poids" x="45" y="32" width="11" height="52" rx="3"/>
+              <rect class="ill-poids" x="216" y="22" width="14" height="72" rx="4"/>
+              <rect class="ill-poids" x="204" y="32" width="11" height="52" rx="3"/>
+            </g>
+            <g class="ill-kettle">
+              <path class="ill-barre" stroke-width="8" d="M64 150 C62 118 98 118 96 150"/>
+              <circle class="ill-corps" cx="80" cy="168" r="28"/>
+              <rect class="ill-corps" x="62" y="182" width="36" height="16" rx="5"/>
+              <text class="ill-texte" x="80" y="174" text-anchor="middle">16</text>
+            </g>
+            <g class="ill-roue">
+              <circle class="ill-encre" cx="192" cy="160" r="40"/>
+              <circle class="ill-detail" cx="192" cy="160" r="29"/>
+              <circle class="ill-trou" cx="192" cy="160" r="8"/>
+              <text class="ill-texte" x="192" y="139" text-anchor="middle">20 KG</text>
+            </g>
+            <line class="ill-barre" stroke-width="5" x1="118" y1="204" x2="150" y2="204"/>
+            <rect class="ill-poids" x="112" y="192" width="9" height="20" rx="2"/>
+            <rect class="ill-poids" x="147" y="192" width="9" height="20" rx="2"/>
+          </svg>
+        </div>
+      </section>
 
       <div class="layout">
         <form class="panel form" id="criteres" novalidate>
@@ -949,6 +1126,40 @@
       const kcal = (n) => entier.format(Math.round(n)) + " kcal";
       const reduireAnimations = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+      // Apparition des blocs au défilement (désactivée si l'utilisateur réduit les animations)
+      if (!reduireAnimations && "IntersectionObserver" in window) {
+        document.documentElement.classList.add("js-anim");
+        const observateur = new IntersectionObserver((entrees) => {
+          entrees.forEach((e) => {
+            if (!e.isIntersecting) return;
+            e.target.classList.add("est-visible");
+            observateur.unobserve(e.target);
+          });
+        }, { threshold: 0.08 });
+        document.querySelectorAll(".layout > .panel, .method, .panel.ia, .catalogue, footer")
+          .forEach((el) => { el.classList.add("reveal"); observateur.observe(el); });
+      }
+
+      // Fait défiler un nombre jusqu'à sa nouvelle valeur
+      const compteurs = new WeakMap();
+      function animerNombre(el, valeur) {
+        const depart = compteurs.get(el)?.valeur ?? 0; // au premier affichage, le compteur part de 0
+        cancelAnimationFrame(compteurs.get(el)?.frame);
+        if (reduireAnimations || depart === valeur) {
+          el.textContent = entier.format(valeur);
+          compteurs.set(el, { valeur });
+          return;
+        }
+        const debut = performance.now();
+        const etape = (t) => {
+          const p = Math.min(1, (t - debut) / 600);
+          const courant = Math.round(depart + (valeur - depart) * (1 - Math.pow(1 - p, 3)));
+          el.textContent = entier.format(courant);
+          compteurs.set(el, { valeur: courant, frame: p < 1 ? requestAnimationFrame(etape) : 0 });
+        };
+        compteurs.set(el, { valeur: depart, frame: requestAnimationFrame(etape) });
+      }
+
       // Ce que la page 1 transmet à la page 2 : les apports conseillés
       const etat = { calories: null };
 
@@ -1080,7 +1291,7 @@
         const bmr = Math.round(FORMULES[v.formule].calcul(v));
         const tdee = Math.round(bmr * v.activite);
 
-        $("tdee").textContent = entier.format(tdee);
+        animerNombre($("tdee"), Math.round(tdee));
         $("bmr").textContent = kcal(bmr);
         $("formule-nom").textContent = FORMULES[v.formule].nom;
 
