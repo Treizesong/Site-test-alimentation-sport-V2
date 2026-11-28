@@ -403,6 +403,194 @@
     .guide-etapes li.eviter::before { content: "!"; background: var(--energy); color: var(--surface); }
     .guide-etapes b { display: block; font-size: 0.85rem; }
     .guide-etapes span { color: var(--muted); }
+    /* Mon programme : tableau de bord */
+    .btn-large { display: block; width: 100%; text-align: center; text-decoration: none; padding: 14px 18px; font-size: 1.02rem; }
+    .plan, .plan-vide { display: grid; gap: 24px; }
+    .plan-vide { justify-items: start; padding: 32px; }
+    .plan-vide .btn-large { width: auto; }
+    .dash .intro { gap: 10px; }
+    .dash-anneau { position: relative; justify-self: center; width: 100%; max-width: 190px; }
+    .dash-anneau svg { display: block; width: 100%; height: auto; }
+    .anneau-fond { fill: none; stroke: color-mix(in srgb, var(--accent) 16%, transparent); stroke-width: 12; }
+    .anneau { fill: none; stroke: var(--accent); stroke-width: 12; stroke-linecap: round; transition: stroke-dashoffset 0.8s ease; }
+    .anneau-texte { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+    .anneau-texte b { font-family: var(--font-display); font-size: 1.9rem; line-height: 1; font-variant-numeric: tabular-nums; }
+    .anneau-texte small { color: var(--muted); font-size: 0.78rem; font-weight: 600; }
+    .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .kpi {
+      display: grid;
+      gap: 2px;
+      align-content: start;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+    .kpi small { font-size: 0.8rem; font-weight: 650; color: var(--muted); }
+    .kpi b { font-family: var(--font-display); font-size: 1.6rem; line-height: 1.15; font-variant-numeric: tabular-nums; }
+    .kpi span { font-size: 0.82rem; color: var(--muted); }
+    .macros { display: grid; gap: 6px; margin-top: 4px; }
+    .macro { display: grid; grid-template-columns: 5.6em minmax(0, 1fr) auto; align-items: center; gap: 8px; font-size: 0.82rem; }
+    .macro i { display: block; height: 8px; border-radius: 99px; background: var(--bg); overflow: hidden; }
+    .macro i span { display: block; height: 100%; border-radius: 99px; }
+    .macro b { font-family: var(--font-body); font-size: 0.82rem; font-variant-numeric: tabular-nums; }
+    .m-p { --m: var(--loss); }
+    .m-g { --m: var(--accent); }
+    .m-l { --m: var(--energy); }
+    .macro i span { background: var(--m); }
+
+    .graphe { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px; align-items: end; }
+    .graphe button {
+      font: inherit;
+      display: grid;
+      gap: 6px;
+      justify-items: center;
+      background: none;
+      border: 0;
+      padding: 6px 0 0;
+      border-radius: 8px;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .graphe button:hover, .graphe button[aria-current="true"] { background: color-mix(in srgb, var(--accent) 9%, transparent); }
+    .graphe button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .graphe .col { position: relative; width: 70%; max-width: 34px; height: 130px; display: flex; align-items: flex-end; }
+    .graphe .prevu, .graphe .fait { position: absolute; left: 0; right: 0; bottom: 0; border-radius: 6px 6px 3px 3px; }
+    .graphe .prevu { background: color-mix(in srgb, var(--accent) 22%, transparent); }
+    .graphe .fait { background: var(--accent); transition: height 0.6s ease; }
+    .graphe .allege .prevu { background: color-mix(in srgb, var(--loss) 22%, transparent); }
+    .graphe small { font-size: 0.75rem; font-weight: 650; }
+    .graphe button[aria-current="true"] small { color: var(--accent); }
+
+    .semaine-nav { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; text-align: center; }
+    .nav-fleche {
+      font: inherit;
+      font-size: 1.4rem;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .nav-fleche:disabled { opacity: 0.35; cursor: default; }
+    .nav-fleche:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .jour-panel { display: grid; gap: 18px; }
+    .jours { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+    .jours button {
+      font: inherit;
+      display: grid;
+      gap: 2px;
+      justify-items: center;
+      padding: 8px 2px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .jours button small { font-size: 0.7rem; color: var(--muted); font-weight: 600; }
+    .jours button b { font-size: 0.9rem; }
+    .jours button .pastille { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
+    .jours button.entrainement .pastille { background: var(--energy); }
+    .jours button.fait .pastille { background: var(--accent); }
+    .jours button[aria-pressed="true"] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--surface)); }
+    .jours button.aujourdhui b { color: var(--accent); }
+    .jours button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .jour-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+    .jour-seance, .jour-repas { display: grid; gap: 12px; }
+    .jour-seance h3, .jour-repas h3 { font-size: 1.15rem; }
+    .exos { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+    .exos li {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 4px 10px;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg);
+    }
+    .exos b { font-size: 0.95rem; }
+    .exos span { font-size: 0.86rem; color: var(--muted); grid-column: 1; }
+    .exos .voir {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      font: inherit;
+      font-size: 0.8rem;
+      font-weight: 650;
+      color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+      border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+      border-radius: 99px;
+      padding: 4px 10px;
+      cursor: pointer;
+    }
+    .exos .voir:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .seance-info { font-size: 0.9rem; color: var(--muted); }
+    .fait-case {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      font-weight: 650;
+      cursor: pointer;
+    }
+    .fait-case:has(input:checked) { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--surface)); }
+    .fait-case input { width: 20px; height: 20px; accent-color: var(--accent); margin: 0; }
+    .repos {
+      display: grid;
+      gap: 8px;
+      padding: 18px;
+      border-radius: 12px;
+      border: 1px dashed var(--line);
+      color: var(--muted);
+    }
+    .repos b { color: var(--ink); font-size: 1rem; }
+    .repas { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+    .repas li { display: grid; gap: 2px; padding: 10px 12px; border-radius: 10px; background: var(--bg); }
+    .repas small { font-size: 0.75rem; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.04em; }
+    .repas b { font-size: 0.95rem; }
+    .repas span { font-size: 0.84rem; color: var(--muted); }
+    .repas-total { display: grid; gap: 8px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); }
+    .repas-total p { font-size: 0.9rem; }
+    .repas-total strong { font-variant-numeric: tabular-nums; }
+
+    .plats { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+    .plat {
+      display: grid;
+      gap: 8px;
+      align-content: start;
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: var(--bg);
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .plat:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+    .plat-top { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+    .plat-top small { font-size: 0.72rem; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.04em; }
+    .plat-top em { font-style: normal; font-size: 0.75rem; color: var(--muted); }
+    .plat h3 { font-size: 1rem; }
+    .plat p { font-size: 0.84rem; color: var(--muted); }
+    .plat-macros { display: flex; flex-wrap: wrap; gap: 6px; }
+    .plat-macros span {
+      font-size: 0.75rem;
+      font-weight: 650;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: color-mix(in srgb, var(--m, var(--muted)) 14%, var(--surface));
+      font-variant-numeric: tabular-nums;
+    }
+    .plat-macros .kcal { --m: var(--energy); }
+    .plan-actions { text-align: center; }
+    #guide-place-plan .guide { padding: 0; border: 0; background: none; border-top: 1px solid var(--line); border-radius: 0; padding-top: 18px; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .lien-bouton { font: inherit; background: none; border: 0; color: var(--muted); text-decoration: underline; cursor: pointer; padding: 4px; }
+
     /* Couleurs du personnage animé */
     .g-sol { stroke: var(--line); stroke-width: 3; stroke-linecap: round; }
     .g-membre { stroke: var(--accent); stroke-linecap: round; fill: none; }
@@ -717,7 +905,8 @@
     .choice, .pick span, .segmented label { transition: border-color 0.2s, background 0.2s, color 0.2s; }
 
     @media (max-width: 860px) {
-      .layout, .ia-grid, .guide-grid { grid-template-columns: 1fr; }
+      .layout, .ia-grid, .guide-grid, .jour-grid { grid-template-columns: 1fr; }
+      .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .results { position: static; }
       .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr); }
     }
@@ -729,6 +918,13 @@
       .tabs a { flex: 1; text-align: center; padding: 8px 6px; }
       .hero { grid-template-columns: 1fr; padding: 22px 18px 18px; }
       .hero-art { max-width: 180px; grid-row: 1; }
+      .dash-anneau { max-width: 150px; grid-row: 1; }
+      .tabs a { font-size: 0.8rem; padding: 8px 4px; }
+      .kpi-macros { grid-column: 1 / -1; }
+      .graphe { gap: 3px; }
+      .graphe .col { height: 100px; width: 80%; }
+      .jours button { padding: 6px 0; }
+      .plan-vide { padding: 22px 18px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -743,6 +939,7 @@
       <nav class="tabs" aria-label="Pages du site">
         <a href="#calculateur" id="nav-calculateur">Dépense énergétique</a>
         <a href="#programme" id="nav-programme">Programme sportif</a>
+        <a href="#mon-programme" id="nav-mon-programme">Mon programme</a>
       </nav>
     </header>
 
@@ -1168,6 +1365,8 @@
             <ol class="semaine" id="reco-semaine"></ol>
           </div>
           <div class="nutri" id="reco-nutri"></div>
+          <button type="button" class="btn btn-large" id="reco-commencer">Commencer ce programme sur 12 semaines</button>
+          <p class="hint">Séances jour par jour, repas adaptés à vos calories et suivi de votre progression.</p>
         </section>
       </div>
 
@@ -1232,10 +1431,97 @@
       </section>
     </div>
 
+    <!-- =====================================================
+         PAGE 3 : MON PROGRAMME SUR 12 SEMAINES
+         Rempli par le script (section 6). Le suivi est gardé dans ce navigateur.
+         ===================================================== -->
+    <div class="view" id="vue-mon-programme" hidden>
+      <section class="panel plan-vide" id="plan-vide">
+        <h1>Votre programme sur 12 semaines</h1>
+        <p class="lede">Répondez d’abord au questionnaire : le site choisira le programme qui vous correspond, puis construira vos 12 semaines, jour par jour, avec vos séances et vos repas.</p>
+        <a class="btn btn-large" href="#programme">Trouver mon programme</a>
+      </section>
+
+      <div class="plan" id="plan" hidden>
+        <!-- Tableau de bord -->
+        <section class="hero dash">
+          <div class="intro">
+            <p class="res-label" id="dash-bloc"></p>
+            <h1 id="dash-titre"></h1>
+            <p class="lede" id="dash-resume"></p>
+          </div>
+          <div class="dash-anneau" aria-hidden="true">
+            <svg viewBox="0 0 120 120">
+              <circle class="anneau-fond" cx="60" cy="60" r="50"/>
+              <circle class="anneau" id="dash-anneau" cx="60" cy="60" r="50" transform="rotate(-90 60 60)"/>
+            </svg>
+            <div class="anneau-texte"><b id="dash-pct">0 %</b><small>du programme</small></div>
+          </div>
+        </section>
+
+        <div class="kpis">
+          <div class="kpi"><small>Semaine</small><b id="kpi-semaine"></b><span id="kpi-semaine-note"></span></div>
+          <div class="kpi"><small>Séances cette semaine</small><b id="kpi-seances"></b><span id="kpi-seances-note"></span></div>
+          <div class="kpi"><small>Objectif calorique</small><b id="kpi-kcal"></b><span id="kpi-kcal-note"></span></div>
+          <div class="kpi kpi-macros">
+            <small>Macros par jour</small>
+            <div class="macros" id="kpi-macros"></div>
+          </div>
+        </div>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Vos 12 semaines</h2>
+            <p class="hint">Barres claires : charge d’entraînement prévue. Barres pleines : séances faites. Cliquez sur une semaine pour l’ouvrir.</p>
+          </div>
+          <div class="graphe" id="dash-graphe"></div>
+        </section>
+
+        <!-- Semaine et jour -->
+        <section class="panel jour-panel" aria-labelledby="jour-titre">
+          <div class="semaine-nav">
+            <button type="button" class="nav-fleche" id="sem-prec" aria-label="Semaine précédente">‹</button>
+            <div>
+              <h2 id="sem-titre"></h2>
+              <p class="hint" id="sem-consigne"></p>
+            </div>
+            <button type="button" class="nav-fleche" id="sem-suiv" aria-label="Semaine suivante">›</button>
+          </div>
+          <div class="jours" id="jours" role="group" aria-label="Jours de la semaine"></div>
+
+          <div class="jour-grid">
+            <div class="jour-seance">
+              <h3 id="jour-titre"></h3>
+              <div id="jour-seance"></div>
+            </div>
+            <div class="jour-repas">
+              <h3>Vos repas du jour</h3>
+              <div id="jour-repas"></div>
+            </div>
+          </div>
+          <div id="guide-place-plan"></div>
+        </section>
+
+        <!-- Catalogue de plats -->
+        <section class="panel" aria-labelledby="plats-titre">
+          <div class="panel-head">
+            <h2 id="plats-titre">Catalogue de plats équilibrés</h2>
+            <p class="hint">Valeurs pour une portion standard. Dans vos repas du jour, les portions sont ajustées à votre objectif calorique.</p>
+          </div>
+          <div class="guide-choix" id="plats-filtres" role="group" aria-label="Filtrer les plats"></div>
+          <div class="plats" id="plats"></div>
+        </section>
+
+        <p class="note plan-actions">
+          <button type="button" class="lien-bouton" id="plan-reset">Arrêter ce programme et en choisir un autre</button>
+        </p>
+      </div>
+    </div>
+
     <footer>
       <p>Estimations et programmes indicatifs pour un adulte en bonne santé, qui ne remplacent pas l’avis d’un médecin, d’un diététicien ou d’un coach. Non adaptés pendant la grossesse ou l’allaitement. Après une longue pause ou en cas de problème de santé, consultez un médecin avant de reprendre le sport.</p>
       <p>L’apport conseillé pour perdre du poids ne descend jamais sous 1&#8239;500 kcal par jour pour un homme et 1&#8239;200 kcal pour une femme, seuils couramment retenus en l’absence de suivi médical.</p>
-      <p>Tout se calcule dans votre navigateur&nbsp;: aucune donnée n’est envoyée ni enregistrée.</p>
+      <p>Les calculs se font dans votre navigateur. Le suivi de votre programme est enregistré uniquement sur cet appareil, jamais sur un serveur.</p>
     </footer>
   </div>
 
@@ -1293,7 +1579,8 @@
          ===================================================== */
       const VUES = {
         calculateur: { id: "vue-calculateur", titre: "Calculateur de dépense énergétique" },
-        programme:   { id: "vue-programme",   titre: "Programme sportif" }
+        programme:   { id: "vue-programme",   titre: "Programme sportif" },
+        "mon-programme": { id: "vue-mon-programme", titre: "Mon programme sur 12 semaines" }
       };
 
       function afficherVue() {
@@ -1306,6 +1593,8 @@
           else lien.removeAttribute("aria-current");
         });
         document.title = VUES[nom].titre;
+        if (nom === "mon-programme") afficherPlan();
+        placerGuide(nom);
         window.scrollTo(0, 0);
       }
 
@@ -2114,7 +2403,7 @@
       }
 
       function boucleGuide(maintenant) {
-        if (guide.dernier !== null && !$("vue-programme").hidden) {
+        if (guide.dernier !== null && $("guide").offsetParent !== null) {
           guide.t = (guide.t + (maintenant - guide.dernier) / (guide.mvt.duree || 3200)) % 1;
           dessinerMouvement();
         }
@@ -2159,6 +2448,467 @@
       });
       lectureGuide(!reduireAnimations);
       choisirMouvement(MOUVEMENTS[0]);
+
+
+      /* =====================================================
+         6. MON PROGRAMME SUR 12 SEMAINES
+         Le programme recommandé est découpé en 3 blocs de progression,
+         avec une semaine allégée toutes les 4 semaines. Chaque jour donne
+         la séance (ou le repos) et des repas calés sur l'objectif calorique.
+         Le suivi est gardé dans le navigateur (localStorage) : rien n'est envoyé.
+         ===================================================== */
+      const CLE_PLAN = "alimentation-sport-plan-v1";
+      const NOMS_JOURS = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"];
+      // Jours d'entraînement selon le nombre de séances (0 = lundi)
+      const JOURS_SEANCE = { 1: [2], 2: [0, 3], 3: [0, 2, 4], 4: [0, 1, 3, 4], 5: [0, 1, 2, 4, 5], 6: [0, 1, 2, 3, 4, 5] };
+      // Charge d'entraînement relative de chaque semaine (pour le graphique)
+      const CHARGE = [1, 1.08, 1.16, 0.6, 1.2, 1.28, 1.36, 0.65, 1.4, 1.48, 1.56, 0.75];
+
+      function phase(semaine) {
+        if (semaine === 4 || semaine === 8) return { cle: "allege", nom: "Semaine allégée",
+          consigne: "Semaine de récupération : moins de séries et des charges plus légères, pour assimiler le travail des semaines précédentes." };
+        if (semaine === 12) return { cle: "bilan", nom: "Semaine bilan",
+          consigne: "Dernière semaine : volume réduit et test de vos progrès. Comparez avec vos débuts !" };
+        if (semaine <= 3) return { cle: "b1", nom: "Bloc 1 · Adaptation",
+          consigne: "Apprenez les mouvements avec des charges modérées : finissez chaque série en gardant 2 à 3 répétitions en réserve." };
+        if (semaine <= 7) return { cle: "b2", nom: "Bloc 2 · Développement",
+          consigne: "Augmentez un peu les charges (environ 2,5 kg sur les gros mouvements) dès que toutes les répétitions passent." };
+        return { cle: "b3", nom: "Bloc 3 · Intensification",
+          consigne: "Charges plus lourdes, moins de répétitions. Reposez-vous 2 minutes entre les séries des gros mouvements." };
+      }
+
+      // Séries et répétitions selon le type d'exercice et la phase
+      const DOSAGE = {
+        poly:    { b1: "3 séries × 12 répétitions · repos 90 s", allege: "2 séries × 10 · charge réduite de 20 %", b2: "4 séries × 10 · repos 90 s", b3: "4 séries × 6 à 8 · repos 2 min", bilan: "3 séries × 5 · charge de test : notez votre record" },
+        iso:     { b1: "3 séries × 15 · repos 60 s", allege: "2 séries × 12", b2: "3 séries × 12 · repos 60 s", b3: "4 séries × 10 · repos 75 s", bilan: "3 séries × 12" },
+        gainage: { b1: "3 × 30 s", allege: "2 × 30 s", b2: "3 × 45 s", b3: "3 × 60 s", bilan: "1 essai : tenez le plus longtemps possible" }
+      };
+      const FORMAT_CIRCUIT = {
+        b1: "30 s d’effort, 30 s de repos, 3 tours", allege: "30 s d’effort, 30 s de repos, 2 tours", b2: "40 s d’effort, 20 s de repos, 4 tours",
+        b3: "45 s d’effort, 15 s de repos, 4 à 5 tours", bilan: "40 s d’effort, 20 s de repos, 4 tours : comptez vos répétitions et comparez"
+      };
+      const EX = (nom, mvt = null, type = "poly") => ({ nom, mvt, type });
+      const GAINAGE = EX("Gainage (planche)", "planche", "gainage");
+      const CARDIO_FIN = "Puis 20 min de cardio modéré : vélo, rameur ou tapis.";
+
+      // Les séances de chaque programme du catalogue. « cycle » : on enchaîne A, B, A, B… d'une semaine à l'autre.
+      const SEANCES = {
+        recompo: { seances: [
+          { titre: "Musculation A + cardio", type: "muscu", exos: [EX("Squat", "squat"), EX("Développé couché", "couche"), EX("Rowing barre", "rowing"), GAINAGE], fin: CARDIO_FIN },
+          { titre: "Fractionné", type: "fractionne" },
+          { titre: "Musculation B + cardio", type: "muscu", exos: [EX("Soulevé de terre roumain", "souleve"), EX("Développé militaire", "militaire"), EX("Tractions ou tirage vertical", "tractions"), EX("Fentes", "fentes")], fin: CARDIO_FIN },
+          { titre: "Endurance", type: "endurance" }
+        ] },
+        fullbody: { cycle: true, seances: [
+          { titre: "Full body A", type: "muscu", exos: [EX("Squat goblet", "squat"), EX("Développé couché aux haltères", "couche"), EX("Rowing un bras", "rowing"), GAINAGE] },
+          { titre: "Full body B", type: "muscu", exos: [EX("Soulevé de terre roumain aux haltères", "souleve"), EX("Développé militaire aux haltères", "militaire"), EX("Pompes", "pompes"), EX("Fentes", "fentes")] }
+        ] },
+        hautbas: { seances: [
+          { titre: "Haut du corps A", type: "muscu", exos: [EX("Développé couché", "couche"), EX("Rowing barre", "rowing"), EX("Développé militaire", "militaire"), EX("Tractions", "tractions"), EX("Curl biceps", null, "iso"), EX("Extensions triceps", null, "iso")] },
+          { titre: "Bas du corps A", type: "muscu", exos: [EX("Squat", "squat"), EX("Soulevé de terre roumain", "souleve"), EX("Presse à cuisses"), EX("Mollets debout", null, "iso"), GAINAGE] },
+          { titre: "Haut du corps B", type: "muscu", exos: [EX("Développé incliné", "couche"), EX("Tirage horizontal", "rowing"), EX("Élévations latérales", null, "iso"), EX("Dips")] },
+          { titre: "Bas du corps B", type: "muscu", exos: [EX("Soulevé de terre", "souleve"), EX("Fentes bulgares", "fentes"), EX("Leg curl", null, "iso"), EX("Hip thrust")] }
+        ] },
+        ppl: { seances: [
+          { titre: "Push : pousser", type: "muscu", exos: [EX("Développé couché", "couche"), EX("Développé militaire", "militaire"), EX("Écartés aux haltères", null, "iso"), EX("Extensions triceps", null, "iso")] },
+          { titre: "Pull : tirer", type: "muscu", exos: [EX("Tractions", "tractions"), EX("Rowing barre", "rowing"), EX("Face pull", null, "iso"), EX("Curl biceps", null, "iso")] },
+          { titre: "Legs : jambes", type: "muscu", exos: [EX("Squat", "squat"), EX("Soulevé de terre roumain", "souleve"), EX("Presse à cuisses"), EX("Leg curl", null, "iso"), EX("Mollets", null, "iso")] }
+        ] },
+        circuit: { cycle: true, seances: [
+          { titre: "Circuit A", type: "circuit", exos: [EX("Pompes", "pompes"), EX("Squats", "squat"), EX("Fentes alternées", "fentes"), EX("Mountain climbers"), GAINAGE] },
+          { titre: "Circuit B", type: "circuit", exos: [EX("Burpees"), EX("Pont fessier"), EX("Dips sur une chaise"), EX("Jumping jacks"), EX("Gainage latéral", "planche", "gainage")] }
+        ] },
+        endurance: { seances: [
+          { titre: "Endurance fondamentale", type: "endurance" },
+          { titre: "Intervalles", type: "fractionne" },
+          { titre: "Sortie longue", type: "longue" },
+          { titre: "Endurance fondamentale", type: "endurance" }
+        ] },
+        sport: { seances: [
+          { titre: "Votre sport", type: "sport" },
+          { titre: "Renforcement", type: "muscu", exos: [EX("Squats", "squat"), EX("Fentes", "fentes"), EX("Pompes", "pompes"), GAINAGE] },
+          { titre: "Votre sport", type: "sport" },
+          { titre: "Votre sport ou match", type: "sport" }
+        ] },
+        douce: { seances: [
+          { titre: "Marche active", type: "marche" },
+          { titre: "Yoga ou pilates", type: "yoga" },
+          { titre: "Mobilité", type: "mobilite" }
+        ] }
+      };
+
+      // Consigne des séances sans liste d'exercices, qui progresse au fil des semaines
+      function consigneCardio(type, semaine, ph) {
+        const allege = ph.cle === "allege" || ph.cle === "bilan";
+        const minutes = (base, pas, max) => Math.round(Math.min(base + pas * (semaine - 1), max) * (allege ? 0.7 : 1) / 5) * 5;
+        switch (type) {
+          case "endurance": return minutes(30, 3, 60) + " min à allure facile, où vous pouvez parler sans être essoufflé. Débutant : alternez 2 min de course et 1 min de marche.";
+          case "fractionne": {
+            const reps = { b1: 6, allege: 4, b2: 8, b3: 10, bilan: 6 }[ph.cle];
+            const effort = ph.cle === "b3" ? "45 s rapides et 75 s lentes" : "30 s rapides et 90 s lentes";
+            return "10 min d’échauffement, puis " + reps + " fois " + effort + " (course, vélo ou rameur), et 5 min de retour au calme.";
+          }
+          case "longue": return "Sortie longue de " + minutes(40, 5, 90) + " min à allure confortable. Buvez régulièrement.";
+          case "marche": return "Marche active de " + minutes(30, 2, 50) + " min d’un pas soutenu. À partir du bloc 2, ajoutez des côtes ou des escaliers.";
+          case "yoga": return (ph.cle === "b3" ? 40 : 30) + " min de yoga ou de pilates, en cours ou avec une vidéo guidée.";
+          case "mobilite": return "20 min d’étirements et de mobilité des hanches, des épaules et du dos, idéalement le soir.";
+          default: return "Votre sport : entraînement ou match. Échauffez-vous 10 min avant et étirez-vous après.";
+        }
+      }
+
+      // Les séances d'une semaine, placées sur les jours (index 0 = lundi)
+      function semaineDuPlan(plan, semaine) {
+        const def = SEANCES[plan.id];
+        const n = plan.seances;
+        const jours = JOURS_SEANCE[n] || JOURS_SEANCE[3];
+        const liste = jours.map((jour, k) => {
+          const i = def.cycle ? ((semaine - 1) * n + k) % def.seances.length : k % def.seances.length;
+          return [jour, def.seances[i]];
+        });
+        return new Map(liste);
+      }
+
+      /* ---------- Les plats (valeurs pour une portion standard, en grammes) ---------- */
+      const PLAT = (type, nom, ingredients, p, g, l, temps, vege = false) =>
+        ({ type, nom, ingredients, p, g, l, kcal: Math.round(p * 4 + g * 4 + l * 9), temps, vege });
+      const PLATS = [
+        PLAT("pd", "Porridge banane et beurre de cacahuète", "60 g de flocons d’avoine, 250 ml de lait demi-écrémé, ½ banane, 10 g de beurre de cacahuète.", 18, 70, 14, 5, true),
+        PLAT("pd", "Omelette, pain complet et avocat", "3 œufs, 2 tranches de pain complet, ½ avocat, quelques tomates cerises.", 24, 30, 24, 10, true),
+        PLAT("pd", "Skyr, granola et fruits rouges", "200 g de skyr, 40 g de granola peu sucré, 100 g de fruits rouges.", 26, 45, 8, 3, true),
+        PLAT("pd", "Pancakes protéinés à la banane", "2 œufs, 40 g de flocons d’avoine, 1 banane, 100 g de fromage blanc, cannelle.", 28, 55, 12, 15, true),
+        PLAT("pd", "Tartines saumon fumé et fromage frais", "2 tranches de pain complet, 50 g de saumon fumé, 30 g de fromage frais léger, aneth.", 24, 40, 14, 5),
+        PLAT("pd", "Smoothie bowl vert", "150 g de fromage blanc, 1 banane, une poignée d’épinards, 10 g de graines de chia, 20 g de muesli.", 22, 50, 10, 5, true),
+        PLAT("dej", "Bowl poulet, riz complet et brocolis", "150 g de blanc de poulet, 80 g de riz complet (cru), brocolis, sauce yaourt citron.", 45, 70, 12, 20),
+        PLAT("dej", "Saumon, quinoa et légumes rôtis", "130 g de pavé de saumon, 70 g de quinoa (cru), poivrons et courgettes rôtis.", 38, 55, 22, 25),
+        PLAT("dej", "Wrap complet dinde et houmous", "1 grande galette complète, 100 g de dinde, 40 g de houmous, crudités.", 34, 50, 16, 10),
+        PLAT("dej", "Salade de lentilles, feta et œuf", "80 g de lentilles (crues), 30 g de feta, 1 œuf dur, tomates, concombre, vinaigrette légère.", 28, 50, 18, 15, true),
+        PLAT("dej", "Pâtes complètes à la bolognaise", "90 g de pâtes complètes (crues), 120 g de bœuf haché 5 %, sauce tomate maison.", 40, 80, 14, 20),
+        PLAT("dej", "Buddha bowl tofu et patate douce", "120 g de tofu, 150 g de patate douce, 80 g de pois chiches, chou rouge, sauce tahini.", 26, 70, 18, 25, true),
+        PLAT("dej", "Poke bowl thon, edamame et avocat", "120 g de thon, 70 g de riz (cru), 50 g d’edamame, ¼ d’avocat, concombre.", 38, 65, 18, 15),
+        PLAT("dej", "Chili con carne et riz", "120 g de bœuf haché 5 %, 100 g de haricots rouges, 60 g de riz (cru), tomates, épices.", 38, 75, 14, 30),
+        PLAT("din", "Cabillaud, purée de patate douce", "150 g de cabillaud, 200 g de patate douce en purée, haricots verts.", 35, 45, 8, 25),
+        PLAT("din", "Omelette aux légumes et salade", "3 œufs, champignons, épinards, 1 tranche de pain complet, salade verte.", 26, 30, 20, 15, true),
+        PLAT("din", "Curry de poulet coco léger", "130 g de poulet, 60 g de riz basmati (cru), 50 ml de lait de coco léger, légumes.", 38, 60, 16, 25),
+        PLAT("din", "Steak haché, pommes de terre et courgettes", "1 steak haché 5 % (125 g), 200 g de pommes de terre vapeur, courgettes poêlées.", 36, 45, 12, 20),
+        PLAT("din", "Dahl de lentilles corail et épinards", "80 g de lentilles corail (crues), épinards, tomates, 50 g de riz (cru), épices.", 24, 75, 10, 25, true),
+        PLAT("din", "Saumon, boulgour et ratatouille", "120 g de saumon, 60 g de boulgour (cru), ratatouille maison.", 34, 50, 20, 30),
+        PLAT("din", "Tofu sauté aux légumes et nouilles soba", "120 g de tofu, 60 g de nouilles soba, brocolis, carottes, sauce soja et gingembre.", 26, 60, 14, 20, true),
+        PLAT("din", "Velouté de légumes et tartine œuf-avocat", "Velouté maison (courge, carottes), 1 tranche de pain complet, 1 œuf, ¼ d’avocat.", 18, 40, 18, 25, true),
+        PLAT("col", "Fromage blanc et miel", "200 g de fromage blanc 0 %, 10 g de miel.", 16, 18, 0, 2, true),
+        PLAT("col", "Pomme et amandes", "1 pomme, 20 g d’amandes.", 5, 22, 11, 1, true),
+        PLAT("col", "Shake protéiné et banane", "30 g de protéine en poudre, 250 ml d’eau ou de lait végétal, 1 banane.", 26, 30, 3, 2, true),
+        PLAT("col", "Galettes de riz et beurre de cacahuète", "3 galettes de riz, 15 g de beurre de cacahuète.", 8, 22, 9, 2, true),
+        PLAT("col", "Œufs durs et tomates cerises", "2 œufs durs, une poignée de tomates cerises.", 13, 4, 10, 10, true),
+        PLAT("col", "Skyr nature et noix", "150 g de skyr, 15 g de noix.", 18, 8, 10, 2, true),
+        PLAT("col", "Houmous, légumes et pain pita", "50 g de houmous, bâtonnets de carotte et concombre, ½ pain pita complet.", 8, 30, 9, 5, true)
+      ];
+      const TYPES_PLAT = { pd: "Petit-déjeuner", dej: "Déjeuner", din: "Dîner", col: "Collation" };
+      const parType = (t) => PLATS.filter((p) => p.type === t);
+
+      // Objectif en protéines (g/kg), glucides et lipides
+      function macrosCibles(plan) {
+        const gParKg = { perte: 2, maintien: 1.6, prise: 1.8 }[plan.objectif];
+        const partLipides = plan.objectif === "maintien" ? 0.3 : 0.25;
+        const p = Math.round(plan.poids * gParKg);
+        const l = Math.round(plan.kcal * partLipides / 9);
+        const g = Math.max(0, Math.round((plan.kcal - p * 4 - l * 9) / 4));
+        return { p, g, l };
+      }
+
+      // Les repas d'un jour : un plat de chaque type, qui change chaque jour, portions ajustées aux calories
+      function repasDuJour(plan, semaine, jour) {
+        const d = (semaine - 1) * 7 + jour;
+        const choix = [
+          parType("pd")[d % parType("pd").length],
+          parType("dej")[(d * 3) % parType("dej").length],
+          parType("din")[(d * 5 + 3) % parType("din").length],
+          parType("col")[(d * 2) % parType("col").length]
+        ];
+        if (plan.kcal > 2600) choix.push(parType("col")[(d * 2 + 3) % parType("col").length]);
+        const total = choix.reduce((t, p) => t + p.kcal, 0);
+        const facteur = Math.min(2.2, Math.max(0.6, Math.round((plan.kcal / total) * 20) / 20));
+        return { facteur, plats: choix };
+      }
+
+      /* ---------- Sauvegarde dans le navigateur ---------- */
+      let plan = null;
+      const vue = { semaine: 1, jour: 0 };
+      function lirePlan() {
+        try { plan = JSON.parse(localStorage.getItem(CLE_PLAN)) || null; } catch (e) { plan = null; }
+        if (plan && !SEANCES[plan.id]) plan = null;
+      }
+      function sauverPlan() {
+        try {
+          if (plan) localStorage.setItem(CLE_PLAN, JSON.stringify(plan));
+          else localStorage.removeItem(CLE_PLAN);
+        } catch (e) { /* stockage indisponible : le suivi reste valable jusqu'à la fermeture de la page */ }
+      }
+
+      const jourDeSemaine = (date) => (date.getDay() + 6) % 7;
+      const aMinuit = (date) => new Date(date.getFullYear(), date.getMonth(), date.getDate());
+      const dateDebut = () => { const [a, m, j] = plan.debut.split("-").map(Number); return new Date(a, m - 1, j); };
+      const dateDuJour = (semaine, jour) => { const d = dateDebut(); d.setDate(d.getDate() + (semaine - 1) * 7 + jour); return d; };
+      const formatDate = (d, options) => d.toLocaleDateString("fr-FR", options);
+      const pasCommence = () => aMinuit(new Date()) < dateDebut();
+      function semaineActuelle() {
+        const ecart = Math.floor((aMinuit(new Date()) - dateDebut()) / 86400000);
+        return Math.min(12, Math.max(1, Math.floor(ecart / 7) + 1));
+      }
+
+      function commencerPlan() {
+        const objectif = formProg.elements.objectif.value;
+        const p = etat.programme;
+        const def = p.seances;
+        const voulu = Number(formProg.elements.seances.value) || def[0];
+        lirePlan();
+        if (plan && plan.faites.length && !window.confirm("Remplacer votre programme en cours ? Le suivi de vos séances sera effacé.")) return;
+        const k = etat.calories;
+        const kcal = k ? (k[objectif] ?? k.maintien) : 2000;
+        // Le programme commence le lundi de cette semaine, ou le lundi suivant à partir du jeudi
+        const lundi = aMinuit(new Date());
+        const j = jourDeSemaine(lundi);
+        lundi.setDate(lundi.getDate() + (j >= 3 ? 7 - j : -j));
+        plan = {
+          id: p.id, nom: p.nom, objectif, seances: Math.min(def[1], Math.max(def[0], voulu)), duree: p.duree,
+          kcal, avisMedical: !!k && k[objectif] === null, sansCalcul: !k,
+          poids: Number($("poids").value) || 75,
+          debut: lundi.getFullYear() + "-" + String(lundi.getMonth() + 1).padStart(2, "0") + "-" + String(lundi.getDate()).padStart(2, "0"),
+          faites: []
+        };
+        sauverPlan();
+        vue.semaine = 1;
+        vue.jour = pasCommence() ? 0 : jourDeSemaine(new Date());
+        afficherPlan.ouvert = true;
+        location.hash = "#mon-programme";
+      }
+
+      /* ---------- Affichage ---------- */
+      const NOM_OBJECTIF = { perte: "Perte de poids", maintien: "Forme et maintien", prise: "Prise de masse" };
+      const fait = (semaine, jour) => plan.faites.includes(semaine + "-" + jour);
+      const faitesSemaine = (semaine) => plan.faites.filter((f) => f.startsWith(semaine + "-")).length;
+
+      function barreMacro(nom, classe, valeur, cible) {
+        const pct = Math.min(100, Math.round((valeur / cible) * 100));
+        return '<div class="macro ' + classe + '"><span>' + nom + '</span><i><span style="width:' + pct + '%"></span></i><b>' +
+          entier.format(valeur) + (cible !== valeur ? " / " + entier.format(cible) : "") + " g</b></div>";
+      }
+
+      function afficherPlan() {
+        lirePlan();
+        $("plan-vide").hidden = !!plan;
+        $("plan").hidden = !plan;
+        if (!plan) return;
+        const actuelle = semaineActuelle();
+        if (!afficherPlan.ouvert) {
+          vue.semaine = actuelle;
+          vue.jour = pasCommence() ? 0 : jourDeSemaine(new Date());
+          afficherPlan.ouvert = true;
+        }
+        afficherTableau(actuelle);
+        afficherSemaine(actuelle);
+      }
+
+      function afficherTableau(actuelle) {
+        const total = plan.seances * 12;
+        const faites = plan.faites.length;
+        const pct = Math.round((faites / total) * 100);
+        const ph = phase(actuelle);
+        $("dash-bloc").textContent = "Semaine " + actuelle + " sur 12 · " + ph.nom;
+        $("dash-titre").textContent = plan.nom;
+        $("dash-resume").textContent = plan.seances + " séances par semaine · " + NOM_OBJECTIF[plan.objectif] +
+          (pasCommence() ? " · commence le " : " · commencé le ") + formatDate(dateDebut(), { weekday: "long", day: "numeric", month: "long" });
+        const tour = 2 * Math.PI * 50;
+        $("dash-anneau").setAttribute("stroke-dasharray", tour.toFixed(1));
+        $("dash-anneau").setAttribute("stroke-dashoffset", (tour * (1 - faites / total)).toFixed(1));
+        $("dash-pct").textContent = pct + " %";
+
+        $("kpi-semaine").textContent = actuelle + " / 12";
+        $("kpi-semaine-note").textContent = ph.nom;
+        const prevues = semaineDuPlan(plan, actuelle);
+        $("kpi-seances").textContent = faitesSemaine(actuelle) + " / " + prevues.size;
+        const aujourdhui = jourDeSemaine(new Date());
+        const prochaine = [...prevues.keys()].find((j) => j >= aujourdhui && !fait(actuelle, j));
+        const restantes = prevues.size - faitesSemaine(actuelle);
+        $("kpi-seances-note").textContent = pasCommence() ? "Début " + formatDate(dateDebut(), { weekday: "long", day: "numeric", month: "long" })
+          : restantes === 0 ? "Semaine terminée, bravo !"
+          : prochaine !== undefined ? "Prochaine : " + (prochaine === aujourdhui ? "aujourd’hui" : NOMS_JOURS[prochaine].toLowerCase())
+          : restantes + (restantes > 1 ? " séances à rattraper" : " séance à rattraper") + " si vous le pouvez";
+        $("kpi-kcal").textContent = entier.format(plan.kcal) + " kcal";
+        $("kpi-kcal-note").textContent = plan.sansCalcul ? "Valeur par défaut : faites le calcul de dépense"
+          : plan.avisMedical ? "Maintien : demandez conseil avant de réduire" : NOM_OBJECTIF[plan.objectif] + ", par jour";
+        const m = macrosCibles(plan);
+        $("kpi-macros").innerHTML =
+          barreMacro("Protéines", "m-p", m.p, m.p) + barreMacro("Glucides", "m-g", m.g, m.g) + barreMacro("Lipides", "m-l", m.l, m.l);
+
+        // Graphique des 12 semaines
+        const max = Math.max(...CHARGE);
+        $("dash-graphe").innerHTML = CHARGE.map((c, i) => {
+          const s = i + 1;
+          const haut = Math.round((c / max) * 100);
+          const ratio = faitesSemaine(s) / plan.seances;
+          return '<button type="button" data-semaine="' + s + '" class="' + (phase(s).cle === "allege" || s === 12 ? "allege" : "") +
+            '" aria-current="' + (s === vue.semaine) + '" aria-label="Semaine ' + s + " : " + faitesSemaine(s) + " séances faites sur " + plan.seances + '">' +
+            '<span class="col"><span class="prevu" style="height:' + haut + '%"></span><span class="fait" style="height:' + Math.round(haut * Math.min(1, ratio)) + '%"></span></span>' +
+            "<small>S" + s + "</small></button>";
+        }).join("");
+      }
+
+      function afficherSemaine(actuelle) {
+        const s = vue.semaine;
+        const ph = phase(s);
+        $("sem-titre").textContent = "Semaine " + s + (s === actuelle ? " (en cours)" : "") + " · " + ph.nom;
+        $("sem-consigne").textContent = ph.consigne;
+        $("sem-prec").disabled = s === 1;
+        $("sem-suiv").disabled = s === 12;
+        const prevues = semaineDuPlan(plan, s);
+        const aujourdhui = aMinuit(new Date()).getTime();
+        $("jours").innerHTML = NOMS_JOURS.map((nom, j) => {
+          const date = dateDuJour(s, j);
+          const classes = [prevues.has(j) ? "entrainement" : "", fait(s, j) ? "fait" : "", date.getTime() === aujourdhui ? "aujourdhui" : ""].join(" ");
+          return '<button type="button" data-jour="' + j + '" class="' + classes + '" aria-pressed="' + (j === vue.jour) + '">' +
+            "<small>" + nom.slice(0, 3) + "</small><b>" + date.getDate() + '</b><span class="pastille" aria-hidden="true"></span>' +
+            '<span class="sr">' + (prevues.has(j) ? (fait(s, j) ? " séance faite" : " séance prévue") : " repos") + "</span></button>";
+        }).join("");
+        afficherJour(prevues.get(vue.jour) || null);
+      }
+
+      function afficherJour(seance) {
+        const s = vue.semaine, j = vue.jour;
+        const ph = phase(s);
+        const date = dateDuJour(s, j);
+        $("jour-titre").textContent = NOMS_JOURS[j] + " " + formatDate(date, { day: "numeric", month: "long" }) + " · " + (seance ? seance.titre : "Repos");
+        let html = "";
+        const mouvements = [];
+        if (!seance) {
+          const lendemain = semaineDuPlan(plan, s).has(j - 1);
+          html = '<div class="repos"><b>' + (lendemain ? "Récupération" : "Repos actif") + "</b><p>" +
+            (lendemain ? "Laissez vos muscles récupérer : c’est pendant le repos qu’ils progressent. Dormez 7 à 9 heures."
+              : "Une marche de 20 à 30 minutes et 10 minutes de mobilité suffisent. Rien d’intense aujourd’hui.") + "</p></div>";
+        } else {
+          if (seance.exos) {
+            if (seance.type === "circuit") html += '<p class="seance-info"><strong>Format :</strong> ' + FORMAT_CIRCUIT[ph.cle] + ". Enchaînez les exercices sans pause, puis récupérez 1 min 30 entre les tours.</p>";
+            else html += '<p class="seance-info">Environ ' + plan.duree + " min. Échauffez-vous 10 min (cardio léger et quelques séries à vide).</p>";
+            html += '<ol class="exos">' + seance.exos.map((e) => {
+              if (e.mvt && !mouvements.includes(e.mvt)) mouvements.push(e.mvt);
+              const dose = seance.type === "circuit" ? (e.type === "gainage" ? "Gainage statique" : "Le plus de répétitions propres possible") : DOSAGE[e.type][ph.cle];
+              return "<li><b>" + e.nom + "</b><span>" + dose + "</span>" +
+                (e.mvt ? '<button type="button" class="voir" data-mvt="' + e.mvt + '">▶ Animation</button>' : "") + "</li>";
+            }).join("") + "</ol>";
+            if (seance.fin) html += '<p class="seance-info">' + seance.fin + "</p>";
+          } else {
+            html += '<p class="seance-info">' + consigneCardio(seance.type, s, ph) + "</p>";
+          }
+          html += '<label class="fait-case"><input type="checkbox" id="case-fait"' + (fait(s, j) ? " checked" : "") + "> Séance faite</label>";
+        }
+        $("jour-seance").innerHTML = html;
+        if ($("case-fait")) $("case-fait").addEventListener("change", (e) => basculerFait(e.target.checked));
+
+        // Le guide animé montre les mouvements de la séance
+        $("guide").hidden = mouvements.length === 0;
+        if (mouvements.length) {
+          filtrerGuide(mouvements);
+          choisirMouvement(MOUVEMENTS.find((m) => m.id === mouvements[0]));
+        }
+        afficherRepas(s, j);
+      }
+
+      function afficherRepas(s, j) {
+        const { facteur, plats } = repasDuJour(plan, s, j);
+        const cible = macrosCibles(plan);
+        const tot = { kcal: 0, p: 0, g: 0, l: 0 };
+        const etiquettes = { pd: "Petit-déjeuner", dej: "Déjeuner", din: "Dîner", col: "Collation" };
+        const lignes = plats.map((p) => {
+          const k = (v) => Math.round(v * facteur);
+          tot.kcal += k(p.kcal); tot.p += k(p.p); tot.g += k(p.g); tot.l += k(p.l);
+          return "<li><small>" + etiquettes[p.type] + "</small><b>" + p.nom + "</b><span>" + p.ingredients + "</span>" +
+            "<span>" + entier.format(k(p.kcal)) + " kcal · P " + k(p.p) + " g · G " + k(p.g) + " g · L " + k(p.l) + " g</span></li>";
+        }).join("");
+        $("jour-repas").innerHTML =
+          (facteur !== 1 ? '<p class="seance-info">Portions × ' + coef.format(facteur) + " par rapport aux quantités indiquées, pour atteindre votre objectif.</p>" : "") +
+          '<ul class="repas">' + lignes + "</ul>" +
+          '<div class="repas-total"><p>Total du jour : <strong>' + entier.format(tot.kcal) + " kcal</strong> pour un objectif de " + entier.format(plan.kcal) + " kcal.</p>" +
+          barreMacro("Protéines", "m-p", tot.p, cible.p) + barreMacro("Glucides", "m-g", tot.g, cible.g) + barreMacro("Lipides", "m-l", tot.l, cible.l) +
+          '<p class="note">Valeurs indicatives. Buvez 1,5 à 2 litres d’eau par jour, davantage les jours d’entraînement.</p></div>';
+      }
+
+      function basculerFait(oui) {
+        const cle = vue.semaine + "-" + vue.jour;
+        plan.faites = plan.faites.filter((f) => f !== cle);
+        if (oui) plan.faites.push(cle);
+        sauverPlan();
+        const actuelle = semaineActuelle();
+        afficherTableau(actuelle);
+        $("jours").querySelector('[data-jour="' + vue.jour + '"]').classList.toggle("fait", oui);
+      }
+
+      // Le guide des mouvements est déplacé dans « Mon programme » quand on y est
+      function placerGuide(nom) {
+        const g = $("guide");
+        if (nom === "mon-programme" && plan) {
+          $("guide-place-plan").appendChild(g);
+          g.classList.add("est-visible");
+        } else if (g.parentElement.id === "guide-place-plan") {
+          $("vue-programme").insertBefore(g, $("vue-programme").querySelector(".catalogue"));
+          g.hidden = false;
+          filtrerGuide(null);
+        }
+      }
+      function filtrerGuide(ids) {
+        $("guide-choix").querySelectorAll("button").forEach((b) => { b.hidden = !!ids && !ids.includes(b.dataset.id); });
+      }
+
+      // Catalogue de plats
+      const FILTRES_PLATS = [["tous", "Tous"], ["pd", "Petit-déjeuner"], ["dej", "Déjeuner"], ["din", "Dîner"], ["col", "Collation"], ["vege", "Végétarien"]];
+      function afficherPlats(filtre) {
+        $("plats-filtres").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.filtre === filtre ? "true" : "false"));
+        $("plats").innerHTML = PLATS
+          .filter((p) => filtre === "tous" || (filtre === "vege" ? p.vege : p.type === filtre))
+          .map((p) => '<article class="plat"><div class="plat-top"><small>' + TYPES_PLAT[p.type] + (p.vege ? " · végétarien" : "") +
+            "</small><em>" + p.temps + " min</em></div><h3>" + p.nom + "</h3><p>" + p.ingredients + '</p><div class="plat-macros">' +
+            '<span class="kcal">' + p.kcal + ' kcal</span><span class="m-p">P ' + p.p + ' g</span><span class="m-g">G ' + p.g +
+            ' g</span><span class="m-l">L ' + p.l + " g</span></div></article>").join("");
+      }
+      FILTRES_PLATS.forEach(([cle, nom]) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.dataset.filtre = cle;
+        b.textContent = nom;
+        b.addEventListener("click", () => afficherPlats(cle));
+        $("plats-filtres").appendChild(b);
+      });
+      afficherPlats("tous");
+
+      // Interactions
+      $("reco-commencer").addEventListener("click", commencerPlan);
+      $("sem-prec").addEventListener("click", () => { vue.semaine = Math.max(1, vue.semaine - 1); afficherSemaine(semaineActuelle()); afficherTableau(semaineActuelle()); });
+      $("sem-suiv").addEventListener("click", () => { vue.semaine = Math.min(12, vue.semaine + 1); afficherSemaine(semaineActuelle()); afficherTableau(semaineActuelle()); });
+      $("dash-graphe").addEventListener("click", (e) => {
+        const b = e.target.closest("button[data-semaine]");
+        if (!b) return;
+        vue.semaine = Number(b.dataset.semaine);
+        afficherTableau(semaineActuelle());
+        afficherSemaine(semaineActuelle());
+        $("sem-titre").scrollIntoView({ behavior: reduireAnimations ? "auto" : "smooth", block: "start" });
+      });
+      $("jours").addEventListener("click", (e) => {
+        const b = e.target.closest("button[data-jour]");
+        if (!b) return;
+        vue.jour = Number(b.dataset.jour);
+        afficherSemaine(semaineActuelle());
+      });
+      $("jour-seance").addEventListener("click", (e) => {
+        const b = e.target.closest("button[data-mvt]");
+        if (!b) return;
+        choisirMouvement(MOUVEMENTS.find((m) => m.id === b.dataset.mvt));
+        $("guide").scrollIntoView({ behavior: reduireAnimations ? "auto" : "smooth", block: "center" });
+      });
+      $("plan-reset").addEventListener("click", () => {
+        if (!window.confirm("Arrêter ce programme ? Le suivi de vos séances sera effacé.")) return;
+        plan = null;
+        sauverPlan();
+        afficherPlan.ouvert = false;
+        location.hash = "#programme";
+      });
 
       calculer();
       recommander();
