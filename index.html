@@ -322,6 +322,355 @@
     }
     .ia-perime { color: var(--energy); font-weight: 600; font-size: 0.88rem; }
     .ia h4 { font-family: var(--font-display); font-size: 0.95rem; margin: 0 0 8px; }
+
+    /* Guide des mouvements */
+    .guide { display: grid; gap: 18px; }
+    .guide-choix { display: flex; flex-wrap: wrap; gap: 8px; }
+    .guide-choix button {
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 99px;
+      padding: 6px 14px;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s, color 0.2s;
+    }
+    .guide-choix button:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+    .guide-choix button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+    .guide-choix button:focus-visible, .guide-play:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .guide-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 24px;
+      align-items: center;
+    }
+    .guide-scene {
+      margin: 0;
+      display: grid;
+      gap: 10px;
+      padding: 14px;
+      border-radius: 16px;
+      background:
+        radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%),
+        var(--bg);
+    }
+    .guide-scene svg { width: 100%; max-height: 340px; display: block; }
+    .guide-ctrl { display: flex; align-items: center; gap: 12px; }
+    .guide-play {
+      flex: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 0;
+      background: var(--accent);
+      color: var(--on-accent);
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .guide-ctrl input { flex: 1; min-width: 0; accent-color: var(--accent); }
+    .guide-phase { flex: none; min-width: 9ch; font-size: 0.85rem; font-weight: 650; color: var(--muted); text-align: right; }
+    .guide-texte { display: grid; gap: 12px; }
+    .guide-texte h3 { font-size: 1.4rem; letter-spacing: -0.01em; }
+    .guide-muscles { font-size: 0.92rem; font-weight: 600; color: var(--muted); }
+    .guide-etapes { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; counter-reset: etape; }
+    .guide-etapes li {
+      counter-increment: etape;
+      position: relative;
+      padding: 10px 12px 10px 44px;
+      border-radius: 10px;
+      background: var(--bg);
+      font-size: 0.93rem;
+    }
+    .guide-etapes li::before {
+      content: counter(etape);
+      position: absolute;
+      left: 12px;
+      top: 10px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--accent);
+      color: var(--on-accent);
+    }
+    .guide-etapes li.eviter { background: color-mix(in srgb, var(--energy) 9%, var(--surface)); }
+    .guide-etapes li.eviter::before { content: "!"; background: var(--energy); color: var(--surface); }
+    .guide-etapes b { display: block; font-size: 0.85rem; }
+    .guide-etapes span { color: var(--muted); }
+    /* Mon programme : tableau de bord */
+    .btn-large { display: block; width: 100%; text-align: center; text-decoration: none; padding: 14px 18px; font-size: 1.02rem; }
+    .plan, .plan-vide { display: grid; gap: 24px; }
+    .plan-vide { justify-items: start; padding: 32px; }
+    .plan-vide .btn-large { width: auto; }
+    .dash .intro { gap: 10px; }
+    .dash-anneau { position: relative; justify-self: center; width: 100%; max-width: 190px; }
+    .dash-anneau svg { display: block; width: 100%; height: auto; }
+    .anneau-fond { fill: none; stroke: color-mix(in srgb, var(--accent) 16%, transparent); stroke-width: 12; }
+    .anneau { fill: none; stroke: var(--accent); stroke-width: 12; stroke-linecap: round; transition: stroke-dashoffset 0.8s ease; }
+    .anneau-texte { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+    .anneau-texte b { font-family: var(--font-display); font-size: 1.9rem; line-height: 1; font-variant-numeric: tabular-nums; }
+    .anneau-texte small { color: var(--muted); font-size: 0.78rem; font-weight: 600; }
+    .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .kpi {
+      display: grid;
+      gap: 2px;
+      align-content: start;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+    .kpi small { font-size: 0.8rem; font-weight: 650; color: var(--muted); }
+    .kpi b { font-family: var(--font-display); font-size: 1.6rem; line-height: 1.15; font-variant-numeric: tabular-nums; }
+    .kpi span { font-size: 0.82rem; color: var(--muted); }
+    .macros { display: grid; gap: 6px; margin-top: 4px; }
+    .macro { display: grid; grid-template-columns: 5.6em minmax(0, 1fr) auto; align-items: center; gap: 8px; font-size: 0.82rem; }
+    .macro i { display: block; height: 8px; border-radius: 99px; background: var(--bg); overflow: hidden; }
+    .macro i span { display: block; height: 100%; border-radius: 99px; }
+    .macro b { font-family: var(--font-body); font-size: 0.82rem; font-variant-numeric: tabular-nums; }
+    .m-p { --m: var(--loss); }
+    .m-g { --m: var(--accent); }
+    .m-l { --m: var(--energy); }
+    .macro i span { background: var(--m); }
+
+    .graphe { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px; align-items: end; }
+    .graphe button {
+      font: inherit;
+      display: grid;
+      gap: 6px;
+      justify-items: center;
+      background: none;
+      border: 0;
+      padding: 6px 0 0;
+      border-radius: 8px;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .graphe button:hover, .graphe button[aria-current="true"] { background: color-mix(in srgb, var(--accent) 9%, transparent); }
+    .graphe button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .graphe .col { position: relative; width: 70%; max-width: 34px; height: 130px; display: flex; align-items: flex-end; }
+    .graphe .prevu, .graphe .fait { position: absolute; left: 0; right: 0; bottom: 0; border-radius: 6px 6px 3px 3px; }
+    .graphe .prevu { background: color-mix(in srgb, var(--accent) 22%, transparent); }
+    .graphe .fait { background: var(--accent); transition: height 0.6s ease; }
+    .graphe .allege .prevu { background: color-mix(in srgb, var(--loss) 22%, transparent); }
+    .graphe small { font-size: 0.75rem; font-weight: 650; }
+    .graphe button[aria-current="true"] small { color: var(--accent); }
+
+    .semaine-nav { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; text-align: center; }
+    .nav-fleche {
+      font: inherit;
+      font-size: 1.4rem;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .nav-fleche:disabled { opacity: 0.35; cursor: default; }
+    .nav-fleche:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .jour-panel { display: grid; gap: 18px; }
+    .jours { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+    .jours button {
+      font: inherit;
+      display: grid;
+      gap: 2px;
+      justify-items: center;
+      padding: 8px 2px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .jours button small { font-size: 0.7rem; color: var(--muted); font-weight: 600; }
+    .jours button b { font-size: 0.9rem; }
+    .jours button .pastille { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
+    .jours button.entrainement .pastille { background: var(--energy); }
+    .jours button.fait .pastille { background: var(--accent); }
+    .jours button[aria-pressed="true"] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--surface)); }
+    .jours button.aujourdhui b { color: var(--accent); }
+    .jours button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .jour-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+    .jour-seance, .jour-repas { display: grid; gap: 12px; }
+    .jour-seance h3, .jour-repas h3 { font-size: 1.15rem; }
+    .exos { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+    .exos li {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 4px 10px;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg);
+    }
+    .exos b { font-size: 0.95rem; }
+    .exos span { font-size: 0.86rem; color: var(--muted); grid-column: 1; }
+    .exos .voir {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      font: inherit;
+      font-size: 0.8rem;
+      font-weight: 650;
+      color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+      border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+      border-radius: 99px;
+      padding: 4px 10px;
+      cursor: pointer;
+    }
+    .exos .voir:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .seance-info { font-size: 0.9rem; color: var(--muted); }
+    .fait-case {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      font-weight: 650;
+      cursor: pointer;
+    }
+    .fait-case:has(input:checked) { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--surface)); }
+    .fait-case input { width: 20px; height: 20px; accent-color: var(--accent); margin: 0; }
+    .repos {
+      display: grid;
+      gap: 8px;
+      padding: 18px;
+      border-radius: 12px;
+      border: 1px dashed var(--line);
+      color: var(--muted);
+    }
+    .repos b { color: var(--ink); font-size: 1rem; }
+    .repas { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+    .repas li { display: grid; gap: 2px; padding: 10px 12px; border-radius: 10px; background: var(--bg); }
+    .repas small { font-size: 0.75rem; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.04em; }
+    .repas b { font-size: 0.95rem; }
+    .repas span { font-size: 0.84rem; color: var(--muted); }
+    .repas-total { display: grid; gap: 8px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); }
+    .repas-total p { font-size: 0.9rem; }
+    .repas-total strong { font-variant-numeric: tabular-nums; }
+
+    .plats { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+    .plat {
+      display: grid;
+      gap: 8px;
+      align-content: start;
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: var(--bg);
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .plat:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+    .plat-top { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+    .plat-top small { font-size: 0.72rem; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.04em; }
+    .plat-top em { font-style: normal; font-size: 0.75rem; color: var(--muted); }
+    .plat h3 { font-size: 1rem; }
+    .plat p { font-size: 0.84rem; color: var(--muted); }
+    .plat-macros { display: flex; flex-wrap: wrap; gap: 6px; }
+    .plat-macros span {
+      font-size: 0.75rem;
+      font-weight: 650;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: color-mix(in srgb, var(--m, var(--muted)) 14%, var(--surface));
+      font-variant-numeric: tabular-nums;
+    }
+    .plat-macros .kcal { --m: var(--energy); }
+    .plan-actions { text-align: center; }
+    /* Étape 2 : profil */
+    .profil { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
+    .profil-bloc h2 { display: flex; align-items: center; }
+    .texte {
+      width: 100%;
+      font: inherit;
+      color: inherit;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .texte:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); }
+    .generer { display: grid; gap: 10px; }
+    button.cta-final { font: inherit; border: 0; width: 100%; text-align: left; cursor: pointer; }
+    button.cta-final:disabled { cursor: progress; opacity: 0.8; transform: none; }
+    .generer-statut { font-size: 0.92rem; color: var(--muted); }
+    .generer-statut:empty { display: none; }
+    .generer-statut.erreur { color: var(--danger); font-weight: 600; }
+    .tabs a.verrouille:not([aria-current]) { opacity: 0.55; }
+    /* Étape 3 : le choix de Claude */
+    .choix { display: grid; gap: 16px; }
+    .choix-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .choix-col h3 { font-size: 0.95rem; margin-bottom: 8px; }
+    .exos li.adapte { border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--line)); }
+    .exos .adapte-note { grid-column: 1; font-size: 0.8rem; color: var(--accent); font-weight: 600; }
+    .exos li.retire { opacity: 0.6; }
+    .exos li.retire b { text-decoration: line-through; }
+    .etape {
+      display: inline-grid;
+      place-items: center;
+      width: 1.45em;
+      height: 1.45em;
+      margin-right: 0.45em;
+      border-radius: 50%;
+      font-size: 0.78em;
+      font-weight: 750;
+      background: color-mix(in srgb, var(--accent) 16%, var(--surface));
+      color: var(--accent);
+      vertical-align: 0.08em;
+      flex: none;
+    }
+    .tabs a[aria-current="page"] .etape { background: var(--on-accent); color: var(--accent); }
+    .recap-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .recap-bloc { display: grid; gap: 10px; align-content: start; padding: 14px 16px; border-radius: 12px; background: var(--bg); }
+    .recap-bloc h3 { font-size: 1rem; display: flex; align-items: center; }
+    .recap-bloc a { font-weight: 650; font-size: 0.9rem; }
+    .recap-bloc dl { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 14px; font-size: 0.9rem; }
+    .recap-bloc dt { color: var(--muted); }
+    .recap-bloc dd { margin: 0; font-weight: 650; text-align: right; }
+    .plan-change {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid color-mix(in srgb, var(--energy) 45%, var(--line));
+      background: color-mix(in srgb, var(--energy) 8%, var(--surface));
+      font-size: 0.93rem;
+    }
+    .etapes-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; width: 100%; }
+    .etapes-liste li { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 12px; background: var(--bg); }
+    .etapes-liste li > span:nth-child(2) { flex: 1; font-size: 0.92rem; color: var(--muted); }
+    .etapes-liste b { color: var(--ink); display: block; }
+    .etapes-liste a { font-weight: 650; font-size: 0.9rem; }
+    #guide-place-plan .guide { padding: 0; border: 0; background: none; border-top: 1px solid var(--line); border-radius: 0; padding-top: 18px; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .lien-bouton { font: inherit; background: none; border: 0; color: var(--muted); text-decoration: underline; cursor: pointer; padding: 4px; }
+
+    /* Couleurs du personnage animé */
+    .g-sol { stroke: var(--line); stroke-width: 3; stroke-linecap: round; }
+    .g-membre { stroke: var(--accent); stroke-linecap: round; fill: none; }
+    .g-membre.travaille { stroke: var(--energy); }
+    .g-loin { opacity: 0.45; }
+    .g-tete, .g-hanche { fill: var(--accent); }
+    .g-hanche.travaille { fill: var(--energy); }
+    .g-materiel { fill: var(--ink); }
+    .g-barre { stroke: var(--ink); stroke-width: 5; stroke-linecap: round; }
+    .g-trou { fill: var(--bg); }
+    .g-chrono-fond { stroke: var(--line); stroke-width: 5; fill: none; }
+    .g-chrono { stroke: var(--energy); stroke-width: 5; fill: none; stroke-linecap: round; }
+    .g-chrono-texte { fill: var(--ink); font: 700 14px var(--font-display); }
     .ia-texte { white-space: pre-wrap; }
 
     /* Résultats du calculateur */
@@ -540,9 +889,113 @@
       max-width: 80ch;
     }
 
+    /* Bandeaux d'accueil illustrés */
+    .hero {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      align-items: center;
+      gap: 12px 28px;
+      padding: 32px 32px 28px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 85% 20%, color-mix(in srgb, var(--energy) 16%, transparent), transparent 55%),
+        linear-gradient(135deg, color-mix(in srgb, var(--accent) 16%, var(--surface)), var(--surface) 70%);
+    }
+    .hero .intro { gap: 14px; }
+    .hero h1 { font-size: clamp(2rem, 1.3rem + 2.6vw, 3rem); }
+    .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 4px 0 0; padding: 0; }
+    .hero-tags li {
+      font-size: 0.8rem;
+      font-weight: 650;
+      padding: 4px 12px;
+      border-radius: 99px;
+      background: color-mix(in srgb, var(--surface) 70%, transparent);
+      border: 1px solid var(--line);
+    }
+    .hero-art { justify-self: center; width: 100%; max-width: 320px; }
+    .hero-art svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+    /* Couleurs des illustrations : elles suivent le thème clair ou sombre */
+    .ill-disque { fill: color-mix(in srgb, var(--accent) 20%, transparent); }
+    .ill-corps  { fill: var(--accent); }
+    .ill-bras   { stroke: var(--accent); stroke-linecap: round; fill: none; }
+    .ill-detail { stroke: var(--surface); stroke-opacity: 0.55; stroke-width: 2.5; stroke-linecap: round; fill: none; }
+    .ill-encre  { fill: var(--ink); }
+    .ill-barre  { stroke: var(--ink); stroke-linecap: round; fill: none; }
+    .ill-poids  { fill: var(--energy); }
+    .ill-ombre  { fill: var(--ink); opacity: 0.12; }
+    .ill-trou   { fill: var(--surface); }
+    .ill-texte  { fill: var(--surface); font: 700 13px var(--font-display); }
+    .ill-eclat  { stroke: var(--energy); stroke-width: 3; stroke-linecap: round; }
+
+    /* Animations des illustrations (l'origine est donnée dans le repère du dessin) */
+    .ill-avant-g, .ill-avant-d, .ill-flotte, .ill-kettle, .ill-roue, .ill-eclats {
+      transform-box: view-box;
+    }
+    .ill-avant-g { transform-origin: 58px 90px; animation: flexion-g 2.4s ease-in-out infinite; }
+    .ill-avant-d { transform-origin: 202px 90px; animation: flexion-d 2.4s ease-in-out infinite 1.2s; }
+    .ill-eclats { transform-origin: 130px 70px; animation: eclats 2.4s ease-in-out infinite; }
+    .ill-flotte { animation: flotte 3.2s ease-in-out infinite; }
+    .ill-kettle { transform-origin: 80px 112px; animation: balancier 2.8s ease-in-out infinite; }
+    .ill-roue { transform-origin: 192px 160px; animation: roule 12s linear infinite; }
+    @keyframes flexion-g { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(16deg); } }
+    @keyframes flexion-d { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-16deg); } }
+    @keyframes eclats { 0%, 100% { opacity: 0.15; transform: scale(0.9); } 50% { opacity: 1; transform: scale(1.05); } }
+    @keyframes flotte { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    @keyframes balancier { 0%, 100% { transform: rotate(-9deg); } 50% { transform: rotate(9deg); } }
+    @keyframes roule { to { transform: rotate(360deg); } }
+
+    /* Animations de la page */
+    .view:not([hidden]) { animation: apparition 0.4s ease-out; }
+    .js-anim .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .js-anim .reveal.est-visible { opacity: 1; transform: none; }
+    @keyframes apparition { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+    .btn { transition: background 0.2s, transform 0.15s, box-shadow 0.2s; }
+    .btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 18px -8px color-mix(in srgb, var(--accent) 70%, transparent); }
+    .btn:active:not(:disabled) { transform: translateY(0) scale(0.98); }
+    .cta { transition: border-color 0.2s, transform 0.2s; }
+    .cta:hover { transform: translateY(-2px); }
+    .cta .fleche { transition: transform 0.2s; }
+    .cta-final {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 26px 28px;
+      border-radius: 20px;
+      background: var(--accent);
+      color: var(--on-accent);
+      text-decoration: none;
+      box-shadow: 0 18px 36px -20px color-mix(in srgb, var(--accent) 80%, transparent);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .cta-final > span:nth-child(2) { flex: 1; display: grid; gap: 4px; }
+    .cta-final small { font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.85; }
+    .cta-final b { font-family: var(--font-display); font-size: clamp(1.3rem, 1rem + 1.2vw, 1.75rem); line-height: 1.2; letter-spacing: -0.01em; }
+    .cta-final .etape { width: 2.4em; height: 2.4em; font-size: 1rem; margin: 0; background: var(--on-accent); color: var(--accent); }
+    .cta-final .fleche { font-size: 2rem; font-weight: 700; transition: transform 0.2s; }
+    .cta-final:hover { transform: translateY(-3px); box-shadow: 0 24px 40px -20px color-mix(in srgb, var(--accent) 90%, transparent); }
+    .cta-final:hover .fleche { transform: translateX(6px); }
+    .cta-final:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .cta:hover .fleche { transform: translateX(5px); }
+    .prog-card { transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s; }
+    .prog-card:hover {
+      transform: translateY(-4px);
+      border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+      box-shadow: 0 14px 28px -18px color-mix(in srgb, var(--ink) 60%, transparent);
+    }
+    .meter span { animation: remplir 0.7s ease-out; }
+    @keyframes remplir { from { width: 0; } }
+    .choice, .pick span, .segmented label { transition: border-color 0.2s, background 0.2s, color 0.2s; }
+
     @media (max-width: 860px) {
-      .layout, .ia-grid { grid-template-columns: 1fr; }
+      .layout, .ia-grid, .guide-grid, .jour-grid, .profil, .choix-grid { grid-template-columns: 1fr; }
+      .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .results { position: static; }
+      .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr); }
     }
     @media (max-width: 560px) {
       .wrap { padding: 20px 16px 40px; }
@@ -550,9 +1003,21 @@
       .goals { grid-template-columns: 1fr; }
       .tabs { width: 100%; }
       .tabs a { flex: 1; text-align: center; padding: 8px 6px; }
+      .hero { grid-template-columns: 1fr; padding: 22px 18px 18px; }
+      .hero-art { max-width: 180px; grid-row: 1; }
+      .dash-anneau { max-width: 150px; grid-row: 1; }
+      .tabs a { font-size: 0.8rem; padding: 8px 4px; }
+      .kpi-macros { grid-column: 1 / -1; }
+      .recap-grid { grid-template-columns: 1fr; }
+      .tabs a { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+      .tabs a .etape { margin-right: 0; }
+      .graphe { gap: 3px; }
+      .graphe .col { height: 100px; width: 80%; }
+      .jours button { padding: 6px 0; }
+      .plan-vide { padding: 22px 18px; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .bar-bmr, .res-body { transition: none; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
     }
   </style>
 </head>
@@ -562,8 +1027,9 @@
     <header class="site-header">
       <a class="brand" href="#calculateur">Alimentation et sport</a>
       <nav class="tabs" aria-label="Pages du site">
-        <a href="#calculateur" id="nav-calculateur">Dépense énergétique</a>
-        <a href="#programme" id="nav-programme">Programme sportif</a>
+        <a href="#calculateur" id="nav-calculateur"><span class="etape">1</span>Dépense énergétique</a>
+        <a href="#profil" id="nav-profil"><span class="etape">2</span>Votre profil</a>
+        <a href="#mon-programme" id="nav-mon-programme"><span class="etape">3</span>Mon programme</a>
       </nav>
     </header>
 
@@ -571,10 +1037,63 @@
          PAGE 1 : CALCULATEUR DE DÉPENSE ÉNERGÉTIQUE
          ===================================================== -->
     <div class="view" id="vue-calculateur">
-      <div class="intro">
-        <h1>Calculez votre dépense énergétique</h1>
-        <p class="lede">Estimez l’énergie que votre corps dépense chaque jour, puis l’apport calorique qui correspond à votre objectif.</p>
-      </div>
+      <section class="hero">
+        <div class="intro">
+          <h1>Calculez votre dépense énergétique</h1>
+          <p class="lede">Estimez l’énergie que votre corps dépense chaque jour, puis l’apport calorique qui correspond à votre objectif.</p>
+          <ul class="hero-tags">
+            <li>Formule Mifflin-St Jeor</li>
+            <li>Perte, maintien ou prise de masse</li>
+            <li>Résultat instantané</li>
+          </ul>
+        </div>
+        <!-- Illustration : athlète qui contracte les biceps, haltères en main -->
+        <div class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 260 225">
+            <circle class="ill-disque" cx="130" cy="118" r="98"/>
+            <ellipse class="ill-ombre" cx="130" cy="214" rx="62" ry="6"/>
+            <g class="ill-eclats">
+              <line class="ill-eclat" x1="30" y1="62" x2="18" y2="56"/>
+              <line class="ill-eclat" x1="32" y1="80" x2="18" y2="82"/>
+              <line class="ill-eclat" x1="230" y1="62" x2="242" y2="56"/>
+              <line class="ill-eclat" x1="228" y1="80" x2="242" y2="82"/>
+            </g>
+            <!-- Jambes et short -->
+            <path class="ill-bras" stroke-width="20" d="M114 160 L110 204"/>
+            <path class="ill-bras" stroke-width="20" d="M146 160 L150 204"/>
+            <ellipse class="ill-encre" cx="106" cy="208" rx="14" ry="6"/>
+            <ellipse class="ill-encre" cx="154" cy="208" rx="14" ry="6"/>
+            <path class="ill-encre" d="M101 130 H159 L164 166 H136 L130 152 L124 166 H96 Z"/>
+            <!-- Torse en V -->
+            <path class="ill-corps" d="M88 76 C104 64 156 64 172 76 L160 128 C150 140 110 140 100 128 Z"/>
+            <path class="ill-detail" d="M106 94 Q130 104 154 94 M130 100 V130 M116 110 H144 M118 120 H142"/>
+            <rect class="ill-corps" x="122" y="54" width="16" height="16" rx="5"/>
+            <circle class="ill-corps" cx="130" cy="44" r="16"/>
+            <!-- Bras gauche -->
+            <path class="ill-bras" stroke-width="18" d="M92 82 L58 90"/>
+            <ellipse class="ill-corps" cx="74" cy="80" rx="15" ry="11" transform="rotate(-10 74 80)"/>
+            <circle class="ill-corps" cx="90" cy="82" r="14"/>
+            <g class="ill-avant-g">
+              <path class="ill-bras" stroke-width="15" d="M58 90 L54 50"/>
+              <line class="ill-barre" stroke-width="5" x1="36" y1="44" x2="72" y2="44"/>
+              <rect class="ill-poids" x="30" y="32" width="8" height="24" rx="2"/>
+              <rect class="ill-poids" x="70" y="32" width="8" height="24" rx="2"/>
+              <circle class="ill-corps" cx="54" cy="44" r="9"/>
+            </g>
+            <!-- Bras droit -->
+            <path class="ill-bras" stroke-width="18" d="M168 82 L202 90"/>
+            <ellipse class="ill-corps" cx="186" cy="80" rx="15" ry="11" transform="rotate(10 186 80)"/>
+            <circle class="ill-corps" cx="170" cy="82" r="14"/>
+            <g class="ill-avant-d">
+              <path class="ill-bras" stroke-width="15" d="M202 90 L206 50"/>
+              <line class="ill-barre" stroke-width="5" x1="188" y1="44" x2="224" y2="44"/>
+              <rect class="ill-poids" x="182" y="32" width="8" height="24" rx="2"/>
+              <rect class="ill-poids" x="222" y="32" width="8" height="24" rx="2"/>
+              <circle class="ill-corps" cx="206" cy="44" r="9"/>
+            </g>
+          </svg>
+        </div>
+      </section>
 
       <main class="layout">
         <form class="panel form" id="calc" novalidate>
@@ -639,32 +1158,6 @@
             </div>
           </fieldset>
 
-          <fieldset>
-            <legend>Formule du métabolisme de base</legend>
-            <div class="choices">
-              <label class="choice">
-                <input type="radio" name="formule" id="f-mifflin" value="mifflin" checked>
-                <span><span class="choice-title">Mifflin-St Jeor</span><span class="choice-desc">Recommandée pour la plupart des adultes</span></span>
-                <span class="choice-side" id="bmr-mifflin">1&#8239;718 kcal</span>
-              </label>
-              <label class="choice">
-                <input type="radio" name="formule" id="f-harris" value="harris">
-                <span><span class="choice-title">Harris-Benedict révisée</span><span class="choice-desc">La formule historique, révisée en 1984</span></span>
-                <span class="choice-side" id="bmr-harris">1&#8239;777 kcal</span>
-              </label>
-              <label class="choice">
-                <input type="radio" name="formule" id="f-katch" value="katch" disabled>
-                <span><span class="choice-title">Katch-McArdle</span><span class="choice-desc">Pour qui connaît sa masse grasse</span></span>
-                <span class="choice-side" id="bmr-katch">masse grasse requise</span>
-              </label>
-            </div>
-            <div class="field">
-              <label for="mg">Masse grasse (facultatif)</label>
-              <div class="input"><input id="mg" name="mg" type="number" inputmode="decimal" min="3" max="60" step="0.1" placeholder="ex. 18"><span>%</span></div>
-              <p class="hint">Mesurée par impédancemètre ou pince à plis. Elle active la formule Katch-McArdle.</p>
-            </div>
-          </fieldset>
-
           <button type="submit" class="btn" id="calculer">Calculer</button>
         </form>
 
@@ -712,11 +1205,6 @@
               </div>
             </div>
 
-            <a class="cta" href="#programme">
-              <span><small>Étape suivante</small><b>Trouvez le programme sportif adapté à votre objectif</b></span>
-              <span class="fleche" aria-hidden="true">→</span>
-            </a>
-
             <div>
               <h3>Votre dépense selon le niveau d’activité</h3>
               <div class="table-wrap">
@@ -738,43 +1226,73 @@
         <div class="formulas">
           <div class="formula">
             <h3>Mifflin-St Jeor (1990)</h3>
-            <p>La référence actuelle pour la plupart des adultes.</p>
+            <p>La formule de référence : c’est la plus précise pour la majorité des adultes dans les études comparatives, celle que retiennent les diététiciens et la plus utilisée en musculation et en nutrition sportive.</p>
             <code>Homme&nbsp;: 10 × P + 6,25 × T − 5 × A + 5</code>
             <code>Femme&nbsp;: 10 × P + 6,25 × T − 5 × A − 161</code>
-          </div>
-          <div class="formula">
-            <h3>Harris-Benedict révisée (1984)</h3>
-            <p>La formule historique de 1919, révisée par Roza et Shizgal.</p>
-            <code>Homme&nbsp;: 88,362 + 13,397 × P + 4,799 × T − 5,677 × A</code>
-            <code>Femme&nbsp;: 447,593 + 9,247 × P + 3,098 × T − 4,330 × A</code>
-          </div>
-          <div class="formula">
-            <h3>Katch-McArdle</h3>
-            <p>Fondée sur la masse maigre, donc plus précise si vous connaissez votre masse grasse.</p>
-            <code>370 + 21,6 × masse maigre (kg)</code>
-            <code>Masse maigre = P × (1 − masse grasse / 100)</code>
           </div>
         </div>
         <p class="note">P&nbsp;: poids en kg. T&nbsp;: taille en cm. A&nbsp;: âge en années.</p>
       </section>
+
+      <a class="cta-final" href="#profil">
+        <span class="etape">2</span>
+        <span><small>Étape suivante</small><b>Parlez-nous de vous : objectifs, quotidien, santé</b></span>
+        <span class="fleche" aria-hidden="true">→</span>
+      </a>
     </div>
 
     <!-- =====================================================
-         PAGE 2 : PROGRAMME SPORTIF
+         PAGE 2 : VOTRE PROFIL
          ===================================================== -->
-    <div class="view" id="vue-programme" hidden>
-      <div class="intro">
-        <h1>Trouvez votre programme sportif</h1>
-        <p class="lede">Répondez à quelques questions. Le site compare vos réponses aux programmes disponibles et vous propose celui qui vous correspond le mieux.</p>
-      </div>
+    <div class="view" id="vue-profil" hidden>
+      <section class="hero">
+        <div class="intro">
+          <h1>Parlez-nous de vous</h1>
+          <p class="lede">Vos objectifs, votre quotidien, votre passé sportif, ce que vous aimez et vos éventuelles blessures. Claude s’en sert pour choisir et adapter votre programme, que vous découvrirez à l’étape 3.</p>
+          <ul class="hero-tags">
+            <li>Objectifs</li>
+            <li>Mode de vie</li>
+            <li>Passé sportif</li>
+            <li>Santé</li>
+            <li>Choix par Claude</li>
+          </ul>
+        </div>
+        <!-- Illustration : barre olympique, kettlebell et disque de 20 kg -->
+        <div class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 260 225">
+            <circle class="ill-disque" cx="130" cy="118" r="98"/>
+            <ellipse class="ill-ombre" cx="130" cy="210" rx="96" ry="6"/>
+            <g class="ill-flotte">
+              <line class="ill-barre" stroke-width="7" x1="14" y1="58" x2="246" y2="58"/>
+              <rect class="ill-encre" x="58" y="50" width="6" height="16" rx="2"/>
+              <rect class="ill-encre" x="196" y="50" width="6" height="16" rx="2"/>
+              <rect class="ill-poids" x="30" y="22" width="14" height="72" rx="4"/>
+              <rect class="ill-poids" x="45" y="32" width="11" height="52" rx="3"/>
+              <rect class="ill-poids" x="216" y="22" width="14" height="72" rx="4"/>
+              <rect class="ill-poids" x="204" y="32" width="11" height="52" rx="3"/>
+            </g>
+            <g class="ill-kettle">
+              <path class="ill-barre" stroke-width="8" d="M64 150 C62 118 98 118 96 150"/>
+              <circle class="ill-corps" cx="80" cy="168" r="28"/>
+              <rect class="ill-corps" x="62" y="182" width="36" height="16" rx="5"/>
+              <text class="ill-texte" x="80" y="174" text-anchor="middle">16</text>
+            </g>
+            <g class="ill-roue">
+              <circle class="ill-encre" cx="192" cy="160" r="40"/>
+              <circle class="ill-detail" cx="192" cy="160" r="29"/>
+              <circle class="ill-trou" cx="192" cy="160" r="8"/>
+              <text class="ill-texte" x="192" y="139" text-anchor="middle">20 KG</text>
+            </g>
+            <line class="ill-barre" stroke-width="5" x1="118" y1="204" x2="150" y2="204"/>
+            <rect class="ill-poids" x="112" y="192" width="9" height="20" rx="2"/>
+            <rect class="ill-poids" x="147" y="192" width="9" height="20" rx="2"/>
+          </svg>
+        </div>
+      </section>
 
-      <div class="layout">
-        <form class="panel form" id="criteres" novalidate>
-          <div class="panel-head">
-            <h2>Vos critères</h2>
-            <p class="hint">Réponses d’exemple pré-remplies&nbsp;: modifiez-les, la recommandation se met à jour aussitôt.</p>
-          </div>
-
+      <form class="profil" id="criteres" novalidate>
+        <section class="panel form profil-bloc">
+          <div class="panel-head"><h2><span class="etape">A</span>Vos objectifs</h2></div>
           <fieldset>
             <legend>Objectif principal</legend>
             <div class="choices">
@@ -792,7 +1310,6 @@
               </label>
             </div>
           </fieldset>
-
           <fieldset>
             <legend>Envie de prendre du muscle</legend>
             <div class="segmented">
@@ -804,21 +1321,38 @@
               <label for="muscle-2">Oui, beaucoup</label>
             </div>
           </fieldset>
+          <div class="field">
+            <label for="objectif-detail">Un objectif précis&nbsp;? <span class="hint">(facultatif)</span></label>
+            <input class="texte" id="objectif-detail" name="objectifDetail" maxlength="150" placeholder="Ex. : courir 10 km, perdre 8 kg avant l’été, faire 10 tractions">
+          </div>
+        </section>
 
+        <section class="panel form profil-bloc">
+          <div class="panel-head"><h2><span class="etape">B</span>Votre quotidien</h2></div>
           <fieldset>
-            <legend>Activités que vous aimez <span class="hint">(plusieurs choix possibles)</span></legend>
-            <div class="picks">
-              <label class="pick"><input type="checkbox" name="pref" id="pref-muscu" value="muscu" checked><span>Musculation</span></label>
-              <label class="pick"><input type="checkbox" name="pref" id="pref-course" value="course" checked><span>Course à pied</span></label>
-              <label class="pick"><input type="checkbox" name="pref" id="pref-velo" value="velo"><span>Vélo ou natation</span></label>
-              <label class="pick"><input type="checkbox" name="pref" id="pref-collectif" value="collectif"><span>Sports collectifs ou de raquette</span></label>
-              <label class="pick"><input type="checkbox" name="pref" id="pref-pdc" value="pdc"><span>Poids du corps</span></label>
-              <label class="pick"><input type="checkbox" name="pref" id="pref-douce" value="douce"><span>Yoga, pilates, marche</span></label>
+            <legend>Votre métier</legend>
+            <div class="segmented">
+              <input type="radio" name="metier" id="metier-assis" value="assis" checked>
+              <label for="metier-assis">Plutôt assis</label>
+              <input type="radio" name="metier" id="metier-debout" value="debout">
+              <label for="metier-debout">Debout, en mouvement</label>
+              <input type="radio" name="metier" id="metier-physique" value="physique">
+              <label for="metier-physique">Physique</label>
             </div>
           </fieldset>
-
           <fieldset>
-            <legend>Séances par semaine</legend>
+            <legend>Votre sommeil</legend>
+            <div class="segmented">
+              <input type="radio" name="sommeil" id="sommeil-court" value="court">
+              <label for="sommeil-court">Moins de 6 h</label>
+              <input type="radio" name="sommeil" id="sommeil-moyen" value="moyen" checked>
+              <label for="sommeil-moyen">6 à 7 h</label>
+              <input type="radio" name="sommeil" id="sommeil-long" value="long">
+              <label for="sommeil-long">7 h et plus</label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Séances possibles par semaine</legend>
             <div class="segmented">
               <input type="radio" name="seances" id="seances-2" value="2">
               <label for="seances-2">2</label>
@@ -830,7 +1364,6 @@
               <label for="seances-5">5 et plus</label>
             </div>
           </fieldset>
-
           <fieldset>
             <legend>Temps disponible par séance</legend>
             <div class="segmented">
@@ -844,7 +1377,19 @@
               <label for="duree-75">1 h 15 et plus</label>
             </div>
           </fieldset>
+          <fieldset>
+            <legend>Quand pouvez-vous vous entraîner&nbsp;? <span class="hint">(plusieurs choix possibles)</span></legend>
+            <div class="picks">
+              <label class="pick"><input type="checkbox" name="moments" value="Le matin"><span>Le matin</span></label>
+              <label class="pick"><input type="checkbox" name="moments" value="Le midi"><span>Le midi</span></label>
+              <label class="pick"><input type="checkbox" name="moments" value="Le soir" checked><span>Le soir</span></label>
+              <label class="pick"><input type="checkbox" name="moments" value="Le week-end"><span>Le week-end</span></label>
+            </div>
+          </fieldset>
+        </section>
 
+        <section class="panel form profil-bloc">
+          <div class="panel-head"><h2><span class="etape">C</span>Votre passé sportif</h2></div>
           <fieldset>
             <legend>Votre niveau</legend>
             <div class="segmented">
@@ -856,9 +1401,36 @@
               <label for="niveau-confirme">Confirmé</label>
             </div>
           </fieldset>
-
           <fieldset>
-            <legend>Équipement</legend>
+            <legend>Aujourd’hui</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="reprise" value="actif"><span><span class="choice-title">Je m’entraîne déjà régulièrement</span></span></label>
+              <label class="choice"><input type="radio" name="reprise" value="court" checked><span><span class="choice-title">J’ai arrêté il y a moins de 6 mois</span></span></label>
+              <label class="choice"><input type="radio" name="reprise" value="moyen"><span><span class="choice-title">J’ai arrêté depuis 6 mois à 2 ans</span></span></label>
+              <label class="choice"><input type="radio" name="reprise" value="long"><span><span class="choice-title">Plus de 2 ans, ou je n’ai jamais fait de sport</span></span></label>
+            </div>
+          </fieldset>
+          <div class="field">
+            <label for="passe-detail">Sports pratiqués avant <span class="hint">(facultatif)</span></label>
+            <input class="texte" id="passe-detail" name="passeDetail" maxlength="200" placeholder="Ex. : 5 ans de foot en club, un peu de musculation à 20 ans">
+          </div>
+        </section>
+
+        <section class="panel form profil-bloc">
+          <div class="panel-head"><h2><span class="etape">D</span>Ce que vous aimez</h2></div>
+          <fieldset>
+            <legend>Activités que vous aimez <span class="hint">(plusieurs choix possibles)</span></legend>
+            <div class="picks">
+              <label class="pick"><input type="checkbox" name="pref" id="pref-muscu" value="muscu" checked><span>Musculation</span></label>
+              <label class="pick"><input type="checkbox" name="pref" id="pref-course" value="course" checked><span>Course à pied</span></label>
+              <label class="pick"><input type="checkbox" name="pref" id="pref-velo" value="velo"><span>Vélo ou natation</span></label>
+              <label class="pick"><input type="checkbox" name="pref" id="pref-collectif" value="collectif"><span>Sports collectifs ou de raquette</span></label>
+              <label class="pick"><input type="checkbox" name="pref" id="pref-pdc" value="pdc"><span>Poids du corps</span></label>
+              <label class="pick"><input type="checkbox" name="pref" id="pref-douce" value="douce"><span>Yoga, pilates, marche</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Matériel disponible</legend>
             <div class="choices">
               <label class="choice">
                 <input type="radio" name="materiel" id="materiel-salle" value="salle" checked>
@@ -874,68 +1446,212 @@
               </label>
             </div>
           </fieldset>
-        </form>
-
-        <section class="panel results" id="reco" aria-labelledby="reco-titre" aria-live="polite">
-          <div class="reco-head">
-            <p class="res-label">Programme recommandé</p>
-            <span class="match" id="reco-score"></span>
-          </div>
-          <h2 class="reco-nom" id="reco-titre"></h2>
-          <p class="reco-resume" id="reco-resume"></p>
-          <ul class="facts" id="reco-faits"></ul>
-          <div id="reco-raisons-bloc">
-            <h3>Pourquoi ce programme</h3>
-            <ul class="checks" id="reco-raisons"></ul>
-          </div>
-          <div id="reco-limites-bloc">
-            <h3>Points d’attention</h3>
-            <ul class="warns" id="reco-limites"></ul>
-          </div>
-          <div>
-            <h3>Votre semaine type</h3>
-            <ol class="semaine" id="reco-semaine"></ol>
-          </div>
-          <div class="nutri" id="reco-nutri"></div>
         </section>
-      </div>
 
-      <!-- ADAPTATION PAR CLAUDE : la page envoie la demande à /api/programme (fonction serveur Vercel) -->
-      <section class="panel ia" id="ia" aria-labelledby="ia-titre-section">
-        <div class="ia-grid">
-          <div class="ia-saisie">
-            <div class="panel-head">
-              <p class="res-label">Avec l’API Claude</p>
-              <h2 id="ia-titre-section">Adaptez ce programme à vos contraintes</h2>
-              <p class="hint">Décrivez ce que le questionnaire ne couvre pas&nbsp;: une douleur, des horaires, un sport que vous pratiquez déjà. Claude ajuste le programme recommandé ci-dessus.</p>
+        <section class="panel form profil-bloc">
+          <div class="panel-head"><h2><span class="etape">E</span>Votre santé</h2></div>
+          <fieldset>
+            <legend>Douleurs ou blessures, actuelles ou passées <span class="hint">(laissez vide si aucune)</span></legend>
+            <div class="picks">
+              <label class="pick"><input type="checkbox" name="blessures" value="Genoux"><span>Genoux</span></label>
+              <label class="pick"><input type="checkbox" name="blessures" value="Bas du dos"><span>Bas du dos</span></label>
+              <label class="pick"><input type="checkbox" name="blessures" value="Nuque"><span>Nuque</span></label>
+              <label class="pick"><input type="checkbox" name="blessures" value="Épaules"><span>Épaules</span></label>
+              <label class="pick"><input type="checkbox" name="blessures" value="Coudes, poignets"><span>Coudes, poignets</span></label>
+              <label class="pick"><input type="checkbox" name="blessures" value="Hanches"><span>Hanches</span></label>
+              <label class="pick"><input type="checkbox" name="blessures" value="Chevilles"><span>Chevilles</span></label>
             </div>
-            <div class="field">
-              <label for="ia-contraintes">Vos contraintes</label>
-              <textarea id="ia-contraintes" maxlength="500" rows="4" placeholder="Ex. : genou fragile, pas plus de 40 minutes le matin, je fais déjà du vélo le dimanche"></textarea>
-              <p class="hint"><span id="ia-compteur">0</span>/500 caractères. Ce texte et vos réponses au questionnaire sont envoyés à Claude (Anthropic) pour générer la réponse. Votre âge et votre poids ne sont pas transmis.</p>
-            </div>
-            <button type="button" class="btn" id="ia-bouton">Adapter mon programme</button>
-            <p class="ia-statut" id="ia-statut" role="status"></p>
+          </fieldset>
+          <div class="field">
+            <label for="sante-detail">Précisions <span class="hint">(facultatif)</span></label>
+            <textarea id="sante-detail" name="santeDetail" maxlength="300" rows="3" placeholder="Ex. : entorse de la cheville l’an dernier, opération du genou en 2022, asthme"></textarea>
           </div>
-          <div class="ia-sortie" aria-live="polite">
-            <p class="ia-perime" id="ia-perime" hidden>Vos critères ont changé depuis cette adaptation&nbsp;: relancez-la.</p>
-            <div class="ia-vide" id="ia-vide">La réponse de Claude s’affichera ici.</div>
-            <div class="ia-resultat" id="ia-resultat" hidden></div>
+        </section>
+
+        <section class="panel form profil-bloc">
+          <div class="panel-head"><h2><span class="etape">F</span>Autres contraintes</h2></div>
+          <div class="field">
+            <label for="contraintes">Ce que Claude doit savoir <span class="hint">(facultatif)</span></label>
+            <textarea id="contraintes" name="contraintes" maxlength="500" rows="5" placeholder="Ex. : horaires décalés, enfants le mercredi, déplacements fréquents, je fais déjà du vélo le dimanche"></textarea>
+            <p class="hint"><span id="contraintes-compteur">0</span>/500 caractères.</p>
+          </div>
+        </section>
+      </form>
+
+      <div class="generer">
+        <button type="button" class="cta-final" id="generer">
+          <span class="etape">3</span>
+          <span><small>Étape suivante</small><b id="generer-texte">Générer mon programme</b></span>
+          <span class="fleche" aria-hidden="true">→</span>
+        </button>
+        <p class="generer-statut" id="generer-statut" role="status"></p>
+        <p class="hint">Vos réponses à cette étape sont envoyées à Claude (Anthropic), qui choisit votre programme parmi ceux du site et l’adapte à votre profil. Votre âge, votre poids et votre taille ne sont pas transmis.</p>
+      </div>
+    </div>
+
+    <!-- =====================================================
+         PAGE 3 : MON PROGRAMME SUR 12 SEMAINES
+         Rempli par le script (section 6). Le suivi est gardé dans ce navigateur.
+         ===================================================== -->
+    <div class="view" id="vue-mon-programme" hidden>
+      <section class="panel plan-vide" id="plan-vide">
+        <h1>Votre programme sur 12 semaines</h1>
+        <p class="lede">Votre programme se construit à partir des deux premières étapes : votre dépense énergétique donne vos calories et vos macros, et Claude choisit vos séances à partir de votre profil. Il apparaîtra ici dès que vous aurez cliqué sur « Générer mon programme ».</p>
+        <ol class="etapes-liste">
+          <li><span class="etape">1</span><span><b>Dépense énergétique</b> <span id="vide-calcul"></span></span><a href="#calculateur">Vérifier</a></li>
+          <li><span class="etape">2</span><span><b>Votre profil</b> <span id="vide-programme"></span></span><a href="#profil">Remplir</a></li>
+        </ol>
+        <a class="btn btn-large" href="#profil">Remplir mon profil</a>
+      </section>
+
+      <div class="plan" id="plan" hidden>
+        <!-- Tableau de bord -->
+        <section class="hero dash">
+          <div class="intro">
+            <p class="res-label" id="dash-bloc"></p>
+            <h1 id="dash-titre"></h1>
+            <p class="lede" id="dash-resume"></p>
+          </div>
+          <div class="dash-anneau" aria-hidden="true">
+            <svg viewBox="0 0 120 120">
+              <circle class="anneau-fond" cx="60" cy="60" r="50"/>
+              <circle class="anneau" id="dash-anneau" cx="60" cy="60" r="50" transform="rotate(-90 60 60)"/>
+            </svg>
+            <div class="anneau-texte"><b id="dash-pct">0 %</b><small>du programme</small></div>
+          </div>
+        </section>
+
+        <div class="kpis">
+          <div class="kpi"><small>Semaine</small><b id="kpi-semaine"></b><span id="kpi-semaine-note"></span></div>
+          <div class="kpi"><small>Séances cette semaine</small><b id="kpi-seances"></b><span id="kpi-seances-note"></span></div>
+          <div class="kpi"><small>Objectif calorique</small><b id="kpi-kcal"></b><span id="kpi-kcal-note"></span></div>
+          <div class="kpi kpi-macros">
+            <small>Macros par jour</small>
+            <div class="macros" id="kpi-macros"></div>
           </div>
         </div>
-      </section>
 
-      <section class="catalogue" aria-labelledby="cat-titre">
-        <h2 id="cat-titre">Les autres programmes</h2>
-        <p class="note">Classés selon leur compatibilité avec vos critères.</p>
-        <div class="cards" id="autres"></div>
-      </section>
+        <p class="plan-change" id="plan-change" hidden>
+          <span>Votre profil a changé depuis la génération de ce programme. Régénérez-le pour en tenir compte : vos séances déjà faites sont conservées.</span>
+          <button type="button" class="btn" id="plan-change-bouton">Régénérer mon programme</button>
+        </p>
+
+        <section class="panel choix" aria-labelledby="choix-titre">
+          <div class="panel-head">
+            <p class="res-label" id="choix-source"></p>
+            <h2 id="choix-titre"></h2>
+          </div>
+          <p class="ia-alerte" id="choix-alerte" hidden></p>
+          <div class="choix-grid">
+            <div class="choix-col"><h3>Les raisons</h3><ul class="checks" id="choix-raisons"></ul></div>
+            <div class="choix-col"><h3>Adapté à votre santé</h3><ul class="checks" id="choix-adaptations"></ul></div>
+            <div class="choix-col"><h3>Conseils</h3><ul class="checks" id="choix-conseils"></ul></div>
+          </div>
+          <p class="note" id="choix-note"></p>
+          <button type="button" class="btn" id="choix-reessayer" hidden>Réessayer avec Claude</button>
+        </section>
+
+        <section class="panel recap" aria-labelledby="recap-titre">
+          <div class="panel-head">
+            <h2 id="recap-titre">Construit à partir de vos réponses</h2>
+            <p class="hint">Vos séances et vos repas se mettent à jour dès que vous modifiez l’étape 1 ou l’étape 2.</p>
+          </div>
+          <div class="recap-grid">
+            <div class="recap-bloc">
+              <h3><span class="etape">1</span>Votre dépense énergétique</h3>
+              <dl id="recap-calcul"></dl>
+              <a href="#calculateur">Modifier le calcul</a>
+            </div>
+            <div class="recap-bloc">
+              <h3><span class="etape">2</span>Votre profil</h3>
+              <dl id="recap-questionnaire"></dl>
+              <a href="#profil">Modifier mon profil</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Vos 12 semaines</h2>
+            <p class="hint">Barres claires : charge d’entraînement prévue. Barres pleines : séances faites. Cliquez sur une semaine pour l’ouvrir.</p>
+          </div>
+          <div class="graphe" id="dash-graphe"></div>
+        </section>
+
+        <!-- Semaine et jour -->
+        <section class="panel jour-panel" aria-labelledby="jour-titre">
+          <div class="semaine-nav">
+            <button type="button" class="nav-fleche" id="sem-prec" aria-label="Semaine précédente">‹</button>
+            <div>
+              <h2 id="sem-titre"></h2>
+              <p class="hint" id="sem-consigne"></p>
+            </div>
+            <button type="button" class="nav-fleche" id="sem-suiv" aria-label="Semaine suivante">›</button>
+          </div>
+          <div class="jours" id="jours" role="group" aria-label="Jours de la semaine"></div>
+
+          <div class="jour-grid">
+            <div class="jour-seance">
+              <h3 id="jour-titre"></h3>
+              <div id="jour-seance"></div>
+            </div>
+            <div class="jour-repas">
+              <h3>Vos repas du jour</h3>
+              <div id="jour-repas"></div>
+            </div>
+          </div>
+          <div id="guide-place-plan">
+          <!-- GUIDE DES MOUVEMENTS : animations dessinées par le script (section 5) -->
+          <section class="panel guide" id="guide" aria-labelledby="guide-titre">
+            <div class="panel-head">
+              <p class="res-label">Guide des mouvements</p>
+              <h2 id="guide-titre">Comment bien faire chaque exercice</h2>
+              <p class="hint">Choisissez un mouvement. L’animation montre l’exécution vue de profil, avec en orange les muscles qui travaillent.</p>
+            </div>
+            <div class="guide-choix" id="guide-choix" role="group" aria-label="Mouvements"></div>
+            <div class="guide-grid">
+              <figure class="guide-scene">
+                <svg id="guide-svg" viewBox="0 -34 240 248" role="img" aria-labelledby="guide-nom"></svg>
+                <figcaption class="guide-ctrl">
+                  <button type="button" class="guide-play" id="guide-play" aria-label="Mettre en pause">❚❚</button>
+                  <input type="range" id="guide-curseur" min="0" max="1000" value="0" aria-label="Étape du mouvement">
+                  <span class="guide-phase" id="guide-phase" aria-live="off"></span>
+                </figcaption>
+              </figure>
+              <div class="guide-texte">
+                <h3 id="guide-nom"></h3>
+                <p class="guide-muscles"><span class="dot dot-bmr"></span><span id="guide-muscles"></span></p>
+                <ol class="guide-etapes">
+                  <li><b>Position de départ</b><span id="guide-depart"></span></li>
+                  <li><b>Le mouvement</b><span id="guide-mouvement"></span></li>
+                  <li class="eviter"><b>À éviter</b><span id="guide-eviter"></span></li>
+                </ol>
+              </div>
+            </div>
+          </section>
+          </div>
+        </section>
+
+        <!-- Catalogue de plats -->
+        <section class="panel" aria-labelledby="plats-titre">
+          <div class="panel-head">
+            <h2 id="plats-titre">Catalogue de plats équilibrés</h2>
+            <p class="hint">Valeurs pour une portion standard. Dans vos repas du jour, les portions sont ajustées à votre objectif calorique.</p>
+          </div>
+          <div class="guide-choix" id="plats-filtres" role="group" aria-label="Filtrer les plats"></div>
+          <div class="plats" id="plats"></div>
+        </section>
+
+        <p class="note plan-actions">
+          <button type="button" class="lien-bouton" id="plan-reset">Arrêter ce programme et en choisir un autre</button>
+        </p>
+      </div>
     </div>
 
     <footer>
       <p>Estimations et programmes indicatifs pour un adulte en bonne santé, qui ne remplacent pas l’avis d’un médecin, d’un diététicien ou d’un coach. Non adaptés pendant la grossesse ou l’allaitement. Après une longue pause ou en cas de problème de santé, consultez un médecin avant de reprendre le sport.</p>
       <p>L’apport conseillé pour perdre du poids ne descend jamais sous 1&#8239;500 kcal par jour pour un homme et 1&#8239;200 kcal pour une femme, seuils couramment retenus en l’absence de suivi médical.</p>
-      <p>Tout se calcule dans votre navigateur&nbsp;: aucune donnée n’est envoyée ni enregistrée.</p>
+      <p>Les calculs se font dans votre navigateur. Vos réponses et le suivi de votre programme sont enregistrés uniquement sur cet appareil. Seul votre profil de l’étape 2 est envoyé à Claude (Anthropic), au moment où vous générez votre programme.</p>
     </footer>
   </div>
 
@@ -949,21 +1665,57 @@
       const kcal = (n) => entier.format(Math.round(n)) + " kcal";
       const reduireAnimations = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+      // Apparition des blocs au défilement (désactivée si l'utilisateur réduit les animations)
+      if (!reduireAnimations && "IntersectionObserver" in window) {
+        document.documentElement.classList.add("js-anim");
+        const observateur = new IntersectionObserver((entrees) => {
+          entrees.forEach((e) => {
+            if (!e.isIntersecting) return;
+            e.target.classList.add("est-visible");
+            observateur.unobserve(e.target);
+          });
+        }, { threshold: 0.08 });
+        document.querySelectorAll(".layout > .panel, .method, .panel.ia, .panel.guide, .catalogue, footer")
+          .forEach((el) => { el.classList.add("reveal"); observateur.observe(el); });
+      }
+
+      // Fait défiler un nombre jusqu'à sa nouvelle valeur
+      const compteurs = new WeakMap();
+      function animerNombre(el, valeur) {
+        const depart = compteurs.get(el)?.valeur ?? 0; // au premier affichage, le compteur part de 0
+        cancelAnimationFrame(compteurs.get(el)?.frame);
+        if (reduireAnimations || depart === valeur) {
+          el.textContent = entier.format(valeur);
+          compteurs.set(el, { valeur });
+          return;
+        }
+        const debut = performance.now();
+        const etape = (t) => {
+          const p = Math.min(1, (t - debut) / 600);
+          const courant = Math.round(depart + (valeur - depart) * (1 - Math.pow(1 - p, 3)));
+          el.textContent = entier.format(courant);
+          compteurs.set(el, { valeur: courant, frame: p < 1 ? requestAnimationFrame(etape) : 0 });
+        };
+        compteurs.set(el, { valeur: depart, frame: requestAnimationFrame(etape) });
+      }
+
       // Ce que la page 1 transmet à la page 2 : les apports conseillés
       const etat = { calories: null };
 
 
       /* =====================================================
          1. NAVIGATION ENTRE LES DEUX PAGES
-         L'adresse se termine par #calculateur ou #programme.
+         L'adresse se termine par #calculateur, #profil ou #mon-programme.
          ===================================================== */
       const VUES = {
         calculateur: { id: "vue-calculateur", titre: "Calculateur de dépense énergétique" },
-        programme:   { id: "vue-programme",   titre: "Programme sportif" }
+        profil:      { id: "vue-profil",      titre: "Votre profil" },
+        "mon-programme": { id: "vue-mon-programme", titre: "Mon programme sur 12 semaines" }
       };
 
       function afficherVue() {
         let nom = location.hash.slice(1);
+        if (nom === "programme") nom = "profil"; // ancienne adresse de l'étape 2
         if (!VUES[nom]) nom = "calculateur";
         Object.keys(VUES).forEach((cle) => {
           $(VUES[cle].id).hidden = cle !== nom;
@@ -972,6 +1724,7 @@
           else lien.removeAttribute("aria-current");
         });
         document.title = VUES[nom].titre;
+        if (nom === "mon-programme") afficherPlan();
         window.scrollTo(0, 0);
       }
 
@@ -986,26 +1739,10 @@
         age:    { min: 18,  max: 100, message: "Âge : entre 18 et 100 ans." },
         poids:  { min: 30,  max: 300, message: "Poids : entre 30 et 300 kg." },
         taille: { min: 120, max: 230, message: "Taille : entre 120 et 230 cm." },
-        mg:     { min: 3,   max: 60,  message: "Masse grasse : entre 3 et 60 %, ou laissez le champ vide." }
       };
 
-      // Formules du métabolisme de base (kcal par jour)
-      const FORMULES = {
-        mifflin: {
-          nom: "Mifflin-St Jeor",
-          calcul: (v) => 10 * v.poids + 6.25 * v.taille - 5 * v.age + (v.sexe === "h" ? 5 : -161)
-        },
-        harris: {
-          nom: "Harris-Benedict révisée",
-          calcul: (v) => v.sexe === "h"
-            ? 88.362 + 13.397 * v.poids + 4.799 * v.taille - 5.677 * v.age
-            : 447.593 + 9.247 * v.poids + 3.098 * v.taille - 4.330 * v.age
-        },
-        katch: {
-          nom: "Katch-McArdle",
-          calcul: (v) => 370 + 21.6 * v.poids * (1 - v.mg / 100)
-        }
-      };
+      // Métabolisme de base (kcal par jour) : formule de Mifflin-St Jeor, la référence actuelle
+      const metabolismeDeBase = (v) => 10 * v.poids + 6.25 * v.taille - 5 * v.age + (v.sexe === "h" ? 5 : -161);
 
       const formCalc = $("calc");
 
@@ -1034,11 +1771,6 @@
           if (!ok) erreurs.push(l.message);
           v[id] = n;
         });
-        const mg = lireNombre("mg");
-        const mgOk = mg === null || (isFinite(mg) && mg >= LIMITES.mg.min && mg <= LIMITES.mg.max);
-        marquer("mg", !mgOk);
-        if (!mgOk) erreurs.push(LIMITES.mg.message);
-        v.mg = mgOk ? mg : null;
         return { v, erreurs };
       }
 
@@ -1057,32 +1789,17 @@
       function calculer() {
         const { v, erreurs } = lireSaisies();
 
-        // Katch-McArdle n'est disponible qu'avec une masse grasse valide
-        const katch = $("f-katch");
-        katch.disabled = v.mg === null;
-        if (katch.disabled && katch.checked) $("f-mifflin").checked = true;
-        v.formule = formCalc.elements.formule.value;
-
         afficherErreurs(erreurs);
         if (erreurs.length > 0) {
           etat.calories = null;
-          afficherNutrition();
           return;
         }
 
-        // Métabolisme de base selon chaque formule, affiché à côté des choix
-        Object.keys(FORMULES).forEach((cle) => {
-          $("bmr-" + cle).textContent = (cle === "katch" && v.mg === null)
-            ? "masse grasse requise"
-            : kcal(FORMULES[cle].calcul(v));
-        });
-
-        const bmr = Math.round(FORMULES[v.formule].calcul(v));
+        const bmr = Math.round(metabolismeDeBase(v));
         const tdee = Math.round(bmr * v.activite);
 
-        $("tdee").textContent = entier.format(tdee);
+        animerNombre($("tdee"), Math.round(tdee));
         $("bmr").textContent = kcal(bmr);
-        $("formule-nom").textContent = FORMULES[v.formule].nom;
 
         const partBmr = Math.round((bmr / tdee) * 100);
         $("bar-bmr").style.width = partBmr + "%";
@@ -1114,7 +1831,6 @@
 
         // Transmis à la page Programme
         etat.calories = { perte: perte, maintien: tdee, prise: tdee + SURPLUS };
-        afficherNutrition();
 
         // Tableau : dépense pour chaque niveau d'activité
         const corps = $("niveaux");
@@ -1147,7 +1863,7 @@
 
 
       /* =====================================================
-         3. PAGE 2 : PROGRAMME SPORTIF
+         3. PAGE 2 : VOTRE PROFIL
          ===================================================== */
       const OBJECTIFS = {
         perte: "la perte de poids",
@@ -1369,92 +2085,30 @@
         return { programme: p, score: Math.round((points / 13) * 100), exclu: false, raisons, limites };
       }
 
-      // CHOIX DU PROGRAMME
-      // Aujourd'hui : des règles simples (la fonction evaluer ci-dessus).
-      // Plus tard, c'est ici que l'API Claude interviendra : on lui enverra les critères
-      // et ce classement, pour qu'elle affine le choix et personnalise le programme.
+      // CHOIX DU PROGRAMME PAR LES RÈGLES
+      // C'est Claude qui choisit (section 4). Ce classement sert de secours
+      // quand Claude ne peut pas être joint.
       function choisirProgramme(criteres) {
         return PROGRAMMES
           .map((p) => evaluer(p, criteres))
           .sort((a, b) => b.score - a.score);
       }
 
-      const listeHTML = (items) => items.map((t) => "<li>" + t + "</li>").join("");
-      const semaineHTML = (p) => p.semaine.map(([titre, texte]) => "<li><b>" + titre + "</b><span>" + texte + "</span></li>").join("");
-      const faits = (p) => [
-        ["Séances", plage(p.seances[0], p.seances[1]) + " par semaine"],
-        ["Durée", "Environ " + p.duree + " min"],
-        ["Niveau", p.niveaux.map((n) => NIVEAUX[n]).join(", ")],
-        ["Matériel", MATERIEL[p.materiel].label]
-      ];
-
-      function carteHTML(r) {
-        const p = r.programme;
-        const alerte = r.exclu
-          ? "Incompatible : " + r.limites[0].charAt(0).toLowerCase() + r.limites[0].slice(1)
-          : (r.limites[0] || "");
-        return '<article class="prog-card' + (r.exclu ? " exclu" : "") + '">' +
-          '<div class="prog-top"><h3>' + p.nom + '</h3><span class="match">' + r.score + " %</span></div>" +
-          '<div class="meter" aria-hidden="true"><span style="width:' + r.score + '%"></span></div>' +
-          '<p class="prog-resume">' + p.resume + "</p>" +
-          '<p class="prog-facts">' + faits(p).map(([, v]) => v).join(" · ") + "</p>" +
-          (alerte ? '<p class="prog-limite">' + alerte + "</p>" : "") +
-          '<details><summary>Voir la semaine type</summary><ol class="semaine">' + semaineHTML(p) + "</ol></details>" +
-          "</article>";
-      }
-
-      // Le lien entre les deux pages : l'apport calorique du calculateur
-      function afficherNutrition() {
-        const bloc = $("reco-nutri");
-        const objectif = formProg.elements.objectif.value;
-        const k = etat.calories;
-        let html = '<p class="nutri-titre">Côté alimentation</p>';
-        if (!k) {
-          html += "<p>Renseignez vos informations dans le calculateur pour connaître votre apport conseillé.</p>" +
-                  '<a href="#calculateur">Ouvrir le calculateur</a>';
-        } else if (k[objectif] === null) {
-          html += "<p>Votre dépense est déjà proche du seuil minimal&nbsp;: demandez conseil à un professionnel de santé avant de réduire vos apports.</p>" +
-                  '<a href="#calculateur">Revoir le calcul</a>';
-        } else {
-          html += "<p>Pour " + OBJECTIFS[objectif] + ", visez environ <strong>" + entier.format(k[objectif]) +
-                  " kcal par jour</strong>, d’après votre calcul de dépense énergétique.</p>" +
-                  '<a href="#calculateur">Revoir le calcul</a>';
-        }
-        bloc.innerHTML = html;
-      }
-
+      // Choix de secours, par les règles du site, si Claude ne peut pas être joint.
+      // Recalculé à chaque changement du profil.
       function recommander() {
-        const classement = choisirProgramme(lireCriteres());
-        const meilleur = classement[0];
-        const p = meilleur.programme;
-
-        $("reco-score").textContent = meilleur.score + " % compatible";
-        $("reco-titre").textContent = p.nom;
-        $("reco-resume").textContent = p.resume;
-        $("reco-faits").innerHTML = faits(p).map(([k, v]) => "<li><span>" + k + "</span><b>" + v + "</b></li>").join("");
-        $("reco-raisons").innerHTML = listeHTML(meilleur.raisons);
-        $("reco-raisons-bloc").hidden = meilleur.raisons.length === 0;
-        $("reco-limites").innerHTML = listeHTML(meilleur.limites);
-        $("reco-limites-bloc").hidden = meilleur.limites.length === 0;
-        $("reco-semaine").innerHTML = semaineHTML(p);
-        afficherNutrition();
-
-        $("autres").innerHTML = classement.slice(1).map(carteHTML).join("");
-
-        // Une adaptation affichée ne correspond plus aux nouveaux critères
-        etat.programme = p;
-        if (!$("ia-resultat").hidden) $("ia-perime").hidden = false;
+        etat.programme = choisirProgramme(lireCriteres())[0];
       }
 
 
       /* =====================================================
-         4. ADAPTATION PAR CLAUDE
-         La page n'appelle jamais Claude directement : elle envoie la demande
+         4. GÉNÉRATION DU PROGRAMME PAR CLAUDE
+         La page n'appelle jamais Claude directement : elle envoie le profil
          à la fonction serveur /api/programme (fichier api/programme.js),
          qui détient la clé API et appelle Claude.
          ===================================================== */
       const API_PROGRAMME = "/api/programme";
-      const HORS_LIGNE = "La personnalisation par Claude ne fonctionne que sur le site en ligne (Vercel), pas dans l’aperçu.";
+      const echapper = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
       // Le texte lisible d'un choix coché (« Salle de sport » plutôt que « salle »)
       function texteChoix(input) {
@@ -1465,101 +2119,91 @@
         return input.closest(".pick")?.querySelector("span")?.textContent || input.value;
       }
 
-      function criteresLisibles() {
+      // Le profil de l'étape 2, en clair, tel qu'il est envoyé à Claude
+      function profilLisible() {
         const un = (name) => {
           const coche = formProg.querySelector('input[name="' + name + '"]:checked');
           return coche ? texteChoix(coche) : "";
         };
+        const plusieurs = (name) => [...formProg.querySelectorAll('input[name="' + name + '"]:checked')].map(texteChoix);
+        const champ = (name) => formProg.elements[name].value.trim();
         return {
-          objectif: un("objectif"),
-          muscle: un("muscle"),
-          activites: [...formProg.querySelectorAll('input[name="pref"]:checked')].map(texteChoix),
-          seances: un("seances"),
-          duree: un("duree"),
-          niveau: un("niveau"),
-          materiel: un("materiel")
+          objectif: un("objectif"), muscle: un("muscle"), objectifDetail: champ("objectifDetail"),
+          metier: un("metier"), sommeil: un("sommeil"), seances: un("seances"), duree: un("duree"), moments: plusieurs("moments"),
+          niveau: un("niveau"), reprise: un("reprise"), passeDetail: champ("passeDetail"),
+          activites: plusieurs("pref"), materiel: un("materiel"),
+          blessures: plusieurs("blessures"), santeDetail: champ("santeDetail"), contraintes: champ("contraintes")
         };
       }
 
-      function statutIA(message, erreur) {
-        const s = $("ia-statut");
-        s.textContent = message;
-        s.className = "ia-statut" + (erreur ? " erreur" : "");
+      // Empreinte du profil : sert à savoir s'il a changé depuis la génération
+      const empreinteProfil = () => JSON.stringify(profilLisible());
+
+      // Le catalogue envoyé à Claude, avec la liste exacte des exercices de chaque programme
+      function catalogueClaude() {
+        return PROGRAMMES.map((p) => ({
+          id: p.id, nom: p.nom, resume: p.resume, objectifs: p.objectifs, niveaux: p.niveaux,
+          seances: p.seances, duree: p.duree, materiel: p.materiel, activites: p.activites,
+          exercices: [...new Set(SEANCES[p.id].seances.flatMap((s) => (s.exos || []).map((e) => e.nom)))]
+        }));
       }
 
-      // Affiche la réponse avec textContent uniquement : aucun HTML venu de l'IA n'est interprété
-      function afficherAdaptation(data) {
-        const zone = $("ia-resultat");
-        zone.replaceChildren();
-        const ajoute = (parent, tag, classe, texte) => {
-          const el = document.createElement(tag);
-          if (classe) el.className = classe;
-          if (texte) el.textContent = texte;
-          parent.appendChild(el);
-          return el;
+      // Si Claude ne répond pas : le meilleur programme selon les règles du site
+      function choixParLesRegles(raison) {
+        const meilleur = etat.programme;
+        const profil = profilLisible();
+        const sante = profil.blessures.length || profil.santeDetail;
+        return {
+          id: meilleur.programme.id,
+          seances: null,
+          raisons: meilleur.raisons.slice(0, 4),
+          adaptations: [],
+          conseils: [
+            "Échauffez-vous 10 minutes avant chaque séance.",
+            "Augmentez les charges progressivement, jamais au détriment de la technique."
+          ],
+          alerte: sante ? "Vous avez signalé une douleur ou un problème de santé : demandez l’avis d’un médecin avant de commencer, et arrêtez tout exercice qui réveille la douleur." : null,
+          source: "regles",
+          erreur: raison
         };
-        const r = data.programme;
-        if (r) {
-          ajoute(zone, "p", "res-label", "Programme adapté par Claude");
-          ajoute(zone, "h3", "ia-titre", r.titre);
-          if (r.resume) ajoute(zone, "p", "reco-resume", r.resume);
-          if (r.alerte) ajoute(zone, "p", "ia-alerte", r.alerte);
-          const bloc = ajoute(zone, "div");
-          ajoute(bloc, "h4", "", "Votre semaine adaptée");
-          const ol = ajoute(bloc, "ol", "semaine");
-          r.semaine.forEach((s) => {
-            const li = ajoute(ol, "li");
-            ajoute(li, "b", "", s.titre);
-            ajoute(li, "span", "", s.contenu);
-          });
-          if (r.conseils.length) {
-            const bloc2 = ajoute(zone, "div");
-            ajoute(bloc2, "h4", "", "Conseils");
-            const ul = ajoute(bloc2, "ul", "checks");
-            r.conseils.forEach((c) => ajoute(ul, "li", "", c));
-          }
-        } else {
-          ajoute(zone, "p", "ia-texte", "La réponse de Claude n’a pas pu être affichée. Réessayez dans un instant.");
-        }
-        ajoute(zone, "p", "note", "Généré par Claude (" + (data.modele || "modèle inconnu") + "). Vérifiez-le avant de vous lancer : il ne remplace pas l’avis d’un professionnel.");
-        zone.hidden = false;
-        $("ia-vide").hidden = true;
-        $("ia-perime").hidden = true;
       }
 
-      async function adapter() {
-        const contraintes = $("ia-contraintes").value.trim();
-        if (!contraintes) {
-          statutIA("Décrivez au moins une contrainte avant de lancer l’adaptation.", true);
-          return;
-        }
-        const bouton = $("ia-bouton");
-        const p = etat.programme;
+      function statutGeneration(message, erreur) {
+        $("generer-statut").textContent = message;
+        $("generer-statut").className = "generer-statut" + (erreur ? " erreur" : "");
+      }
+
+      async function generer() {
+        const bouton = $("generer");
+        if (bouton.disabled) return;
         bouton.disabled = true;
-        bouton.textContent = "Claude adapte votre programme…";
-        statutIA("Quelques secondes de patience.", false);
+        $("generer-texte").textContent = "Claude analyse votre profil…";
+        statutGeneration("Quelques secondes de patience.", false);
+        let choix;
         try {
           const reponse = await fetch(API_PROGRAMME, {
             method: "POST",
             headers: { "content-type": "application/json" },
-            body: JSON.stringify({
-              criteres: criteresLisibles(),
-              programme: { nom: p.nom, resume: p.resume, semaine: p.semaine },
-              contraintes
-            })
+            body: JSON.stringify({ profil: profilLisible(), catalogue: catalogueClaude() })
           });
           let data = null;
           try { data = await reponse.json(); } catch (e) { data = null; }
-          if (!data || reponse.status === 404) throw new Error(HORS_LIGNE);
-          if (!reponse.ok) throw new Error(data.error || "Erreur " + reponse.status + ".");
-          afficherAdaptation(data);
-          statutIA("", false);
+          if (!data || reponse.status === 404) throw new Error("Claude n’est disponible que sur le site en ligne, pas dans l’aperçu.");
+          if (!reponse.ok || !data.choix || !SEANCES[data.choix.programme_id]) throw new Error(data.error || "Erreur " + reponse.status + ".");
+          const c = data.choix;
+          choix = {
+            id: c.programme_id, seances: c.seances_par_semaine, raisons: c.raisons, adaptations: c.adaptations,
+            conseils: c.conseils, alerte: c.alerte, source: "claude", modele: data.modele || ""
+          };
         } catch (e) {
-          statutIA(e instanceof TypeError ? HORS_LIGNE : e.message, true);
-        } finally {
-          bouton.disabled = false;
-          bouton.textContent = "Adapter mon programme";
+          choix = choixParLesRegles(e instanceof TypeError ? "Claude n’a pas pu être joint." : e.message);
         }
+        creerPlan(choix);
+        bouton.disabled = false;
+        statutGeneration("", false);
+        majEtape2();
+        location.hash = "#mon-programme";
+        if (location.hash === "#mon-programme") afficherVue();
       }
 
 
@@ -1580,15 +2224,822 @@
       formProg.addEventListener("change", recommander);
       formProg.addEventListener("submit", (e) => e.preventDefault());
 
-      $("ia-bouton").addEventListener("click", adapter);
-      $("ia-contraintes").addEventListener("input", (e) => {
-        $("ia-compteur").textContent = e.target.value.length;
+      $("generer").addEventListener("click", generer);
+      $("contraintes").addEventListener("input", (e) => {
+        $("contraintes-compteur").textContent = e.target.value.length;
       });
 
       window.addEventListener("hashchange", afficherVue);
 
+
+      /* =====================================================
+         5. GUIDE DES MOUVEMENTS
+         Chaque mouvement est décrit par deux positions (a = départ, b = arrivée).
+         Le script passe de l'une à l'autre en boucle. Les genoux et les coudes
+         sont calculés à partir des hanches, des pieds, des épaules et des mains,
+         pour que les membres gardent toujours la même longueur.
+         Repère du dessin : x vers la droite, y vers le bas, sol à y = 200.
+         Angles en degrés : 0 = vers la droite, 90 = vers le haut.
+         ===================================================== */
+      const LONGUEUR = { cuisse: 48, tibia: 46, buste: 58, bras: 34, avantbras: 30 };
+      const vers = (deg, l) => [l * Math.cos(deg * Math.PI / 180), -l * Math.sin(deg * Math.PI / 180)];
+      const plus = (a, b) => [a[0] + b[0], a[1] + b[1]];
+      // Corps tendu en planche, des chevilles aux épaules, incliné de « angle » degrés
+      const gaine = (cheville, angle) => ({ hanche: plus(cheville, vers(angle, LONGUEUR.cuisse + LONGUEUR.tibia)), buste: angle });
+
+      const MOUVEMENTS = [
+        {
+          id: "squat", nom: "Squat", muscles: "Quadriceps, fessiers, ischio-jambiers", travail: ["cuisse", "hanche"],
+          phases: ["Descente", "Remontée"],
+          depart: "Pieds écartés à la largeur des épaules, barre posée sur le haut du dos, regard droit devant.",
+          mouvement: "Descendez en poussant les hanches vers l’arrière, comme pour vous asseoir, jusqu’à avoir les cuisses parallèles au sol. Remontez en poussant dans les talons.",
+          eviter: "Arrondir le dos, décoller les talons ou laisser les genoux rentrer vers l’intérieur.",
+          a: { hanche: [118, 104], buste: 90, cheville: [122, 196], main: null, mainRel: [-10, 6], genou: -1, coude: -1 },
+          b: { hanche: [86, 148], buste: 55, cheville: [122, 196], main: null, mainRel: [-10, 6], genou: -1, coude: -1 },
+          materiel: (s) => disque(plus(s.epaule, [-13, 2]), 16)
+        },
+        {
+          id: "pompes", nom: "Pompes", muscles: "Pectoraux, triceps, épaules, sangle abdominale", travail: ["buste", "bras"],
+          phases: ["Descente", "Poussée"], pied: 280,
+          depart: "Mains au sol un peu plus écartées que les épaules, corps gainé et aligné de la tête aux talons.",
+          mouvement: "Pliez les coudes, à environ 45° du corps, jusqu’à frôler le sol avec la poitrine, puis poussez pour revenir bras tendus. Trop dur ? Posez les genoux au sol.",
+          eviter: "Laisser tomber les hanches ou écarter les coudes à angle droit.",
+          a: { ...gaine([30, 188], 18), cheville: [30, 188], main: [150, 198], genou: -1, coude: 1 },
+          b: { ...gaine([30, 188], 7), cheville: [30, 188], main: [150, 198], genou: -1, coude: 1 }
+        },
+        {
+          id: "couche", nom: "Développé couché", muscles: "Pectoraux, triceps, avant des épaules", travail: ["buste", "bras"],
+          phases: ["Descente", "Poussée"],
+          depart: "Allongé sur le banc, pieds à plat au sol, omoplates serrées, barre tenue bras tendus au-dessus des épaules.",
+          mouvement: "Descendez la barre lentement jusqu’au bas de la poitrine, puis poussez-la pour revenir bras tendus.",
+          eviter: "Faire rebondir la barre sur la poitrine ou décoller les fesses du banc. Pour les charges lourdes, faites-vous assurer.",
+          a: { hanche: [118, 142], buste: 180, cheville: [166, 196], main: [62, 80], genou: -1, coude: 1 },
+          b: { hanche: [118, 142], buste: 180, cheville: [166, 196], main: [66, 126], genou: -1, coude: 1 },
+          decor: '<rect class="g-materiel" x="30" y="154" width="120" height="9" rx="3"/><rect class="g-materiel" x="40" y="163" width="7" height="37"/><rect class="g-materiel" x="133" y="163" width="7" height="37"/>',
+          materiel: (s) => disque(s.main, 18)
+        },
+        {
+          id: "souleve", nom: "Soulevé de terre", muscles: "Fessiers, ischio-jambiers, bas du dos, avant-bras", travail: ["hanche", "cuisse", "buste"],
+          phases: ["Montée", "Descente"],
+          depart: "Barre au-dessus du milieu des pieds, hanches plus hautes que les genoux, dos plat, bras tendus.",
+          mouvement: "Poussez le sol avec les jambes et redressez les hanches en gardant la barre collée aux jambes, jusqu’à être debout. Redescendez en contrôlant.",
+          eviter: "Arrondir le bas du dos ou tirer la barre avec les bras.",
+          a: { hanche: [90, 152], buste: 38, cheville: [114, 196], main: [124, 180], genou: -1, coude: 1 },
+          b: { hanche: [112, 104], buste: 90, cheville: [114, 196], main: [114, 108], genou: -1, coude: 1 },
+          materiel: (s) => disque(s.main, 18)
+        },
+        {
+          id: "rowing", nom: "Rowing barre", muscles: "Dos (grand dorsal, trapèzes), biceps, arrière des épaules", travail: ["buste", "bras"],
+          phases: ["Tirage", "Retour"],
+          depart: "Buste penché vers l’avant, dos plat, genoux légèrement fléchis, barre tenue bras tendus.",
+          mouvement: "Tirez la barre vers le bas du ventre en serrant les omoplates, puis redescendez lentement.",
+          eviter: "Redresser le buste pour tricher ou arrondir le dos.",
+          a: { hanche: [96, 110], buste: 32, cheville: [116, 196], main: [142, 142], genou: -1, coude: 1 },
+          b: { hanche: [96, 110], buste: 32, cheville: [116, 196], main: [120, 106], genou: -1, coude: 1 },
+          materiel: (s) => disque(s.main, 16)
+        },
+        {
+          id: "fentes", nom: "Fentes", muscles: "Quadriceps, fessiers, équilibre", travail: ["cuisse", "hanche"],
+          phases: ["Descente", "Remontée"], pied2: 330,
+          depart: "Debout, un grand pas en avant, mains sur les hanches, buste droit.",
+          mouvement: "Descendez à la verticale jusqu’à ce que le genou arrière frôle le sol, puis remontez en poussant sur la jambe avant.",
+          eviter: "Pencher le buste vers l’avant ou laisser le genou avant rentrer vers l’intérieur.",
+          a: { hanche: [108, 112], buste: 90, cheville: [146, 196], cheville2: [70, 192], main: null, mainRel: [8, 54], genou: -1, coude: 1 },
+          b: { hanche: [108, 150], buste: 90, cheville: [146, 196], cheville2: [70, 192], main: null, mainRel: [8, 54], genou: -1, coude: 1 }
+        },
+        {
+          id: "militaire", nom: "Développé militaire", muscles: "Épaules, triceps, haut du dos", travail: ["bras"],
+          phases: ["Poussée", "Descente"],
+          depart: "Debout, barre posée devant les clavicules, fessiers et abdos contractés.",
+          mouvement: "Poussez la barre au-dessus de la tête jusqu’à tendre les bras, puis redescendez-la sous le menton.",
+          eviter: "Cambrer le bas du dos pour pousser plus lourd.",
+          a: { hanche: [120, 104], buste: 90, cheville: [122, 196], main: [130, 48], genou: -1, coude: 1 },
+          b: { hanche: [120, 104], buste: 90, cheville: [122, 196], main: [122, -16], genou: -1, coude: 1 },
+          materiel: (s) => disque(s.main, 16)
+        },
+        {
+          id: "tractions", nom: "Tractions", muscles: "Grand dorsal, biceps, avant-bras", travail: ["buste", "bras", "avantbras"],
+          phases: ["Montée", "Descente"], sansSol: true,
+          depart: "Suspendu à la barre, mains un peu plus écartées que les épaules, paumes vers l’avant, bras tendus.",
+          mouvement: "Tirez en abaissant les coudes jusqu’à passer le menton au-dessus de la barre, puis redescendez en contrôlant. Trop dur ? Aidez-vous d’un élastique.",
+          eviter: "Se balancer ou ne faire que la moitié du mouvement.",
+          a: { hanche: [124, 112], buste: 90, cheville: [102, 184], main: [134, -10], genou: 1, coude: 1 },
+          b: { hanche: [122, 60], buste: 90, cheville: [100, 132], main: [134, -10], genou: 1, coude: 1 },
+          decor: '<line class="g-barre" x1="60" y1="-12" x2="190" y2="-12"/><line class="g-barre" x1="62" y1="-12" x2="62" y2="-34"/><line class="g-barre" x1="188" y1="-12" x2="188" y2="-34"/>'
+        },
+        {
+          id: "planche", nom: "Gainage (planche)", muscles: "Sangle abdominale, fessiers, épaules", travail: ["buste", "hanche"],
+          phases: ["Tenez la position"], pied: 280, duree: 6000, chrono: 30,
+          depart: "Avant-bras au sol, coudes sous les épaules, en appui sur la pointe des pieds.",
+          mouvement: "Gardez le corps aligné de la tête aux talons et respirez calmement. Tenez 20 à 45 secondes.",
+          eviter: "Laisser tomber les hanches ou lever les fesses vers le plafond.",
+          a: { ...gaine([30, 186], 9.85), cheville: [30, 186], main: [208, 194], genou: -1, coude: 1 },
+          b: { ...gaine([30, 186], 9.85), cheville: [30, 186], main: [208, 194], genou: -1, coude: 1 }
+        }
+      ];
+
+      function disque(c, r) {
+        return '<circle class="g-materiel" cx="' + c[0] + '" cy="' + c[1] + '" r="' + r + '"/>' +
+          '<circle class="g-trou" cx="' + c[0] + '" cy="' + c[1] + '" r="' + (r * 0.28) + '"/>';
+      }
+
+      // Place l'articulation du milieu (genou, coude) entre a et la cible b
+      function articulation(a, b, l1, l2, sens) {
+        const base = Math.atan2(b[1] - a[1], b[0] - a[0]);
+        const d = Math.max(1, Math.min(Math.hypot(b[0] - a[0], b[1] - a[1]), l1 + l2 - 0.01));
+        const ang = Math.acos(Math.max(-1, Math.min(1, (l1 * l1 + d * d - l2 * l2) / (2 * l1 * d))));
+        return {
+          milieu: [a[0] + l1 * Math.cos(base + sens * ang), a[1] + l1 * Math.sin(base + sens * ang)],
+          bout: [a[0] + d * Math.cos(base), a[1] + d * Math.sin(base)]
+        };
+      }
+
+      // Mélange deux positions : t = 0 donne a, t = 1 donne b
+      function melange(a, b, t) {
+        const r = {};
+        Object.keys(a).forEach((k) => {
+          if (typeof a[k] === "number") r[k] = a[k] + (b[k] - a[k]) * t;
+          else if (Array.isArray(a[k])) r[k] = a[k].map((v, i) => v + (b[k][i] - v) * t);
+          else r[k] = a[k];
+        });
+        return r;
+      }
+
+      function squelette(p) {
+        const epaule = plus(p.hanche, vers(p.buste, LONGUEUR.buste));
+        const cible = p.main || plus(epaule, p.mainRel);
+        const bras = articulation(epaule, cible, LONGUEUR.bras, LONGUEUR.avantbras, p.coude);
+        const bras2 = articulation(epaule, plus(cible, [-6, 0]), LONGUEUR.bras, LONGUEUR.avantbras, p.coude);
+        const jambe = articulation(p.hanche, p.cheville, LONGUEUR.cuisse, LONGUEUR.tibia, p.genou);
+        const jambe2 = articulation(p.hanche, p.cheville2 || plus(p.cheville, [-6, 0]), LONGUEUR.cuisse, LONGUEUR.tibia, p.genou);
+        return {
+          hanche: p.hanche, epaule, tete: plus(epaule, vers(p.buste, 20)),
+          coude: bras.milieu, main: bras.bout, coude2: bras2.milieu, main2: bras2.bout,
+          genou: jambe.milieu, cheville: jambe.bout, genou2: jambe2.milieu, cheville2: jambe2.bout
+        };
+      }
+
+      // Courbe du mouvement : pause, aller, pause, retour (douce aux extrémités)
+      function progression(t) {
+        const doux = (x) => 0.5 - 0.5 * Math.cos(Math.PI * x);
+        if (t < 0.1) return 0;
+        if (t < 0.5) return doux((t - 0.1) / 0.4);
+        if (t < 0.6) return 1;
+        return 1 - doux((t - 0.6) / 0.4);
+      }
+
+      const guide = { mvt: MOUVEMENTS[0], t: reduireAnimations ? 0.55 : 0, lecture: false, dernier: null, frame: 0 };
+
+      function dessinerMouvement() {
+        const m = guide.mvt;
+        const s = squelette(melange(m.a, m.b, progression(guide.t)));
+        const actif = (nom) => (m.travail.includes(nom) ? " travaille" : "");
+        const f = (n) => n.toFixed(1);
+        const trait = (a, b, epaisseur, nom, loin) =>
+          '<line class="g-membre' + actif(nom) + (loin ? " g-loin" : "") + '" stroke-width="' + epaisseur +
+          '" x1="' + f(a[0]) + '" y1="' + f(a[1]) + '" x2="' + f(b[0]) + '" y2="' + f(b[1]) + '"/>';
+        const pied = (c, angle, loin) => trait(c, plus(c, vers(angle, 13)), 8, "pied", loin);
+        let svg = m.sansSol ? "" : '<line class="g-sol" x1="8" y1="203" x2="232" y2="203"/>';
+        svg += m.decor || "";
+        // Membres du côté éloigné, en transparence
+        svg += trait(s.hanche, s.genou2, 16, "cuisse", true) + trait(s.genou2, s.cheville2, 13, "tibia", true) + pied(s.cheville2, m.pied2 ?? m.pied ?? 0, true);
+        svg += trait(s.epaule, s.coude2, 12, "bras", true) + trait(s.coude2, s.main2, 10, "avantbras", true);
+        // Corps et membres du côté visible
+        svg += trait(s.hanche, s.epaule, 24, "buste");
+        svg += '<circle class="g-hanche' + actif("hanche") + '" cx="' + f(s.hanche[0]) + '" cy="' + f(s.hanche[1]) + '" r="12"/>';
+        svg += '<circle class="g-tete" cx="' + f(s.tete[0]) + '" cy="' + f(s.tete[1]) + '" r="12"/>';
+        svg += trait(s.hanche, s.genou, 17, "cuisse") + trait(s.genou, s.cheville, 14, "tibia") + pied(s.cheville, m.pied ?? 0);
+        svg += trait(s.epaule, s.coude, 13, "bras") + trait(s.coude, s.main, 11, "avantbras");
+        if (m.materiel) svg += m.materiel(s);
+        if (m.chrono) {
+          const tour = 2 * Math.PI * 18;
+          svg += '<circle class="g-chrono-fond" cx="200" cy="40" r="18"/>' +
+            '<circle class="g-chrono" cx="200" cy="40" r="18" transform="rotate(-90 200 40)" stroke-dasharray="' + f(tour) +
+            '" stroke-dashoffset="' + f(tour * (1 - guide.t)) + '"/>' +
+            '<text class="g-chrono-texte" x="200" y="45" text-anchor="middle">' + Math.round(guide.t * m.chrono) + ' s</text>';
+        }
+        $("guide-svg").innerHTML = svg;
+        $("guide-curseur").value = Math.round(guide.t * 1000);
+        $("guide-phase").textContent = m.phases[guide.t < 0.5 ? 0 : m.phases.length - 1];
+      }
+
+      function boucleGuide(maintenant) {
+        if (guide.dernier !== null && $("guide").offsetParent !== null) {
+          guide.t = (guide.t + (maintenant - guide.dernier) / (guide.mvt.duree || 3200)) % 1;
+          dessinerMouvement();
+        }
+        guide.dernier = maintenant;
+        guide.frame = requestAnimationFrame(boucleGuide);
+      }
+
+      function lectureGuide(oui) {
+        guide.lecture = oui;
+        guide.dernier = null;
+        cancelAnimationFrame(guide.frame);
+        if (oui) guide.frame = requestAnimationFrame(boucleGuide);
+        $("guide-play").textContent = oui ? "❚❚" : "▶";
+        $("guide-play").setAttribute("aria-label", oui ? "Mettre en pause" : "Lancer l’animation");
+      }
+
+      function choisirMouvement(m) {
+        guide.mvt = m;
+        guide.t = guide.lecture ? 0 : 0.55;
+        $("guide-nom").textContent = m.nom;
+        $("guide-muscles").textContent = m.muscles;
+        $("guide-depart").textContent = m.depart;
+        $("guide-mouvement").textContent = m.mouvement;
+        $("guide-eviter").textContent = m.eviter;
+        $("guide-choix").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.id === m.id ? "true" : "false"));
+        dessinerMouvement();
+      }
+
+      MOUVEMENTS.forEach((m) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.dataset.id = m.id;
+        b.textContent = m.nom;
+        b.addEventListener("click", () => choisirMouvement(m));
+        $("guide-choix").appendChild(b);
+      });
+      $("guide-play").addEventListener("click", () => lectureGuide(!guide.lecture));
+      $("guide-curseur").addEventListener("input", (e) => {
+        if (guide.lecture) lectureGuide(false);
+        guide.t = Math.min(0.999, e.target.value / 1000);
+        dessinerMouvement();
+      });
+      lectureGuide(!reduireAnimations);
+      choisirMouvement(MOUVEMENTS[0]);
+
+
+      /* =====================================================
+         6. MON PROGRAMME SUR 12 SEMAINES
+         Le programme recommandé est découpé en 3 blocs de progression,
+         avec une semaine allégée toutes les 4 semaines. Chaque jour donne
+         la séance (ou le repos) et des repas calés sur l'objectif calorique.
+         Le suivi est gardé dans le navigateur (localStorage) : rien n'est envoyé.
+         ===================================================== */
+      const CLE_PLAN = "alimentation-sport-plan-v1";
+      const NOMS_JOURS = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"];
+      // Jours d'entraînement selon le nombre de séances (0 = lundi)
+      const JOURS_SEANCE = { 1: [2], 2: [0, 3], 3: [0, 2, 4], 4: [0, 1, 3, 4], 5: [0, 1, 2, 4, 5], 6: [0, 1, 2, 3, 4, 5] };
+      // Charge d'entraînement relative de chaque semaine (pour le graphique)
+      const CHARGE = [1, 1.08, 1.16, 0.6, 1.2, 1.28, 1.36, 0.65, 1.4, 1.48, 1.56, 0.75];
+
+      function phase(semaine) {
+        if (semaine === 4 || semaine === 8) return { cle: "allege", nom: "Semaine allégée",
+          consigne: "Semaine de récupération : moins de séries et des charges plus légères, pour assimiler le travail des semaines précédentes." };
+        if (semaine === 12) return { cle: "bilan", nom: "Semaine bilan",
+          consigne: "Dernière semaine : volume réduit et test de vos progrès. Comparez avec vos débuts !" };
+        if (semaine <= 3) return { cle: "b1", nom: "Bloc 1 · Adaptation",
+          consigne: "Apprenez les mouvements avec des charges modérées : finissez chaque série en gardant 2 à 3 répétitions en réserve." };
+        if (semaine <= 7) return { cle: "b2", nom: "Bloc 2 · Développement",
+          consigne: "Augmentez un peu les charges (environ 2,5 kg sur les gros mouvements) dès que toutes les répétitions passent." };
+        return { cle: "b3", nom: "Bloc 3 · Intensification",
+          consigne: "Charges plus lourdes, moins de répétitions. Reposez-vous 2 minutes entre les séries des gros mouvements." };
+      }
+
+      // Séries et répétitions selon le type d'exercice et la phase
+      const DOSAGE = {
+        poly:    { b1: "3 séries × 12 répétitions · repos 90 s", allege: "2 séries × 10 · charge réduite de 20 %", b2: "4 séries × 10 · repos 90 s", b3: "4 séries × 6 à 8 · repos 2 min", bilan: "3 séries × 5 · charge de test : notez votre record" },
+        iso:     { b1: "3 séries × 15 · repos 60 s", allege: "2 séries × 12", b2: "3 séries × 12 · repos 60 s", b3: "4 séries × 10 · repos 75 s", bilan: "3 séries × 12" },
+        gainage: { b1: "3 × 30 s", allege: "2 × 30 s", b2: "3 × 45 s", b3: "3 × 60 s", bilan: "1 essai : tenez le plus longtemps possible" }
+      };
+      const FORMAT_CIRCUIT = {
+        b1: "30 s d’effort, 30 s de repos, 3 tours", allege: "30 s d’effort, 30 s de repos, 2 tours", b2: "40 s d’effort, 20 s de repos, 4 tours",
+        b3: "45 s d’effort, 15 s de repos, 4 à 5 tours", bilan: "40 s d’effort, 20 s de repos, 4 tours : comptez vos répétitions et comparez"
+      };
+      const EX = (nom, mvt = null, type = "poly") => ({ nom, mvt, type });
+      const GAINAGE = EX("Gainage (planche)", "planche", "gainage");
+      const CARDIO_FIN = "Puis 20 min de cardio modéré : vélo, rameur ou tapis.";
+
+      // Les séances de chaque programme du catalogue. « cycle » : on enchaîne A, B, A, B… d'une semaine à l'autre.
+      const SEANCES = {
+        recompo: { seances: [
+          { titre: "Musculation A + cardio", type: "muscu", exos: [EX("Squat", "squat"), EX("Développé couché", "couche"), EX("Rowing barre", "rowing"), GAINAGE], fin: CARDIO_FIN },
+          { titre: "Fractionné", type: "fractionne" },
+          { titre: "Musculation B + cardio", type: "muscu", exos: [EX("Soulevé de terre roumain", "souleve"), EX("Développé militaire", "militaire"), EX("Tractions ou tirage vertical", "tractions"), EX("Fentes", "fentes")], fin: CARDIO_FIN },
+          { titre: "Endurance", type: "endurance" }
+        ] },
+        fullbody: { cycle: true, seances: [
+          { titre: "Full body A", type: "muscu", exos: [EX("Squat goblet", "squat"), EX("Développé couché aux haltères", "couche"), EX("Rowing un bras", "rowing"), GAINAGE] },
+          { titre: "Full body B", type: "muscu", exos: [EX("Soulevé de terre roumain aux haltères", "souleve"), EX("Développé militaire aux haltères", "militaire"), EX("Pompes", "pompes"), EX("Fentes", "fentes")] }
+        ] },
+        hautbas: { seances: [
+          { titre: "Haut du corps A", type: "muscu", exos: [EX("Développé couché", "couche"), EX("Rowing barre", "rowing"), EX("Développé militaire", "militaire"), EX("Tractions", "tractions"), EX("Curl biceps", null, "iso"), EX("Extensions triceps", null, "iso")] },
+          { titre: "Bas du corps A", type: "muscu", exos: [EX("Squat", "squat"), EX("Soulevé de terre roumain", "souleve"), EX("Presse à cuisses"), EX("Mollets debout", null, "iso"), GAINAGE] },
+          { titre: "Haut du corps B", type: "muscu", exos: [EX("Développé incliné", "couche"), EX("Tirage horizontal", "rowing"), EX("Élévations latérales", null, "iso"), EX("Dips")] },
+          { titre: "Bas du corps B", type: "muscu", exos: [EX("Soulevé de terre", "souleve"), EX("Fentes bulgares", "fentes"), EX("Leg curl", null, "iso"), EX("Hip thrust")] }
+        ] },
+        ppl: { seances: [
+          { titre: "Push : pousser", type: "muscu", exos: [EX("Développé couché", "couche"), EX("Développé militaire", "militaire"), EX("Écartés aux haltères", null, "iso"), EX("Extensions triceps", null, "iso")] },
+          { titre: "Pull : tirer", type: "muscu", exos: [EX("Tractions", "tractions"), EX("Rowing barre", "rowing"), EX("Face pull", null, "iso"), EX("Curl biceps", null, "iso")] },
+          { titre: "Legs : jambes", type: "muscu", exos: [EX("Squat", "squat"), EX("Soulevé de terre roumain", "souleve"), EX("Presse à cuisses"), EX("Leg curl", null, "iso"), EX("Mollets", null, "iso")] }
+        ] },
+        circuit: { cycle: true, seances: [
+          { titre: "Circuit A", type: "circuit", exos: [EX("Pompes", "pompes"), EX("Squats", "squat"), EX("Fentes alternées", "fentes"), EX("Mountain climbers"), GAINAGE] },
+          { titre: "Circuit B", type: "circuit", exos: [EX("Burpees"), EX("Pont fessier"), EX("Dips sur une chaise"), EX("Jumping jacks"), EX("Gainage latéral", "planche", "gainage")] }
+        ] },
+        endurance: { seances: [
+          { titre: "Endurance fondamentale", type: "endurance" },
+          { titre: "Intervalles", type: "fractionne" },
+          { titre: "Sortie longue", type: "longue" },
+          { titre: "Endurance fondamentale", type: "endurance" }
+        ] },
+        sport: { seances: [
+          { titre: "Votre sport", type: "sport" },
+          { titre: "Renforcement", type: "muscu", exos: [EX("Squats", "squat"), EX("Fentes", "fentes"), EX("Pompes", "pompes"), GAINAGE] },
+          { titre: "Votre sport", type: "sport" },
+          { titre: "Votre sport ou match", type: "sport" }
+        ] },
+        douce: { seances: [
+          { titre: "Marche active", type: "marche" },
+          { titre: "Yoga ou pilates", type: "yoga" },
+          { titre: "Mobilité", type: "mobilite" }
+        ] }
+      };
+
+      // Consigne des séances sans liste d'exercices, qui progresse au fil des semaines
+      function consigneCardio(type, semaine, ph) {
+        const allege = ph.cle === "allege" || ph.cle === "bilan";
+        const minutes = (base, pas, max) => Math.round(Math.min(base + pas * (semaine - 1), max) * (allege ? 0.7 : 1) / 5) * 5;
+        switch (type) {
+          case "endurance": return minutes(30, 3, 60) + " min à allure facile, où vous pouvez parler sans être essoufflé. Débutant : alternez 2 min de course et 1 min de marche.";
+          case "fractionne": {
+            const reps = { b1: 6, allege: 4, b2: 8, b3: 10, bilan: 6 }[ph.cle];
+            const effort = ph.cle === "b3" ? "45 s rapides et 75 s lentes" : "30 s rapides et 90 s lentes";
+            return "10 min d’échauffement, puis " + reps + " fois " + effort + " (course, vélo ou rameur), et 5 min de retour au calme.";
+          }
+          case "longue": return "Sortie longue de " + minutes(40, 5, 90) + " min à allure confortable. Buvez régulièrement.";
+          case "marche": return "Marche active de " + minutes(30, 2, 50) + " min d’un pas soutenu. À partir du bloc 2, ajoutez des côtes ou des escaliers.";
+          case "yoga": return (ph.cle === "b3" ? 40 : 30) + " min de yoga ou de pilates, en cours ou avec une vidéo guidée.";
+          case "mobilite": return "20 min d’étirements et de mobilité des hanches, des épaules et du dos, idéalement le soir.";
+          default: return "Votre sport : entraînement ou match. Échauffez-vous 10 min avant et étirez-vous après.";
+        }
+      }
+
+      // Les séances d'une semaine, placées sur les jours (index 0 = lundi)
+      function semaineDuPlan(plan, semaine) {
+        const def = SEANCES[plan.id];
+        const n = plan.seances;
+        const jours = JOURS_SEANCE[n] || JOURS_SEANCE[3];
+        const liste = jours.map((jour, k) => {
+          const i = def.cycle ? ((semaine - 1) * n + k) % def.seances.length : k % def.seances.length;
+          return [jour, def.seances[i]];
+        });
+        return new Map(liste);
+      }
+
+      /* ---------- Les plats (valeurs pour une portion standard, en grammes) ---------- */
+      const PLAT = (type, nom, ingredients, p, g, l, temps, vege = false) =>
+        ({ type, nom, ingredients, p, g, l, kcal: Math.round(p * 4 + g * 4 + l * 9), temps, vege });
+      const PLATS = [
+        PLAT("pd", "Porridge banane et beurre de cacahuète", "60 g de flocons d’avoine, 250 ml de lait demi-écrémé, ½ banane, 10 g de beurre de cacahuète.", 18, 70, 14, 5, true),
+        PLAT("pd", "Omelette, pain complet et avocat", "3 œufs, 2 tranches de pain complet, ½ avocat, quelques tomates cerises.", 24, 30, 24, 10, true),
+        PLAT("pd", "Skyr, granola et fruits rouges", "200 g de skyr, 40 g de granola peu sucré, 100 g de fruits rouges.", 26, 45, 8, 3, true),
+        PLAT("pd", "Pancakes protéinés à la banane", "2 œufs, 40 g de flocons d’avoine, 1 banane, 100 g de fromage blanc, cannelle.", 28, 55, 12, 15, true),
+        PLAT("pd", "Tartines saumon fumé et fromage frais", "2 tranches de pain complet, 50 g de saumon fumé, 30 g de fromage frais léger, aneth.", 24, 40, 14, 5),
+        PLAT("pd", "Smoothie bowl vert", "150 g de fromage blanc, 1 banane, une poignée d’épinards, 10 g de graines de chia, 20 g de muesli.", 22, 50, 10, 5, true),
+        PLAT("dej", "Bowl poulet, riz complet et brocolis", "150 g de blanc de poulet, 80 g de riz complet (cru), brocolis, sauce yaourt citron.", 45, 70, 12, 20),
+        PLAT("dej", "Saumon, quinoa et légumes rôtis", "130 g de pavé de saumon, 70 g de quinoa (cru), poivrons et courgettes rôtis.", 38, 55, 22, 25),
+        PLAT("dej", "Wrap complet dinde et houmous", "1 grande galette complète, 100 g de dinde, 40 g de houmous, crudités.", 34, 50, 16, 10),
+        PLAT("dej", "Salade de lentilles, feta et œuf", "80 g de lentilles (crues), 30 g de feta, 1 œuf dur, tomates, concombre, vinaigrette légère.", 28, 50, 18, 15, true),
+        PLAT("dej", "Pâtes complètes à la bolognaise", "90 g de pâtes complètes (crues), 120 g de bœuf haché 5 %, sauce tomate maison.", 40, 80, 14, 20),
+        PLAT("dej", "Buddha bowl tofu et patate douce", "120 g de tofu, 150 g de patate douce, 80 g de pois chiches, chou rouge, sauce tahini.", 26, 70, 18, 25, true),
+        PLAT("dej", "Poke bowl thon, edamame et avocat", "120 g de thon, 70 g de riz (cru), 50 g d’edamame, ¼ d’avocat, concombre.", 38, 65, 18, 15),
+        PLAT("dej", "Chili con carne et riz", "120 g de bœuf haché 5 %, 100 g de haricots rouges, 60 g de riz (cru), tomates, épices.", 38, 75, 14, 30),
+        PLAT("din", "Cabillaud, purée de patate douce", "150 g de cabillaud, 200 g de patate douce en purée, haricots verts.", 35, 45, 8, 25),
+        PLAT("din", "Omelette aux légumes et salade", "3 œufs, champignons, épinards, 1 tranche de pain complet, salade verte.", 26, 30, 20, 15, true),
+        PLAT("din", "Curry de poulet coco léger", "130 g de poulet, 60 g de riz basmati (cru), 50 ml de lait de coco léger, légumes.", 38, 60, 16, 25),
+        PLAT("din", "Steak haché, pommes de terre et courgettes", "1 steak haché 5 % (125 g), 200 g de pommes de terre vapeur, courgettes poêlées.", 36, 45, 12, 20),
+        PLAT("din", "Dahl de lentilles corail et épinards", "80 g de lentilles corail (crues), épinards, tomates, 50 g de riz (cru), épices.", 24, 75, 10, 25, true),
+        PLAT("din", "Saumon, boulgour et ratatouille", "120 g de saumon, 60 g de boulgour (cru), ratatouille maison.", 34, 50, 20, 30),
+        PLAT("din", "Tofu sauté aux légumes et nouilles soba", "120 g de tofu, 60 g de nouilles soba, brocolis, carottes, sauce soja et gingembre.", 26, 60, 14, 20, true),
+        PLAT("din", "Velouté de légumes et tartine œuf-avocat", "Velouté maison (courge, carottes), 1 tranche de pain complet, 1 œuf, ¼ d’avocat.", 18, 40, 18, 25, true),
+        PLAT("col", "Fromage blanc et miel", "200 g de fromage blanc 0 %, 10 g de miel.", 16, 18, 0, 2, true),
+        PLAT("col", "Pomme et amandes", "1 pomme, 20 g d’amandes.", 5, 22, 11, 1, true),
+        PLAT("col", "Shake protéiné et banane", "30 g de protéine en poudre, 250 ml d’eau ou de lait végétal, 1 banane.", 26, 30, 3, 2, true),
+        PLAT("col", "Galettes de riz et beurre de cacahuète", "3 galettes de riz, 15 g de beurre de cacahuète.", 8, 22, 9, 2, true),
+        PLAT("col", "Œufs durs et tomates cerises", "2 œufs durs, une poignée de tomates cerises.", 13, 4, 10, 10, true),
+        PLAT("col", "Skyr nature et noix", "150 g de skyr, 15 g de noix.", 18, 8, 10, 2, true),
+        PLAT("col", "Houmous, légumes et pain pita", "50 g de houmous, bâtonnets de carotte et concombre, ½ pain pita complet.", 8, 30, 9, 5, true)
+      ];
+      const TYPES_PLAT = { pd: "Petit-déjeuner", dej: "Déjeuner", din: "Dîner", col: "Collation" };
+      const parType = (t) => PLATS.filter((p) => p.type === t);
+
+      // Objectif en protéines (g/kg), glucides et lipides
+      function macrosCibles(plan) {
+        const gParKg = { perte: 2, maintien: 1.6, prise: 1.8 }[plan.objectif];
+        const partLipides = plan.objectif === "maintien" ? 0.3 : 0.25;
+        const p = Math.round(plan.poids * gParKg);
+        const l = Math.round(plan.kcal * partLipides / 9);
+        const g = Math.max(0, Math.round((plan.kcal - p * 4 - l * 9) / 4));
+        return { p, g, l };
+      }
+
+      // Les repas d'un jour : un plat de chaque type, qui change chaque jour, portions ajustées aux calories
+      function repasDuJour(plan, semaine, jour) {
+        const d = (semaine - 1) * 7 + jour;
+        const choix = [
+          parType("pd")[d % parType("pd").length],
+          parType("dej")[(d * 3) % parType("dej").length],
+          parType("din")[(d * 5 + 3) % parType("din").length],
+          parType("col")[(d * 2) % parType("col").length]
+        ];
+        if (plan.kcal > 2600) choix.push(parType("col")[(d * 2 + 3) % parType("col").length]);
+        const total = choix.reduce((t, p) => t + p.kcal, 0);
+        const facteur = Math.min(2.2, Math.max(0.6, Math.round((plan.kcal / total) * 20) / 20));
+        return { facteur, plats: choix };
+      }
+
+      /* ---------- Sauvegarde dans le navigateur ---------- */
+      let plan = null;
+      const vue = { semaine: 1, jour: 0 };
+      // Sont enregistrés : le programme choisi (par Claude), ses adaptations, la date de début,
+      // les séances faites et l'empreinte du profil utilisé. Les calories, les macros et les
+      // repas découlent toujours de l'étape 1, recalculés à chaque affichage.
+      function lirePlan() {
+        try { plan = JSON.parse(localStorage.getItem(CLE_PLAN)) || null; } catch (e) { plan = null; }
+        if (plan && (!SEANCES[plan.id] || !Array.isArray(plan.faites) || !plan.choix)) plan = null;
+        if (plan) deduirePlan();
+      }
+      function deduirePlan() {
+        const prog = PROGRAMMES.find((p) => p.id === plan.id);
+        const objectif = formProg.elements.objectif.value;
+        const k = etat.calories;
+        const voulu = plan.choix.seances || Number(formProg.elements.seances.value) || prog.seances[0];
+        Object.assign(plan, {
+          nom: prog.nom, duree: prog.duree, objectif,
+          seances: Math.min(prog.seances[1], Math.max(prog.seances[0], voulu)),
+          kcal: k ? (k[objectif] ?? k.maintien) : 2000,
+          avisMedical: !!k && k[objectif] === null, sansCalcul: !k,
+          poids: Number($("poids").value) || 75
+        });
+      }
+      function sauverPlan() {
+        try {
+          if (plan) localStorage.setItem(CLE_PLAN, JSON.stringify({ id: plan.id, debut: plan.debut, faites: plan.faites, choix: plan.choix, empreinte: plan.empreinte }));
+          else localStorage.removeItem(CLE_PLAN);
+        } catch (e) { /* stockage indisponible : le suivi reste valable jusqu'à la fermeture de la page */ }
+      }
+
+      const jourDeSemaine = (date) => (date.getDay() + 6) % 7;
+      const aMinuit = (date) => new Date(date.getFullYear(), date.getMonth(), date.getDate());
+      const dateDebut = () => { const [a, m, j] = plan.debut.split("-").map(Number); return new Date(a, m - 1, j); };
+      const dateDuJour = (semaine, jour) => { const d = dateDebut(); d.setDate(d.getDate() + (semaine - 1) * 7 + jour); return d; };
+      const formatDate = (d, options) => d.toLocaleDateString("fr-FR", options);
+      const pasCommence = () => aMinuit(new Date()) < dateDebut();
+      function semaineActuelle() {
+        const ecart = Math.floor((aMinuit(new Date()) - dateDebut()) / 86400000);
+        return Math.min(12, Math.max(1, Math.floor(ecart / 7) + 1));
+      }
+
+      // Crée le plan à partir du choix de Claude (ou des règles). Une régénération garde
+      // la date de début et les séances déjà faites.
+      function creerPlan(choix) {
+        lirePlan();
+        const garde = plan ? { debut: plan.debut, faites: plan.faites } : null;
+        let debut = garde?.debut;
+        if (!debut) {
+          // Le programme commence le lundi de cette semaine, ou le lundi suivant à partir du jeudi
+          const lundi = aMinuit(new Date());
+          const j = jourDeSemaine(lundi);
+          lundi.setDate(lundi.getDate() + (j >= 3 ? 7 - j : -j));
+          debut = lundi.getFullYear() + "-" + String(lundi.getMonth() + 1).padStart(2, "0") + "-" + String(lundi.getDate()).padStart(2, "0");
+        }
+        plan = { id: choix.id, debut, faites: garde ? garde.faites : [], choix, empreinte: empreinteProfil() };
+        sauverPlan();
+        deduirePlan();
+        if (!garde) {
+          vue.semaine = 1;
+          vue.jour = pasCommence() ? 0 : jourDeSemaine(new Date());
+          afficherPlan.ouvert = true;
+        }
+      }
+
+      // Remplace un exercice selon les adaptations de Claude
+      const normal = (t) => t.toLowerCase().trim();
+      const MOTS_MOUVEMENTS = [[/militaire/i, "militaire"], [/développé/i, "couche"], [/pompe/i, "pompes"], [/fente/i, "fentes"],
+        [/squat/i, "squat"], [/gainage|planche/i, "planche"], [/soulevé/i, "souleve"], [/rowing|tirage horizontal/i, "rowing"],
+        [/traction|tirage vertical/i, "tractions"]];
+      const mouvementDe = (nom) => (MOTS_MOUVEMENTS.find(([re]) => re.test(nom)) || [])[1] || null;
+      function adapterExercice(e) {
+        const a = (plan.choix.adaptations || []).find((x) => normal(x.remplacer) === normal(e.nom));
+        if (!a) return { exo: e };
+        if (!a.par) return { exo: e, retire: true, raison: a.pourquoi };
+        return { exo: { nom: a.par, mvt: mouvementDe(a.par), type: e.type }, remplace: e.nom, raison: a.pourquoi };
+      }
+
+      /* ---------- Affichage ---------- */
+      const NOM_OBJECTIF = { perte: "Perte de poids", maintien: "Forme et maintien", prise: "Prise de masse" };
+      const fait = (semaine, jour) => plan.faites.includes(semaine + "-" + jour);
+      const faitesSemaine = (semaine) => plan.faites.filter((f) => f.startsWith(semaine + "-")).length;
+
+      function barreMacro(nom, classe, valeur, cible) {
+        const pct = Math.min(100, Math.round((valeur / cible) * 100));
+        return '<div class="macro ' + classe + '"><span>' + nom + '</span><i><span style="width:' + pct + '%"></span></i><b>' +
+          entier.format(valeur) + (cible !== valeur ? " / " + entier.format(cible) : "") + " g</b></div>";
+      }
+
+      function afficherPlan() {
+        lirePlan();
+        $("plan-vide").hidden = !!plan;
+        $("plan").hidden = !plan;
+        const k = etat.calories;
+        if (!plan) {
+          $("vide-calcul").textContent = k ? "Dépense de " + kcal(k.maintien) + " par jour : c’est la base de vos repas." : "À compléter : le calcul contient une erreur.";
+          $("vide-programme").textContent = "Remplissez votre profil, puis cliquez sur « Générer mon programme ».";
+          return;
+        }
+        afficherRecap();
+        afficherChoix();
+        const actuelle = semaineActuelle();
+        if (!afficherPlan.ouvert) {
+          vue.semaine = actuelle;
+          vue.jour = pasCommence() ? 0 : jourDeSemaine(new Date());
+          afficherPlan.ouvert = true;
+        }
+        afficherTableau(actuelle);
+        afficherSemaine(actuelle);
+      }
+
+      // Ce qui vient des étapes 1 et 2, et le changement de programme proposé si les réponses ont changé
+      function afficherRecap() {
+        const k = etat.calories;
+        const ligne = (dt, dd) => "<dt>" + dt + "</dt><dd>" + dd + "</dd>";
+        const activite = formCalc.querySelector('input[name="activite"]:checked')?.closest(".choice")?.querySelector(".choice-title")?.textContent || "";
+        $("recap-calcul").innerHTML = k
+          ? ligne("Dépense totale", kcal(k.maintien) + "/j") + ligne("Apport visé", kcal(plan.kcal) + "/j") +
+            ligne("Poids", coef.format(plan.poids).replace(/,0+$/, "") + " kg") + ligne("Activité", activite)
+          : ligne("Calcul", "à corriger : vos repas utilisent 2 000 kcal par défaut");
+        const c = profilLisible();
+        const seances = c.seances + (plan.seances !== Number(formProg.elements.seances.value) ? " (programme : " + plan.seances + ")" : "");
+        $("recap-questionnaire").innerHTML = ligne("Objectif", echapper(c.objectif)) + ligne("Séances par semaine", echapper(seances)) +
+          ligne("Temps par séance", echapper(c.duree)) + ligne("Niveau", echapper(c.niveau)) + ligne("Matériel", echapper(c.materiel)) +
+          ligne("Douleurs signalées", echapper(c.blessures.join(", ") || "aucune"));
+        // Le profil a changé depuis la génération : on propose de régénérer
+        $("plan-change").hidden = plan.empreinte === empreinteProfil();
+      }
+
+      // Le choix de Claude : raisons, adaptations, conseils, alerte (texte inséré sans HTML)
+      function afficherChoix() {
+        const c = plan.choix;
+        const remplir = (id, items) => {
+          $(id).replaceChildren(...items.map((t) => { const li = document.createElement("li"); li.textContent = t; return li; }));
+          $(id).closest(".choix-col").hidden = items.length === 0;
+        };
+        $("choix-source").textContent = c.source === "claude" ? "Choisi et adapté par Claude" : "Choisi par les règles du site";
+        $("choix-titre").textContent = "Pourquoi « " + plan.nom + " »";
+        $("choix-alerte").hidden = !c.alerte;
+        $("choix-alerte").textContent = c.alerte || "";
+        remplir("choix-raisons", c.raisons || []);
+        remplir("choix-adaptations", (c.adaptations || []).map((a) =>
+          (a.par ? a.remplacer + " → " + a.par : a.remplacer + " : retiré") + (a.pourquoi ? ". " + a.pourquoi : "")));
+        remplir("choix-conseils", c.conseils || []);
+        $("choix-note").textContent = c.source === "claude"
+          ? "Généré par Claude" + (c.modele ? " (" + c.modele + ")" : "") + ". Vérifiez-le avant de vous lancer : il ne remplace pas l’avis d’un professionnel."
+          : (c.erreur ? c.erreur + " " : "") + "Le programme a été choisi par les règles du site, sans adaptation à vos blessures.";
+        $("choix-reessayer").hidden = c.source === "claude";
+      }
+
+      // Le bouton de l'étape 2 et l'onglet de l'étape 3 suivent l'existence du programme
+      function majEtape2() {
+        lirePlan();
+        $("generer-texte").textContent = plan ? "Régénérer mon programme avec ce profil" : "Générer mon programme";
+        $("nav-mon-programme").classList.toggle("verrouille", !plan);
+      }
+
+      function afficherTableau(actuelle) {
+        const total = plan.seances * 12;
+        const faites = plan.faites.length;
+        const pct = Math.round((faites / total) * 100);
+        const ph = phase(actuelle);
+        $("dash-bloc").textContent = "Semaine " + actuelle + " sur 12 · " + ph.nom;
+        $("dash-titre").textContent = plan.nom;
+        $("dash-resume").textContent = plan.seances + " séances par semaine · " + NOM_OBJECTIF[plan.objectif] +
+          (pasCommence() ? " · commence le " : " · commencé le ") + formatDate(dateDebut(), { weekday: "long", day: "numeric", month: "long" });
+        const tour = 2 * Math.PI * 50;
+        $("dash-anneau").setAttribute("stroke-dasharray", tour.toFixed(1));
+        $("dash-anneau").setAttribute("stroke-dashoffset", (tour * (1 - faites / total)).toFixed(1));
+        $("dash-pct").textContent = pct + " %";
+
+        $("kpi-semaine").textContent = actuelle + " / 12";
+        $("kpi-semaine-note").textContent = ph.nom;
+        const prevues = semaineDuPlan(plan, actuelle);
+        $("kpi-seances").textContent = faitesSemaine(actuelle) + " / " + prevues.size;
+        const aujourdhui = jourDeSemaine(new Date());
+        const prochaine = [...prevues.keys()].find((j) => j >= aujourdhui && !fait(actuelle, j));
+        const restantes = prevues.size - faitesSemaine(actuelle);
+        $("kpi-seances-note").textContent = pasCommence() ? "Début " + formatDate(dateDebut(), { weekday: "long", day: "numeric", month: "long" })
+          : restantes === 0 ? "Semaine terminée, bravo !"
+          : prochaine !== undefined ? "Prochaine : " + (prochaine === aujourdhui ? "aujourd’hui" : NOMS_JOURS[prochaine].toLowerCase())
+          : restantes + (restantes > 1 ? " séances à rattraper" : " séance à rattraper") + " si vous le pouvez";
+        $("kpi-kcal").textContent = entier.format(plan.kcal) + " kcal";
+        $("kpi-kcal-note").textContent = plan.sansCalcul ? "Valeur par défaut : faites le calcul de dépense"
+          : plan.avisMedical ? "Maintien : demandez conseil avant de réduire" : NOM_OBJECTIF[plan.objectif] + ", par jour";
+        const m = macrosCibles(plan);
+        $("kpi-macros").innerHTML =
+          barreMacro("Protéines", "m-p", m.p, m.p) + barreMacro("Glucides", "m-g", m.g, m.g) + barreMacro("Lipides", "m-l", m.l, m.l);
+
+        // Graphique des 12 semaines
+        const max = Math.max(...CHARGE);
+        $("dash-graphe").innerHTML = CHARGE.map((c, i) => {
+          const s = i + 1;
+          const haut = Math.round((c / max) * 100);
+          const ratio = faitesSemaine(s) / plan.seances;
+          return '<button type="button" data-semaine="' + s + '" class="' + (phase(s).cle === "allege" || s === 12 ? "allege" : "") +
+            '" aria-current="' + (s === vue.semaine) + '" aria-label="Semaine ' + s + " : " + faitesSemaine(s) + " séances faites sur " + plan.seances + '">' +
+            '<span class="col"><span class="prevu" style="height:' + haut + '%"></span><span class="fait" style="height:' + Math.round(haut * Math.min(1, ratio)) + '%"></span></span>' +
+            "<small>S" + s + "</small></button>";
+        }).join("");
+      }
+
+      function afficherSemaine(actuelle) {
+        const s = vue.semaine;
+        const ph = phase(s);
+        $("sem-titre").textContent = "Semaine " + s + (s === actuelle ? " (en cours)" : "") + " · " + ph.nom;
+        $("sem-consigne").textContent = ph.consigne;
+        $("sem-prec").disabled = s === 1;
+        $("sem-suiv").disabled = s === 12;
+        const prevues = semaineDuPlan(plan, s);
+        const aujourdhui = aMinuit(new Date()).getTime();
+        $("jours").innerHTML = NOMS_JOURS.map((nom, j) => {
+          const date = dateDuJour(s, j);
+          const classes = [prevues.has(j) ? "entrainement" : "", fait(s, j) ? "fait" : "", date.getTime() === aujourdhui ? "aujourdhui" : ""].join(" ");
+          return '<button type="button" data-jour="' + j + '" class="' + classes + '" aria-pressed="' + (j === vue.jour) + '">' +
+            "<small>" + nom.slice(0, 3) + "</small><b>" + date.getDate() + '</b><span class="pastille" aria-hidden="true"></span>' +
+            '<span class="sr">' + (prevues.has(j) ? (fait(s, j) ? " séance faite" : " séance prévue") : " repos") + "</span></button>";
+        }).join("");
+        afficherJour(prevues.get(vue.jour) || null);
+      }
+
+      function afficherJour(seance) {
+        const s = vue.semaine, j = vue.jour;
+        const ph = phase(s);
+        const date = dateDuJour(s, j);
+        $("jour-titre").textContent = NOMS_JOURS[j] + " " + formatDate(date, { day: "numeric", month: "long" }) + " · " + (seance ? seance.titre : "Repos");
+        let html = "";
+        const mouvements = [];
+        if (!seance) {
+          const lendemain = semaineDuPlan(plan, s).has(j - 1);
+          html = '<div class="repos"><b>' + (lendemain ? "Récupération" : "Repos actif") + "</b><p>" +
+            (lendemain ? "Laissez vos muscles récupérer : c’est pendant le repos qu’ils progressent. Dormez 7 à 9 heures."
+              : "Une marche de 20 à 30 minutes et 10 minutes de mobilité suffisent. Rien d’intense aujourd’hui.") + "</p></div>";
+        } else {
+          if (seance.exos) {
+            if (seance.type === "circuit") html += '<p class="seance-info"><strong>Format :</strong> ' + FORMAT_CIRCUIT[ph.cle] + ". Enchaînez les exercices sans pause, puis récupérez 1 min 30 entre les tours.</p>";
+            else html += '<p class="seance-info">Environ ' + plan.duree + " min. Échauffez-vous 10 min (cardio léger et quelques séries à vide).</p>";
+            html += '<ol class="exos">' + seance.exos.map((origine) => {
+              const { exo: e, retire, remplace, raison } = adapterExercice(origine);
+              if (retire) {
+                return '<li class="retire"><b>' + echapper(e.nom) + "</b><span>Retiré pour votre santé" + (raison ? " : " + echapper(raison) : "") + "</span></li>";
+              }
+              if (e.mvt && !mouvements.includes(e.mvt)) mouvements.push(e.mvt);
+              const dose = seance.type === "circuit" ? (e.type === "gainage" ? "Gainage statique" : "Le plus de répétitions propres possible") : DOSAGE[e.type][ph.cle];
+              return "<li" + (remplace ? ' class="adapte"' : "") + "><b>" + echapper(e.nom) + "</b><span>" + dose + "</span>" +
+                (remplace ? '<span class="adapte-note">À la place de « ' + echapper(remplace) + " »" + (raison ? " : " + echapper(raison) : "") + "</span>" : "") +
+                (e.mvt ? '<button type="button" class="voir" data-mvt="' + e.mvt + '">▶ Animation</button>' : "") + "</li>";
+            }).join("") + "</ol>";
+            if (seance.fin) html += '<p class="seance-info">' + seance.fin + "</p>";
+          } else {
+            html += '<p class="seance-info">' + consigneCardio(seance.type, s, ph) + "</p>";
+          }
+          html += '<label class="fait-case"><input type="checkbox" id="case-fait"' + (fait(s, j) ? " checked" : "") + "> Séance faite</label>";
+        }
+        $("jour-seance").innerHTML = html;
+        if ($("case-fait")) $("case-fait").addEventListener("change", (e) => basculerFait(e.target.checked));
+
+        // Le guide animé montre les mouvements de la séance
+        $("guide").hidden = mouvements.length === 0;
+        if (mouvements.length) {
+          filtrerGuide(mouvements);
+          choisirMouvement(MOUVEMENTS.find((m) => m.id === mouvements[0]));
+        }
+        afficherRepas(s, j);
+      }
+
+      function afficherRepas(s, j) {
+        const { facteur, plats } = repasDuJour(plan, s, j);
+        const cible = macrosCibles(plan);
+        const tot = { kcal: 0, p: 0, g: 0, l: 0 };
+        const etiquettes = { pd: "Petit-déjeuner", dej: "Déjeuner", din: "Dîner", col: "Collation" };
+        const lignes = plats.map((p) => {
+          const k = (v) => Math.round(v * facteur);
+          tot.kcal += k(p.kcal); tot.p += k(p.p); tot.g += k(p.g); tot.l += k(p.l);
+          return "<li><small>" + etiquettes[p.type] + "</small><b>" + p.nom + "</b><span>" + p.ingredients + "</span>" +
+            "<span>" + entier.format(k(p.kcal)) + " kcal · P " + k(p.p) + " g · G " + k(p.g) + " g · L " + k(p.l) + " g</span></li>";
+        }).join("");
+        $("jour-repas").innerHTML =
+          (facteur !== 1 ? '<p class="seance-info">Portions × ' + coef.format(facteur) + " par rapport aux quantités indiquées, pour atteindre votre objectif.</p>" : "") +
+          '<ul class="repas">' + lignes + "</ul>" +
+          '<div class="repas-total"><p>Total du jour : <strong>' + entier.format(tot.kcal) + " kcal</strong> pour un objectif de " + entier.format(plan.kcal) + " kcal.</p>" +
+          barreMacro("Protéines", "m-p", tot.p, cible.p) + barreMacro("Glucides", "m-g", tot.g, cible.g) + barreMacro("Lipides", "m-l", tot.l, cible.l) +
+          '<p class="note">Valeurs indicatives. Buvez 1,5 à 2 litres d’eau par jour, davantage les jours d’entraînement.</p></div>';
+      }
+
+      function basculerFait(oui) {
+        const cle = vue.semaine + "-" + vue.jour;
+        plan.faites = plan.faites.filter((f) => f !== cle);
+        if (oui) plan.faites.push(cle);
+        sauverPlan();
+        const actuelle = semaineActuelle();
+        afficherTableau(actuelle);
+        $("jours").querySelector('[data-jour="' + vue.jour + '"]').classList.toggle("fait", oui);
+      }
+
+      // Le guide des mouvements montre ceux de la séance du jour
+      function filtrerGuide(ids) {
+        $("guide-choix").querySelectorAll("button").forEach((b) => { b.hidden = !!ids && !ids.includes(b.dataset.id); });
+      }
+
+      // Catalogue de plats
+      const FILTRES_PLATS = [["tous", "Tous"], ["pd", "Petit-déjeuner"], ["dej", "Déjeuner"], ["din", "Dîner"], ["col", "Collation"], ["vege", "Végétarien"]];
+      function afficherPlats(filtre) {
+        $("plats-filtres").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.filtre === filtre ? "true" : "false"));
+        $("plats").innerHTML = PLATS
+          .filter((p) => filtre === "tous" || (filtre === "vege" ? p.vege : p.type === filtre))
+          .map((p) => '<article class="plat"><div class="plat-top"><small>' + TYPES_PLAT[p.type] + (p.vege ? " · végétarien" : "") +
+            "</small><em>" + p.temps + " min</em></div><h3>" + p.nom + "</h3><p>" + p.ingredients + '</p><div class="plat-macros">' +
+            '<span class="kcal">' + p.kcal + ' kcal</span><span class="m-p">P ' + p.p + ' g</span><span class="m-g">G ' + p.g +
+            ' g</span><span class="m-l">L ' + p.l + " g</span></div></article>").join("");
+      }
+      FILTRES_PLATS.forEach(([cle, nom]) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.dataset.filtre = cle;
+        b.textContent = nom;
+        b.addEventListener("click", () => afficherPlats(cle));
+        $("plats-filtres").appendChild(b);
+      });
+      afficherPlats("tous");
+
+      // Interactions
+      $("plan-change-bouton").addEventListener("click", generer);
+      $("choix-reessayer").addEventListener("click", generer);
+
+      // Les réponses des étapes 1 et 2 sont gardées dans ce navigateur
+      const CLE_PROFIL = "alimentation-sport-profil-v1";
+      function sauverProfil() {
+        const d = {};
+        [formCalc, formProg].forEach((f) => [...f.elements].forEach((el) => {
+          if (!el.name) return;
+          const cle = f.id + "." + el.name;
+          if (el.type === "radio") { if (el.checked) d[cle] = el.value; }
+          else if (el.type === "checkbox") { d[cle] = d[cle] || []; if (el.checked) d[cle].push(el.value); }
+          else d[cle] = el.value;
+        }));
+        try { localStorage.setItem(CLE_PROFIL, JSON.stringify(d)); } catch (e) { /* stockage indisponible */ }
+      }
+      function restaurerProfil() {
+        let d = null;
+        try { d = JSON.parse(localStorage.getItem(CLE_PROFIL)); } catch (e) { d = null; }
+        if (!d) return;
+        [formCalc, formProg].forEach((f) => [...f.elements].forEach((el) => {
+          const cle = f.id + "." + el.name;
+          if (!el.name || !(cle in d)) return;
+          if (el.type === "radio") el.checked = el.value === d[cle];
+          else if (el.type === "checkbox") el.checked = d[cle].includes(el.value);
+          else el.value = d[cle];
+        }));
+      }
+      formCalc.addEventListener("input", sauverProfil);
+      formCalc.addEventListener("change", sauverProfil);
+      formProg.addEventListener("change", sauverProfil);
+      $("sem-prec").addEventListener("click", () => { vue.semaine = Math.max(1, vue.semaine - 1); afficherSemaine(semaineActuelle()); afficherTableau(semaineActuelle()); });
+      $("sem-suiv").addEventListener("click", () => { vue.semaine = Math.min(12, vue.semaine + 1); afficherSemaine(semaineActuelle()); afficherTableau(semaineActuelle()); });
+      $("dash-graphe").addEventListener("click", (e) => {
+        const b = e.target.closest("button[data-semaine]");
+        if (!b) return;
+        vue.semaine = Number(b.dataset.semaine);
+        afficherTableau(semaineActuelle());
+        afficherSemaine(semaineActuelle());
+        $("sem-titre").scrollIntoView({ behavior: reduireAnimations ? "auto" : "smooth", block: "start" });
+      });
+      $("jours").addEventListener("click", (e) => {
+        const b = e.target.closest("button[data-jour]");
+        if (!b) return;
+        vue.jour = Number(b.dataset.jour);
+        afficherSemaine(semaineActuelle());
+      });
+      $("jour-seance").addEventListener("click", (e) => {
+        const b = e.target.closest("button[data-mvt]");
+        if (!b) return;
+        choisirMouvement(MOUVEMENTS.find((m) => m.id === b.dataset.mvt));
+        $("guide").scrollIntoView({ behavior: reduireAnimations ? "auto" : "smooth", block: "center" });
+      });
+      $("plan-reset").addEventListener("click", () => {
+        if (!window.confirm("Arrêter ce programme ? Le suivi de vos séances sera effacé.")) return;
+        plan = null;
+        sauverPlan();
+        afficherPlan.ouvert = false;
+        majEtape2();
+        location.hash = "#profil";
+      });
+
+      restaurerProfil();
+      $("contraintes-compteur").textContent = $("contraintes").value.length;
       calculer();
       recommander();
+      majEtape2();
       afficherVue();
     })();
   </script>
