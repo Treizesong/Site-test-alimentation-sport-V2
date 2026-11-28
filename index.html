@@ -587,6 +587,45 @@
     }
     .plat-macros .kcal { --m: var(--energy); }
     .plan-actions { text-align: center; }
+    .etape {
+      display: inline-grid;
+      place-items: center;
+      width: 1.45em;
+      height: 1.45em;
+      margin-right: 0.45em;
+      border-radius: 50%;
+      font-size: 0.78em;
+      font-weight: 750;
+      background: color-mix(in srgb, var(--accent) 16%, var(--surface));
+      color: var(--accent);
+      vertical-align: 0.08em;
+      flex: none;
+    }
+    .tabs a[aria-current="page"] .etape { background: var(--on-accent); color: var(--accent); }
+    .recap-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .recap-bloc { display: grid; gap: 10px; align-content: start; padding: 14px 16px; border-radius: 12px; background: var(--bg); }
+    .recap-bloc h3 { font-size: 1rem; display: flex; align-items: center; }
+    .recap-bloc a { font-weight: 650; font-size: 0.9rem; }
+    .recap-bloc dl { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 14px; font-size: 0.9rem; }
+    .recap-bloc dt { color: var(--muted); }
+    .recap-bloc dd { margin: 0; font-weight: 650; text-align: right; }
+    .plan-change {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid color-mix(in srgb, var(--energy) 45%, var(--line));
+      background: color-mix(in srgb, var(--energy) 8%, var(--surface));
+      font-size: 0.93rem;
+    }
+    .etapes-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; width: 100%; }
+    .etapes-liste li { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 12px; background: var(--bg); }
+    .etapes-liste li > span:nth-child(2) { flex: 1; font-size: 0.92rem; color: var(--muted); }
+    .etapes-liste b { color: var(--ink); display: block; }
+    .etapes-liste a { font-weight: 650; font-size: 0.9rem; }
     #guide-place-plan .guide { padding: 0; border: 0; background: none; border-top: 1px solid var(--line); border-radius: 0; padding-top: 18px; }
     .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
     .lien-bouton { font: inherit; background: none; border: 0; color: var(--muted); text-decoration: underline; cursor: pointer; padding: 4px; }
@@ -921,6 +960,9 @@
       .dash-anneau { max-width: 150px; grid-row: 1; }
       .tabs a { font-size: 0.8rem; padding: 8px 4px; }
       .kpi-macros { grid-column: 1 / -1; }
+      .recap-grid { grid-template-columns: 1fr; }
+      .tabs a { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+      .tabs a .etape { margin-right: 0; }
       .graphe { gap: 3px; }
       .graphe .col { height: 100px; width: 80%; }
       .jours button { padding: 6px 0; }
@@ -937,9 +979,9 @@
     <header class="site-header">
       <a class="brand" href="#calculateur">Alimentation et sport</a>
       <nav class="tabs" aria-label="Pages du site">
-        <a href="#calculateur" id="nav-calculateur">Dépense énergétique</a>
-        <a href="#programme" id="nav-programme">Programme sportif</a>
-        <a href="#mon-programme" id="nav-mon-programme">Mon programme</a>
+        <a href="#calculateur" id="nav-calculateur"><span class="etape">1</span>Dépense énergétique</a>
+        <a href="#programme" id="nav-programme"><span class="etape">2</span>Programme sportif</a>
+        <a href="#mon-programme" id="nav-mon-programme"><span class="etape">3</span>Mon programme</a>
       </nav>
     </header>
 
@@ -1438,8 +1480,12 @@
     <div class="view" id="vue-mon-programme" hidden>
       <section class="panel plan-vide" id="plan-vide">
         <h1>Votre programme sur 12 semaines</h1>
-        <p class="lede">Répondez d’abord au questionnaire : le site choisira le programme qui vous correspond, puis construira vos 12 semaines, jour par jour, avec vos séances et vos repas.</p>
-        <a class="btn btn-large" href="#programme">Trouver mon programme</a>
+        <p class="lede">Votre programme se construit à partir des deux premières étapes : votre dépense énergétique donne vos calories et vos macros, le questionnaire choisit vos séances.</p>
+        <ol class="etapes-liste">
+          <li><span class="etape">1</span><span><b>Dépense énergétique</b> <span id="vide-calcul"></span></span><a href="#calculateur">Vérifier</a></li>
+          <li><span class="etape">2</span><span><b>Programme sportif</b> <span id="vide-programme"></span></span><a href="#programme">Répondre</a></li>
+        </ol>
+        <a class="btn btn-large" href="#programme">Continuer vers l’étape 2</a>
       </section>
 
       <div class="plan" id="plan" hidden>
@@ -1468,6 +1514,30 @@
             <div class="macros" id="kpi-macros"></div>
           </div>
         </div>
+
+        <p class="plan-change" id="plan-change" hidden>
+          <span id="plan-change-texte"></span>
+          <button type="button" class="btn" id="plan-change-bouton">Passer à ce programme</button>
+        </p>
+
+        <section class="panel recap" aria-labelledby="recap-titre">
+          <div class="panel-head">
+            <h2 id="recap-titre">Construit à partir de vos réponses</h2>
+            <p class="hint">Vos séances et vos repas se mettent à jour dès que vous modifiez l’étape 1 ou l’étape 2.</p>
+          </div>
+          <div class="recap-grid">
+            <div class="recap-bloc">
+              <h3><span class="etape">1</span>Votre dépense énergétique</h3>
+              <dl id="recap-calcul"></dl>
+              <a href="#calculateur">Modifier le calcul</a>
+            </div>
+            <div class="recap-bloc">
+              <h3><span class="etape">2</span>Vos réponses au questionnaire</h3>
+              <dl id="recap-questionnaire"></dl>
+              <a href="#programme">Modifier mes réponses</a>
+            </div>
+          </div>
+        </section>
 
         <section class="panel">
           <div class="panel-head">
@@ -1521,7 +1591,7 @@
     <footer>
       <p>Estimations et programmes indicatifs pour un adulte en bonne santé, qui ne remplacent pas l’avis d’un médecin, d’un diététicien ou d’un coach. Non adaptés pendant la grossesse ou l’allaitement. Après une longue pause ou en cas de problème de santé, consultez un médecin avant de reprendre le sport.</p>
       <p>L’apport conseillé pour perdre du poids ne descend jamais sous 1&#8239;500 kcal par jour pour un homme et 1&#8239;200 kcal pour une femme, seuils couramment retenus en l’absence de suivi médical.</p>
-      <p>Les calculs se font dans votre navigateur. Le suivi de votre programme est enregistré uniquement sur cet appareil, jamais sur un serveur.</p>
+      <p>Les calculs se font dans votre navigateur. Vos réponses et le suivi de votre programme sont enregistrés uniquement sur cet appareil, jamais sur un serveur.</p>
     </footer>
   </div>
 
@@ -2067,6 +2137,7 @@
         // Une adaptation affichée ne correspond plus aux nouveaux critères
         etat.programme = p;
         if (!$("ia-resultat").hidden) $("ia-perime").hidden = false;
+        majBoutonCommencer();
       }
 
 
@@ -2633,13 +2704,29 @@
       /* ---------- Sauvegarde dans le navigateur ---------- */
       let plan = null;
       const vue = { semaine: 1, jour: 0 };
+      // Seuls le programme suivi, la date de début et les séances faites sont enregistrés.
+      // Tout le reste (calories, macros, nombre de séances…) découle des étapes 1 et 2.
       function lirePlan() {
         try { plan = JSON.parse(localStorage.getItem(CLE_PLAN)) || null; } catch (e) { plan = null; }
-        if (plan && !SEANCES[plan.id]) plan = null;
+        if (plan && (!SEANCES[plan.id] || !Array.isArray(plan.faites))) plan = null;
+        if (plan) deduirePlan();
+      }
+      function deduirePlan() {
+        const prog = PROGRAMMES.find((p) => p.id === plan.id);
+        const objectif = formProg.elements.objectif.value;
+        const k = etat.calories;
+        const voulu = Number(formProg.elements.seances.value) || prog.seances[0];
+        Object.assign(plan, {
+          nom: prog.nom, duree: prog.duree, objectif,
+          seances: Math.min(prog.seances[1], Math.max(prog.seances[0], voulu)),
+          kcal: k ? (k[objectif] ?? k.maintien) : 2000,
+          avisMedical: !!k && k[objectif] === null, sansCalcul: !k,
+          poids: Number($("poids").value) || 75
+        });
       }
       function sauverPlan() {
         try {
-          if (plan) localStorage.setItem(CLE_PLAN, JSON.stringify(plan));
+          if (plan) localStorage.setItem(CLE_PLAN, JSON.stringify({ id: plan.id, debut: plan.debut, faites: plan.faites }));
           else localStorage.removeItem(CLE_PLAN);
         } catch (e) { /* stockage indisponible : le suivi reste valable jusqu'à la fermeture de la page */ }
       }
@@ -2656,26 +2743,24 @@
       }
 
       function commencerPlan() {
-        const objectif = formProg.elements.objectif.value;
-        const p = etat.programme;
-        const def = p.seances;
-        const voulu = Number(formProg.elements.seances.value) || def[0];
         lirePlan();
-        if (plan && plan.faites.length && !window.confirm("Remplacer votre programme en cours ? Le suivi de vos séances sera effacé.")) return;
-        const k = etat.calories;
-        const kcal = k ? (k[objectif] ?? k.maintien) : 2000;
+        if (plan) {
+          // Programme déjà commencé : on garde la date de début et les séances faites
+          if (plan.id !== etat.programme.id) { plan.id = etat.programme.id; sauverPlan(); }
+          location.hash = "#mon-programme";
+          return;
+        }
         // Le programme commence le lundi de cette semaine, ou le lundi suivant à partir du jeudi
         const lundi = aMinuit(new Date());
         const j = jourDeSemaine(lundi);
         lundi.setDate(lundi.getDate() + (j >= 3 ? 7 - j : -j));
         plan = {
-          id: p.id, nom: p.nom, objectif, seances: Math.min(def[1], Math.max(def[0], voulu)), duree: p.duree,
-          kcal, avisMedical: !!k && k[objectif] === null, sansCalcul: !k,
-          poids: Number($("poids").value) || 75,
+          id: etat.programme.id,
           debut: lundi.getFullYear() + "-" + String(lundi.getMonth() + 1).padStart(2, "0") + "-" + String(lundi.getDate()).padStart(2, "0"),
           faites: []
         };
         sauverPlan();
+        deduirePlan();
         vue.semaine = 1;
         vue.jour = pasCommence() ? 0 : jourDeSemaine(new Date());
         afficherPlan.ouvert = true;
@@ -2697,7 +2782,13 @@
         lirePlan();
         $("plan-vide").hidden = !!plan;
         $("plan").hidden = !plan;
-        if (!plan) return;
+        const k = etat.calories;
+        if (!plan) {
+          $("vide-calcul").textContent = k ? "Dépense de " + kcal(k.maintien) + " par jour : c’est la base de vos repas." : "À compléter : le calcul contient une erreur.";
+          $("vide-programme").textContent = "Programme recommandé pour l’instant : " + etat.programme.nom + ".";
+          return;
+        }
+        afficherRecap();
         const actuelle = semaineActuelle();
         if (!afficherPlan.ouvert) {
           vue.semaine = actuelle;
@@ -2706,6 +2797,36 @@
         }
         afficherTableau(actuelle);
         afficherSemaine(actuelle);
+      }
+
+      // Ce qui vient des étapes 1 et 2, et le changement de programme proposé si les réponses ont changé
+      function afficherRecap() {
+        const k = etat.calories;
+        const ligne = (dt, dd) => "<dt>" + dt + "</dt><dd>" + dd + "</dd>";
+        const activite = formCalc.querySelector('input[name="activite"]:checked')?.closest(".choice")?.querySelector(".choice-title")?.textContent || "";
+        $("recap-calcul").innerHTML = k
+          ? ligne("Dépense totale", kcal(k.maintien) + "/j") + ligne("Apport visé", kcal(plan.kcal) + "/j") +
+            ligne("Poids", coef.format(plan.poids).replace(/,0+$/, "") + " kg") + ligne("Activité", activite)
+          : ligne("Calcul", "à corriger : vos repas utilisent 2 000 kcal par défaut");
+        const c = criteresLisibles();
+        const prog = PROGRAMMES.find((p) => p.id === plan.id);
+        const seances = c.seances + (plan.seances !== Number(formProg.elements.seances.value) ? " (programme : " + plan.seances + ")" : "");
+        $("recap-questionnaire").innerHTML = ligne("Objectif", c.objectif) + ligne("Séances par semaine", seances) +
+          ligne("Temps par séance", c.duree) + ligne("Niveau", c.niveau) + ligne("Matériel", c.materiel);
+        const autre = etat.programme.id !== plan.id;
+        $("plan-change").hidden = !autre;
+        if (autre) {
+          $("plan-change-texte").textContent = "Avec vos réponses actuelles, le programme le plus adapté est « " + etat.programme.nom +
+            " ». Vous suivez « " + prog.nom + " ». Votre suivi est conservé si vous changez.";
+        }
+      }
+
+      // Le bouton de l'étape 2 dit ce qu'il va faire
+      function majBoutonCommencer() {
+        lirePlan();
+        $("reco-commencer").textContent = !plan ? "Commencer ce programme sur 12 semaines"
+          : plan.id === etat.programme.id ? "Voir mon programme (mis à jour avec ces réponses)"
+          : "Passer à ce programme (suivi conservé)";
       }
 
       function afficherTableau(actuelle) {
@@ -2880,6 +3001,41 @@
 
       // Interactions
       $("reco-commencer").addEventListener("click", commencerPlan);
+      $("plan-change-bouton").addEventListener("click", () => {
+        plan.id = etat.programme.id;
+        sauverPlan();
+        afficherPlan();
+        majBoutonCommencer();
+      });
+
+      // Les réponses des étapes 1 et 2 sont gardées dans ce navigateur
+      const CLE_PROFIL = "alimentation-sport-profil-v1";
+      function sauverProfil() {
+        const d = {};
+        [formCalc, formProg].forEach((f) => [...f.elements].forEach((el) => {
+          if (!el.name) return;
+          const cle = f.id + "." + el.name;
+          if (el.type === "radio") { if (el.checked) d[cle] = el.value; }
+          else if (el.type === "checkbox") { d[cle] = d[cle] || []; if (el.checked) d[cle].push(el.value); }
+          else d[cle] = el.value;
+        }));
+        try { localStorage.setItem(CLE_PROFIL, JSON.stringify(d)); } catch (e) { /* stockage indisponible */ }
+      }
+      function restaurerProfil() {
+        let d = null;
+        try { d = JSON.parse(localStorage.getItem(CLE_PROFIL)); } catch (e) { d = null; }
+        if (!d) return;
+        [formCalc, formProg].forEach((f) => [...f.elements].forEach((el) => {
+          const cle = f.id + "." + el.name;
+          if (!el.name || !(cle in d)) return;
+          if (el.type === "radio") el.checked = el.value === d[cle];
+          else if (el.type === "checkbox") el.checked = d[cle].includes(el.value);
+          else el.value = d[cle];
+        }));
+      }
+      formCalc.addEventListener("input", sauverProfil);
+      formCalc.addEventListener("change", sauverProfil);
+      formProg.addEventListener("change", sauverProfil);
       $("sem-prec").addEventListener("click", () => { vue.semaine = Math.max(1, vue.semaine - 1); afficherSemaine(semaineActuelle()); afficherTableau(semaineActuelle()); });
       $("sem-suiv").addEventListener("click", () => { vue.semaine = Math.min(12, vue.semaine + 1); afficherSemaine(semaineActuelle()); afficherTableau(semaineActuelle()); });
       $("dash-graphe").addEventListener("click", (e) => {
@@ -2910,6 +3066,7 @@
         location.hash = "#programme";
       });
 
+      restaurerProfil();
       calculer();
       recommander();
       afficherVue();
