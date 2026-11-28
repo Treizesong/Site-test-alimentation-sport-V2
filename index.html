@@ -1519,7 +1519,7 @@
             r.conseils.forEach((c) => ajoute(ul, "li", "", c));
           }
         } else {
-          ajoute(zone, "p", "ia-texte", data.texte || "Claude n’a pas renvoyé de réponse.");
+          ajoute(zone, "p", "ia-texte", "La réponse de Claude n’a pas pu être affichée. Réessayez dans un instant.");
         }
         ajoute(zone, "p", "note", "Généré par Claude (" + (data.modele || "modèle inconnu") + "). Vérifiez-le avant de vous lancer : il ne remplace pas l’avis d’un professionnel.");
         zone.hidden = false;

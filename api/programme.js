@@ -10,7 +10,7 @@
 const MODELE = process.env.CLAUDE_MODEL || "claude-haiku-5-5"; // le moins cher, suffisant pour un test
 const VERSION_API = "2026-10-21";
 const MAX_CONTRAINTES = 500;   // caractères acceptés dans le champ libre
-const MAX_TOKENS = 1200;       // longueur maximale de la réponse, donc du coût par appel
+const MAX_TOKENS = 3000;       // longueur maximale de la réponse, donc du coût par appel (1200 coupait le JSON en plein milieu)
 
 // Les consignes données à Claude (le « prompt système »)
 const CONSIGNES = `Tu es le coach sportif du site « Alimentation et sport ».
@@ -129,7 +129,18 @@ export default {
       .join("")
       .trim();
 
-    return repondre({ programme: lireProgramme(brut), texte: brut, modele: donnees.model || MODELE });
+    const programme = lireProgramme(brut);
+    if (!programme) {
+      // On n'envoie jamais le JSON brut à la page : il est illisible pour le visiteur.
+      const coupe = donnees.stop_reason === "max_tokens";
+      return repondre({
+        error: coupe
+          ? "La réponse de Claude était trop longue et a été coupée. Réessayez, ou raccourcissez vos contraintes."
+          : "La réponse de Claude n'a pas pu être lue. Réessayez dans un instant."
+      }, 502);
+    }
+
+    return repondre({ programme, modele: donnees.model || MODELE });
   }
 };
 
