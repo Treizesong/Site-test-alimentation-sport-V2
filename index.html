@@ -322,6 +322,100 @@
     }
     .ia-perime { color: var(--energy); font-weight: 600; font-size: 0.88rem; }
     .ia h4 { font-family: var(--font-display); font-size: 0.95rem; margin: 0 0 8px; }
+
+    /* Guide des mouvements */
+    .guide { display: grid; gap: 18px; }
+    .guide-choix { display: flex; flex-wrap: wrap; gap: 8px; }
+    .guide-choix button {
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 99px;
+      padding: 6px 14px;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s, color 0.2s;
+    }
+    .guide-choix button:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+    .guide-choix button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+    .guide-choix button:focus-visible, .guide-play:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .guide-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 24px;
+      align-items: center;
+    }
+    .guide-scene {
+      margin: 0;
+      display: grid;
+      gap: 10px;
+      padding: 14px;
+      border-radius: 16px;
+      background:
+        radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%),
+        var(--bg);
+    }
+    .guide-scene svg { width: 100%; max-height: 340px; display: block; }
+    .guide-ctrl { display: flex; align-items: center; gap: 12px; }
+    .guide-play {
+      flex: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 0;
+      background: var(--accent);
+      color: var(--on-accent);
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .guide-ctrl input { flex: 1; min-width: 0; accent-color: var(--accent); }
+    .guide-phase { flex: none; min-width: 9ch; font-size: 0.85rem; font-weight: 650; color: var(--muted); text-align: right; }
+    .guide-texte { display: grid; gap: 12px; }
+    .guide-texte h3 { font-size: 1.4rem; letter-spacing: -0.01em; }
+    .guide-muscles { font-size: 0.92rem; font-weight: 600; color: var(--muted); }
+    .guide-etapes { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; counter-reset: etape; }
+    .guide-etapes li {
+      counter-increment: etape;
+      position: relative;
+      padding: 10px 12px 10px 44px;
+      border-radius: 10px;
+      background: var(--bg);
+      font-size: 0.93rem;
+    }
+    .guide-etapes li::before {
+      content: counter(etape);
+      position: absolute;
+      left: 12px;
+      top: 10px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--accent);
+      color: var(--on-accent);
+    }
+    .guide-etapes li.eviter { background: color-mix(in srgb, var(--energy) 9%, var(--surface)); }
+    .guide-etapes li.eviter::before { content: "!"; background: var(--energy); color: var(--surface); }
+    .guide-etapes b { display: block; font-size: 0.85rem; }
+    .guide-etapes span { color: var(--muted); }
+    /* Couleurs du personnage animé */
+    .g-sol { stroke: var(--line); stroke-width: 3; stroke-linecap: round; }
+    .g-membre { stroke: var(--accent); stroke-linecap: round; fill: none; }
+    .g-membre.travaille { stroke: var(--energy); }
+    .g-loin { opacity: 0.45; }
+    .g-tete, .g-hanche { fill: var(--accent); }
+    .g-hanche.travaille { fill: var(--energy); }
+    .g-materiel { fill: var(--ink); }
+    .g-barre { stroke: var(--ink); stroke-width: 5; stroke-linecap: round; }
+    .g-trou { fill: var(--bg); }
+    .g-chrono-fond { stroke: var(--line); stroke-width: 5; fill: none; }
+    .g-chrono { stroke: var(--energy); stroke-width: 5; fill: none; stroke-linecap: round; }
+    .g-chrono-texte { fill: var(--ink); font: 700 14px var(--font-display); }
     .ia-texte { white-space: pre-wrap; }
 
     /* Résultats du calculateur */
@@ -623,7 +717,7 @@
     .choice, .pick span, .segmented label { transition: border-color 0.2s, background 0.2s, color 0.2s; }
 
     @media (max-width: 860px) {
-      .layout, .ia-grid { grid-template-columns: 1fr; }
+      .layout, .ia-grid, .guide-grid { grid-template-columns: 1fr; }
       .results { position: static; }
       .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr); }
     }
@@ -1102,6 +1196,35 @@
         </div>
       </section>
 
+      <!-- GUIDE DES MOUVEMENTS : animations dessinées par le script (section 5) -->
+      <section class="panel guide" id="guide" aria-labelledby="guide-titre">
+        <div class="panel-head">
+          <p class="res-label">Guide des mouvements</p>
+          <h2 id="guide-titre">Comment bien faire chaque exercice</h2>
+          <p class="hint">Choisissez un mouvement. L’animation montre l’exécution vue de profil, avec en orange les muscles qui travaillent.</p>
+        </div>
+        <div class="guide-choix" id="guide-choix" role="group" aria-label="Mouvements"></div>
+        <div class="guide-grid">
+          <figure class="guide-scene">
+            <svg id="guide-svg" viewBox="0 -34 240 248" role="img" aria-labelledby="guide-nom"></svg>
+            <figcaption class="guide-ctrl">
+              <button type="button" class="guide-play" id="guide-play" aria-label="Mettre en pause">❚❚</button>
+              <input type="range" id="guide-curseur" min="0" max="1000" value="0" aria-label="Étape du mouvement">
+              <span class="guide-phase" id="guide-phase" aria-live="off"></span>
+            </figcaption>
+          </figure>
+          <div class="guide-texte">
+            <h3 id="guide-nom"></h3>
+            <p class="guide-muscles"><span class="dot dot-bmr"></span><span id="guide-muscles"></span></p>
+            <ol class="guide-etapes">
+              <li><b>Position de départ</b><span id="guide-depart"></span></li>
+              <li><b>Le mouvement</b><span id="guide-mouvement"></span></li>
+              <li class="eviter"><b>À éviter</b><span id="guide-eviter"></span></li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
       <section class="catalogue" aria-labelledby="cat-titre">
         <h2 id="cat-titre">Les autres programmes</h2>
         <p class="note">Classés selon leur compatibilité avec vos critères.</p>
@@ -1136,7 +1259,7 @@
             observateur.unobserve(e.target);
           });
         }, { threshold: 0.08 });
-        document.querySelectorAll(".layout > .panel, .method, .panel.ia, .catalogue, footer")
+        document.querySelectorAll(".layout > .panel, .method, .panel.ia, .panel.guide, .catalogue, footer")
           .forEach((el) => { el.classList.add("reveal"); observateur.observe(el); });
       }
 
@@ -1797,6 +1920,245 @@
       });
 
       window.addEventListener("hashchange", afficherVue);
+
+
+      /* =====================================================
+         5. GUIDE DES MOUVEMENTS
+         Chaque mouvement est décrit par deux positions (a = départ, b = arrivée).
+         Le script passe de l'une à l'autre en boucle. Les genoux et les coudes
+         sont calculés à partir des hanches, des pieds, des épaules et des mains,
+         pour que les membres gardent toujours la même longueur.
+         Repère du dessin : x vers la droite, y vers le bas, sol à y = 200.
+         Angles en degrés : 0 = vers la droite, 90 = vers le haut.
+         ===================================================== */
+      const LONGUEUR = { cuisse: 48, tibia: 46, buste: 58, bras: 34, avantbras: 30 };
+      const vers = (deg, l) => [l * Math.cos(deg * Math.PI / 180), -l * Math.sin(deg * Math.PI / 180)];
+      const plus = (a, b) => [a[0] + b[0], a[1] + b[1]];
+      // Corps tendu en planche, des chevilles aux épaules, incliné de « angle » degrés
+      const gaine = (cheville, angle) => ({ hanche: plus(cheville, vers(angle, LONGUEUR.cuisse + LONGUEUR.tibia)), buste: angle });
+
+      const MOUVEMENTS = [
+        {
+          id: "squat", nom: "Squat", muscles: "Quadriceps, fessiers, ischio-jambiers", travail: ["cuisse", "hanche"],
+          phases: ["Descente", "Remontée"],
+          depart: "Pieds écartés à la largeur des épaules, barre posée sur le haut du dos, regard droit devant.",
+          mouvement: "Descendez en poussant les hanches vers l’arrière, comme pour vous asseoir, jusqu’à avoir les cuisses parallèles au sol. Remontez en poussant dans les talons.",
+          eviter: "Arrondir le dos, décoller les talons ou laisser les genoux rentrer vers l’intérieur.",
+          a: { hanche: [118, 104], buste: 90, cheville: [122, 196], main: null, mainRel: [-10, 6], genou: -1, coude: -1 },
+          b: { hanche: [86, 148], buste: 55, cheville: [122, 196], main: null, mainRel: [-10, 6], genou: -1, coude: -1 },
+          materiel: (s) => disque(plus(s.epaule, [-13, 2]), 16)
+        },
+        {
+          id: "pompes", nom: "Pompes", muscles: "Pectoraux, triceps, épaules, sangle abdominale", travail: ["buste", "bras"],
+          phases: ["Descente", "Poussée"], pied: 280,
+          depart: "Mains au sol un peu plus écartées que les épaules, corps gainé et aligné de la tête aux talons.",
+          mouvement: "Pliez les coudes, à environ 45° du corps, jusqu’à frôler le sol avec la poitrine, puis poussez pour revenir bras tendus. Trop dur ? Posez les genoux au sol.",
+          eviter: "Laisser tomber les hanches ou écarter les coudes à angle droit.",
+          a: { ...gaine([30, 188], 18), cheville: [30, 188], main: [150, 198], genou: -1, coude: 1 },
+          b: { ...gaine([30, 188], 7), cheville: [30, 188], main: [150, 198], genou: -1, coude: 1 }
+        },
+        {
+          id: "couche", nom: "Développé couché", muscles: "Pectoraux, triceps, avant des épaules", travail: ["buste", "bras"],
+          phases: ["Descente", "Poussée"],
+          depart: "Allongé sur le banc, pieds à plat au sol, omoplates serrées, barre tenue bras tendus au-dessus des épaules.",
+          mouvement: "Descendez la barre lentement jusqu’au bas de la poitrine, puis poussez-la pour revenir bras tendus.",
+          eviter: "Faire rebondir la barre sur la poitrine ou décoller les fesses du banc. Pour les charges lourdes, faites-vous assurer.",
+          a: { hanche: [118, 142], buste: 180, cheville: [166, 196], main: [62, 80], genou: -1, coude: 1 },
+          b: { hanche: [118, 142], buste: 180, cheville: [166, 196], main: [66, 126], genou: -1, coude: 1 },
+          decor: '<rect class="g-materiel" x="30" y="154" width="120" height="9" rx="3"/><rect class="g-materiel" x="40" y="163" width="7" height="37"/><rect class="g-materiel" x="133" y="163" width="7" height="37"/>',
+          materiel: (s) => disque(s.main, 18)
+        },
+        {
+          id: "souleve", nom: "Soulevé de terre", muscles: "Fessiers, ischio-jambiers, bas du dos, avant-bras", travail: ["hanche", "cuisse", "buste"],
+          phases: ["Montée", "Descente"],
+          depart: "Barre au-dessus du milieu des pieds, hanches plus hautes que les genoux, dos plat, bras tendus.",
+          mouvement: "Poussez le sol avec les jambes et redressez les hanches en gardant la barre collée aux jambes, jusqu’à être debout. Redescendez en contrôlant.",
+          eviter: "Arrondir le bas du dos ou tirer la barre avec les bras.",
+          a: { hanche: [90, 152], buste: 38, cheville: [114, 196], main: [124, 180], genou: -1, coude: 1 },
+          b: { hanche: [112, 104], buste: 90, cheville: [114, 196], main: [114, 108], genou: -1, coude: 1 },
+          materiel: (s) => disque(s.main, 18)
+        },
+        {
+          id: "rowing", nom: "Rowing barre", muscles: "Dos (grand dorsal, trapèzes), biceps, arrière des épaules", travail: ["buste", "bras"],
+          phases: ["Tirage", "Retour"],
+          depart: "Buste penché vers l’avant, dos plat, genoux légèrement fléchis, barre tenue bras tendus.",
+          mouvement: "Tirez la barre vers le bas du ventre en serrant les omoplates, puis redescendez lentement.",
+          eviter: "Redresser le buste pour tricher ou arrondir le dos.",
+          a: { hanche: [96, 110], buste: 32, cheville: [116, 196], main: [142, 142], genou: -1, coude: 1 },
+          b: { hanche: [96, 110], buste: 32, cheville: [116, 196], main: [120, 106], genou: -1, coude: 1 },
+          materiel: (s) => disque(s.main, 16)
+        },
+        {
+          id: "fentes", nom: "Fentes", muscles: "Quadriceps, fessiers, équilibre", travail: ["cuisse", "hanche"],
+          phases: ["Descente", "Remontée"], pied2: 330,
+          depart: "Debout, un grand pas en avant, mains sur les hanches, buste droit.",
+          mouvement: "Descendez à la verticale jusqu’à ce que le genou arrière frôle le sol, puis remontez en poussant sur la jambe avant.",
+          eviter: "Pencher le buste vers l’avant ou laisser le genou avant rentrer vers l’intérieur.",
+          a: { hanche: [108, 112], buste: 90, cheville: [146, 196], cheville2: [70, 192], main: null, mainRel: [8, 54], genou: -1, coude: 1 },
+          b: { hanche: [108, 150], buste: 90, cheville: [146, 196], cheville2: [70, 192], main: null, mainRel: [8, 54], genou: -1, coude: 1 }
+        },
+        {
+          id: "militaire", nom: "Développé militaire", muscles: "Épaules, triceps, haut du dos", travail: ["bras"],
+          phases: ["Poussée", "Descente"],
+          depart: "Debout, barre posée devant les clavicules, fessiers et abdos contractés.",
+          mouvement: "Poussez la barre au-dessus de la tête jusqu’à tendre les bras, puis redescendez-la sous le menton.",
+          eviter: "Cambrer le bas du dos pour pousser plus lourd.",
+          a: { hanche: [120, 104], buste: 90, cheville: [122, 196], main: [130, 48], genou: -1, coude: 1 },
+          b: { hanche: [120, 104], buste: 90, cheville: [122, 196], main: [122, -16], genou: -1, coude: 1 },
+          materiel: (s) => disque(s.main, 16)
+        },
+        {
+          id: "tractions", nom: "Tractions", muscles: "Grand dorsal, biceps, avant-bras", travail: ["buste", "bras", "avantbras"],
+          phases: ["Montée", "Descente"], sansSol: true,
+          depart: "Suspendu à la barre, mains un peu plus écartées que les épaules, paumes vers l’avant, bras tendus.",
+          mouvement: "Tirez en abaissant les coudes jusqu’à passer le menton au-dessus de la barre, puis redescendez en contrôlant. Trop dur ? Aidez-vous d’un élastique.",
+          eviter: "Se balancer ou ne faire que la moitié du mouvement.",
+          a: { hanche: [124, 112], buste: 90, cheville: [102, 184], main: [134, -10], genou: 1, coude: 1 },
+          b: { hanche: [122, 60], buste: 90, cheville: [100, 132], main: [134, -10], genou: 1, coude: 1 },
+          decor: '<line class="g-barre" x1="60" y1="-12" x2="190" y2="-12"/><line class="g-barre" x1="62" y1="-12" x2="62" y2="-34"/><line class="g-barre" x1="188" y1="-12" x2="188" y2="-34"/>'
+        },
+        {
+          id: "planche", nom: "Gainage (planche)", muscles: "Sangle abdominale, fessiers, épaules", travail: ["buste", "hanche"],
+          phases: ["Tenez la position"], pied: 280, duree: 6000, chrono: 30,
+          depart: "Avant-bras au sol, coudes sous les épaules, en appui sur la pointe des pieds.",
+          mouvement: "Gardez le corps aligné de la tête aux talons et respirez calmement. Tenez 20 à 45 secondes.",
+          eviter: "Laisser tomber les hanches ou lever les fesses vers le plafond.",
+          a: { ...gaine([30, 186], 9.85), cheville: [30, 186], main: [208, 194], genou: -1, coude: 1 },
+          b: { ...gaine([30, 186], 9.85), cheville: [30, 186], main: [208, 194], genou: -1, coude: 1 }
+        }
+      ];
+
+      function disque(c, r) {
+        return '<circle class="g-materiel" cx="' + c[0] + '" cy="' + c[1] + '" r="' + r + '"/>' +
+          '<circle class="g-trou" cx="' + c[0] + '" cy="' + c[1] + '" r="' + (r * 0.28) + '"/>';
+      }
+
+      // Place l'articulation du milieu (genou, coude) entre a et la cible b
+      function articulation(a, b, l1, l2, sens) {
+        const base = Math.atan2(b[1] - a[1], b[0] - a[0]);
+        const d = Math.max(1, Math.min(Math.hypot(b[0] - a[0], b[1] - a[1]), l1 + l2 - 0.01));
+        const ang = Math.acos(Math.max(-1, Math.min(1, (l1 * l1 + d * d - l2 * l2) / (2 * l1 * d))));
+        return {
+          milieu: [a[0] + l1 * Math.cos(base + sens * ang), a[1] + l1 * Math.sin(base + sens * ang)],
+          bout: [a[0] + d * Math.cos(base), a[1] + d * Math.sin(base)]
+        };
+      }
+
+      // Mélange deux positions : t = 0 donne a, t = 1 donne b
+      function melange(a, b, t) {
+        const r = {};
+        Object.keys(a).forEach((k) => {
+          if (typeof a[k] === "number") r[k] = a[k] + (b[k] - a[k]) * t;
+          else if (Array.isArray(a[k])) r[k] = a[k].map((v, i) => v + (b[k][i] - v) * t);
+          else r[k] = a[k];
+        });
+        return r;
+      }
+
+      function squelette(p) {
+        const epaule = plus(p.hanche, vers(p.buste, LONGUEUR.buste));
+        const cible = p.main || plus(epaule, p.mainRel);
+        const bras = articulation(epaule, cible, LONGUEUR.bras, LONGUEUR.avantbras, p.coude);
+        const bras2 = articulation(epaule, plus(cible, [-6, 0]), LONGUEUR.bras, LONGUEUR.avantbras, p.coude);
+        const jambe = articulation(p.hanche, p.cheville, LONGUEUR.cuisse, LONGUEUR.tibia, p.genou);
+        const jambe2 = articulation(p.hanche, p.cheville2 || plus(p.cheville, [-6, 0]), LONGUEUR.cuisse, LONGUEUR.tibia, p.genou);
+        return {
+          hanche: p.hanche, epaule, tete: plus(epaule, vers(p.buste, 20)),
+          coude: bras.milieu, main: bras.bout, coude2: bras2.milieu, main2: bras2.bout,
+          genou: jambe.milieu, cheville: jambe.bout, genou2: jambe2.milieu, cheville2: jambe2.bout
+        };
+      }
+
+      // Courbe du mouvement : pause, aller, pause, retour (douce aux extrémités)
+      function progression(t) {
+        const doux = (x) => 0.5 - 0.5 * Math.cos(Math.PI * x);
+        if (t < 0.1) return 0;
+        if (t < 0.5) return doux((t - 0.1) / 0.4);
+        if (t < 0.6) return 1;
+        return 1 - doux((t - 0.6) / 0.4);
+      }
+
+      const guide = { mvt: MOUVEMENTS[0], t: reduireAnimations ? 0.55 : 0, lecture: false, dernier: null, frame: 0 };
+
+      function dessinerMouvement() {
+        const m = guide.mvt;
+        const s = squelette(melange(m.a, m.b, progression(guide.t)));
+        const actif = (nom) => (m.travail.includes(nom) ? " travaille" : "");
+        const f = (n) => n.toFixed(1);
+        const trait = (a, b, epaisseur, nom, loin) =>
+          '<line class="g-membre' + actif(nom) + (loin ? " g-loin" : "") + '" stroke-width="' + epaisseur +
+          '" x1="' + f(a[0]) + '" y1="' + f(a[1]) + '" x2="' + f(b[0]) + '" y2="' + f(b[1]) + '"/>';
+        const pied = (c, angle, loin) => trait(c, plus(c, vers(angle, 13)), 8, "pied", loin);
+        let svg = m.sansSol ? "" : '<line class="g-sol" x1="8" y1="203" x2="232" y2="203"/>';
+        svg += m.decor || "";
+        // Membres du côté éloigné, en transparence
+        svg += trait(s.hanche, s.genou2, 16, "cuisse", true) + trait(s.genou2, s.cheville2, 13, "tibia", true) + pied(s.cheville2, m.pied2 ?? m.pied ?? 0, true);
+        svg += trait(s.epaule, s.coude2, 12, "bras", true) + trait(s.coude2, s.main2, 10, "avantbras", true);
+        // Corps et membres du côté visible
+        svg += trait(s.hanche, s.epaule, 24, "buste");
+        svg += '<circle class="g-hanche' + actif("hanche") + '" cx="' + f(s.hanche[0]) + '" cy="' + f(s.hanche[1]) + '" r="12"/>';
+        svg += '<circle class="g-tete" cx="' + f(s.tete[0]) + '" cy="' + f(s.tete[1]) + '" r="12"/>';
+        svg += trait(s.hanche, s.genou, 17, "cuisse") + trait(s.genou, s.cheville, 14, "tibia") + pied(s.cheville, m.pied ?? 0);
+        svg += trait(s.epaule, s.coude, 13, "bras") + trait(s.coude, s.main, 11, "avantbras");
+        if (m.materiel) svg += m.materiel(s);
+        if (m.chrono) {
+          const tour = 2 * Math.PI * 18;
+          svg += '<circle class="g-chrono-fond" cx="200" cy="40" r="18"/>' +
+            '<circle class="g-chrono" cx="200" cy="40" r="18" transform="rotate(-90 200 40)" stroke-dasharray="' + f(tour) +
+            '" stroke-dashoffset="' + f(tour * (1 - guide.t)) + '"/>' +
+            '<text class="g-chrono-texte" x="200" y="45" text-anchor="middle">' + Math.round(guide.t * m.chrono) + ' s</text>';
+        }
+        $("guide-svg").innerHTML = svg;
+        $("guide-curseur").value = Math.round(guide.t * 1000);
+        $("guide-phase").textContent = m.phases[guide.t < 0.5 ? 0 : m.phases.length - 1];
+      }
+
+      function boucleGuide(maintenant) {
+        if (guide.dernier !== null && !$("vue-programme").hidden) {
+          guide.t = (guide.t + (maintenant - guide.dernier) / (guide.mvt.duree || 3200)) % 1;
+          dessinerMouvement();
+        }
+        guide.dernier = maintenant;
+        guide.frame = requestAnimationFrame(boucleGuide);
+      }
+
+      function lectureGuide(oui) {
+        guide.lecture = oui;
+        guide.dernier = null;
+        cancelAnimationFrame(guide.frame);
+        if (oui) guide.frame = requestAnimationFrame(boucleGuide);
+        $("guide-play").textContent = oui ? "❚❚" : "▶";
+        $("guide-play").setAttribute("aria-label", oui ? "Mettre en pause" : "Lancer l’animation");
+      }
+
+      function choisirMouvement(m) {
+        guide.mvt = m;
+        guide.t = guide.lecture ? 0 : 0.55;
+        $("guide-nom").textContent = m.nom;
+        $("guide-muscles").textContent = m.muscles;
+        $("guide-depart").textContent = m.depart;
+        $("guide-mouvement").textContent = m.mouvement;
+        $("guide-eviter").textContent = m.eviter;
+        $("guide-choix").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.id === m.id ? "true" : "false"));
+        dessinerMouvement();
+      }
+
+      MOUVEMENTS.forEach((m) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.dataset.id = m.id;
+        b.textContent = m.nom;
+        b.addEventListener("click", () => choisirMouvement(m));
+        $("guide-choix").appendChild(b);
+      });
+      $("guide-play").addEventListener("click", () => lectureGuide(!guide.lecture));
+      $("guide-curseur").addEventListener("input", (e) => {
+        if (guide.lecture) lectureGuide(false);
+        guide.t = Math.min(0.999, e.target.value / 1000);
+        dessinerMouvement();
+      });
+      lectureGuide(!reduireAnimations);
+      choisirMouvement(MOUVEMENTS[0]);
 
       calculer();
       recommander();
