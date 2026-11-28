@@ -1000,7 +1000,7 @@
       <a class="brand" href="#calculateur">Alimentation et sport</a>
       <nav class="tabs" aria-label="Pages du site">
         <a href="#calculateur" id="nav-calculateur"><span class="etape">1</span>Dépense énergétique</a>
-        <a href="#programme" id="nav-programme"><span class="etape">2</span>Programme sportif</a>
+        <a href="#profil" id="nav-profil"><span class="etape">2</span>Votre profil</a>
         <a href="#mon-programme" id="nav-mon-programme"><span class="etape">3</span>Mon programme</a>
       </nav>
     </header>
@@ -1206,26 +1206,27 @@
         <p class="note">P&nbsp;: poids en kg. T&nbsp;: taille en cm. A&nbsp;: âge en années.</p>
       </section>
 
-      <a class="cta-final" href="#programme">
+      <a class="cta-final" href="#profil">
         <span class="etape">2</span>
-        <span><small>Étape suivante</small><b>Trouvez le programme sportif adapté à votre objectif</b></span>
+        <span><small>Étape suivante</small><b>Parlez-nous de vous : objectifs, quotidien, santé</b></span>
         <span class="fleche" aria-hidden="true">→</span>
       </a>
     </div>
 
     <!-- =====================================================
-         PAGE 2 : PROGRAMME SPORTIF
+         PAGE 2 : VOTRE PROFIL
          ===================================================== -->
-    <div class="view" id="vue-programme" hidden>
+    <div class="view" id="vue-profil" hidden>
       <section class="hero">
         <div class="intro">
-          <h1>Trouvez votre programme sportif</h1>
-          <p class="lede">Répondez à quelques questions. Le site compare vos réponses aux programmes disponibles et vous propose celui qui vous correspond le mieux.</p>
+          <h1>Parlez-nous de vous</h1>
+          <p class="lede">Vos objectifs, votre quotidien, votre passé sportif, ce que vous aimez et vos éventuelles blessures. Claude s’en sert pour choisir et adapter votre programme, que vous découvrirez à l’étape 3.</p>
           <ul class="hero-tags">
-            <li>Musculation</li>
-            <li>Cardio</li>
-            <li>Poids du corps</li>
-            <li>Adapté par Claude</li>
+            <li>Objectifs</li>
+            <li>Mode de vie</li>
+            <li>Passé sportif</li>
+            <li>Santé</li>
+            <li>Choix par Claude</li>
           </ul>
         </div>
         <!-- Illustration : barre olympique, kettlebell et disque de 20 kg -->
@@ -1261,13 +1262,9 @@
         </div>
       </section>
 
-      <div class="layout">
-        <form class="panel form" id="criteres" novalidate>
-          <div class="panel-head">
-            <h2>Vos critères</h2>
-            <p class="hint">Réponses d’exemple pré-remplies&nbsp;: modifiez-les, la recommandation se met à jour aussitôt.</p>
-          </div>
-
+      <form class="profil" id="criteres" novalidate>
+        <section class="panel form profil-bloc">
+          <div class="panel-head"><h2><span class="etape">A</span>Vos objectifs</h2></div>
           <fieldset>
             <legend>Objectif principal</legend>
             <div class="choices">
@@ -1285,7 +1282,6 @@
               </label>
             </div>
           </fieldset>
-
           <fieldset>
             <legend>Envie de prendre du muscle</legend>
             <div class="segmented">
@@ -1297,21 +1293,38 @@
               <label for="muscle-2">Oui, beaucoup</label>
             </div>
           </fieldset>
+          <div class="field">
+            <label for="objectif-detail">Un objectif précis&nbsp;? <span class="hint">(facultatif)</span></label>
+            <input class="texte" id="objectif-detail" name="objectifDetail" maxlength="150" placeholder="Ex. : courir 10 km, perdre 8 kg avant l’été, faire 10 tractions">
+          </div>
+        </section>
 
+        <section class="panel form profil-bloc">
+          <div class="panel-head"><h2><span class="etape">B</span>Votre quotidien</h2></div>
           <fieldset>
-            <legend>Activités que vous aimez <span class="hint">(plusieurs choix possibles)</span></legend>
-            <div class="picks">
-              <label class="pick"><input type="checkbox" name="pref" id="pref-muscu" value="muscu" checked><span>Musculation</span></label>
-              <label class="pick"><input type="checkbox" name="pref" id="pref-course" value="course" checked><span>Course à pied</span></label>
-              <label class="pick"><input type="checkbox" name="pref" id="pref-velo" value="velo"><span>Vélo ou natation</span></label>
-              <label class="pick"><input type="checkbox" name="pref" id="pref-collectif" value="collectif"><span>Sports collectifs ou de raquette</span></label>
-              <label class="pick"><input type="checkbox" name="pref" id="pref-pdc" value="pdc"><span>Poids du corps</span></label>
-              <label class="pick"><input type="checkbox" name="pref" id="pref-douce" value="douce"><span>Yoga, pilates, marche</span></label>
+            <legend>Votre métier</legend>
+            <div class="segmented">
+              <input type="radio" name="metier" id="metier-assis" value="assis" checked>
+              <label for="metier-assis">Plutôt assis</label>
+              <input type="radio" name="metier" id="metier-debout" value="debout">
+              <label for="metier-debout">Debout, en mouvement</label>
+              <input type="radio" name="metier" id="metier-physique" value="physique">
+              <label for="metier-physique">Physique</label>
             </div>
           </fieldset>
-
           <fieldset>
-            <legend>Séances par semaine</legend>
+            <legend>Votre sommeil</legend>
+            <div class="segmented">
+              <input type="radio" name="sommeil" id="sommeil-court" value="court">
+              <label for="sommeil-court">Moins de 6 h</label>
+              <input type="radio" name="sommeil" id="sommeil-moyen" value="moyen" checked>
+              <label for="sommeil-moyen">6 à 7 h</label>
+              <input type="radio" name="sommeil" id="sommeil-long" value="long">
+              <label for="sommeil-long">7 h et plus</label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Séances possibles par semaine</legend>
             <div class="segmented">
               <input type="radio" name="seances" id="seances-2" value="2">
               <label for="seances-2">2</label>
@@ -1323,7 +1336,6 @@
               <label for="seances-5">5 et plus</label>
             </div>
           </fieldset>
-
           <fieldset>
             <legend>Temps disponible par séance</legend>
             <div class="segmented">
@@ -1337,7 +1349,19 @@
               <label for="duree-75">1 h 15 et plus</label>
             </div>
           </fieldset>
+          <fieldset>
+            <legend>Quand pouvez-vous vous entraîner&nbsp;? <span class="hint">(plusieurs choix possibles)</span></legend>
+            <div class="picks">
+              <label class="pick"><input type="checkbox" name="moments" value="Le matin"><span>Le matin</span></label>
+              <label class="pick"><input type="checkbox" name="moments" value="Le midi"><span>Le midi</span></label>
+              <label class="pick"><input type="checkbox" name="moments" value="Le soir" checked><span>Le soir</span></label>
+              <label class="pick"><input type="checkbox" name="moments" value="Le week-end"><span>Le week-end</span></label>
+            </div>
+          </fieldset>
+        </section>
 
+        <section class="panel form profil-bloc">
+          <div class="panel-head"><h2><span class="etape">C</span>Votre passé sportif</h2></div>
           <fieldset>
             <legend>Votre niveau</legend>
             <div class="segmented">
@@ -1349,9 +1373,36 @@
               <label for="niveau-confirme">Confirmé</label>
             </div>
           </fieldset>
-
           <fieldset>
-            <legend>Équipement</legend>
+            <legend>Aujourd’hui</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="reprise" value="actif"><span><span class="choice-title">Je m’entraîne déjà régulièrement</span></span></label>
+              <label class="choice"><input type="radio" name="reprise" value="court" checked><span><span class="choice-title">J’ai arrêté il y a moins de 6 mois</span></span></label>
+              <label class="choice"><input type="radio" name="reprise" value="moyen"><span><span class="choice-title">J’ai arrêté depuis 6 mois à 2 ans</span></span></label>
+              <label class="choice"><input type="radio" name="reprise" value="long"><span><span class="choice-title">Plus de 2 ans, ou je n’ai jamais fait de sport</span></span></label>
+            </div>
+          </fieldset>
+          <div class="field">
+            <label for="passe-detail">Sports pratiqués avant <span class="hint">(facultatif)</span></label>
+            <input class="texte" id="passe-detail" name="passeDetail" maxlength="200" placeholder="Ex. : 5 ans de foot en club, un peu de musculation à 20 ans">
+          </div>
+        </section>
+
+        <section class="panel form profil-bloc">
+          <div class="panel-head"><h2><span class="etape">D</span>Ce que vous aimez</h2></div>
+          <fieldset>
+            <legend>Activités que vous aimez <span class="hint">(plusieurs choix possibles)</span></legend>
+            <div class="picks">
+              <label class="pick"><input type="checkbox" name="pref" id="pref-muscu" value="muscu" checked><span>Musculation</span></label>
+              <label class="pick"><input type="checkbox" name="pref" id="pref-course" value="course" checked><span>Course à pied</span></label>
+              <label class="pick"><input type="checkbox" name="pref" id="pref-velo" value="velo"><span>Vélo ou natation</span></label>
+              <label class="pick"><input type="checkbox" name="pref" id="pref-collectif" value="collectif"><span>Sports collectifs ou de raquette</span></label>
+              <label class="pick"><input type="checkbox" name="pref" id="pref-pdc" value="pdc"><span>Poids du corps</span></label>
+              <label class="pick"><input type="checkbox" name="pref" id="pref-douce" value="douce"><span>Yoga, pilates, marche</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Matériel disponible</legend>
             <div class="choices">
               <label class="choice">
                 <input type="radio" name="materiel" id="materiel-salle" value="salle" checked>
@@ -1367,93 +1418,47 @@
               </label>
             </div>
           </fieldset>
-        </form>
-
-        <section class="panel results" id="reco" aria-labelledby="reco-titre" aria-live="polite">
-          <div class="reco-head">
-            <p class="res-label">Programme recommandé</p>
-            <span class="match" id="reco-score"></span>
-          </div>
-          <h2 class="reco-nom" id="reco-titre"></h2>
-          <p class="reco-resume" id="reco-resume"></p>
-          <ul class="facts" id="reco-faits"></ul>
-          <div id="reco-raisons-bloc">
-            <h3>Pourquoi ce programme</h3>
-            <ul class="checks" id="reco-raisons"></ul>
-          </div>
-          <div id="reco-limites-bloc">
-            <h3>Points d’attention</h3>
-            <ul class="warns" id="reco-limites"></ul>
-          </div>
-          <div>
-            <h3>Votre semaine type</h3>
-            <ol class="semaine" id="reco-semaine"></ol>
-          </div>
-          <div class="nutri" id="reco-nutri"></div>
-          <button type="button" class="btn btn-large" id="reco-commencer">Commencer ce programme sur 12 semaines</button>
-          <p class="hint">Séances jour par jour, repas adaptés à vos calories et suivi de votre progression.</p>
         </section>
+
+        <section class="panel form profil-bloc">
+          <div class="panel-head"><h2><span class="etape">E</span>Votre santé</h2></div>
+          <fieldset>
+            <legend>Douleurs ou blessures, actuelles ou passées <span class="hint">(laissez vide si aucune)</span></legend>
+            <div class="picks">
+              <label class="pick"><input type="checkbox" name="blessures" value="Genoux"><span>Genoux</span></label>
+              <label class="pick"><input type="checkbox" name="blessures" value="Bas du dos"><span>Bas du dos</span></label>
+              <label class="pick"><input type="checkbox" name="blessures" value="Nuque"><span>Nuque</span></label>
+              <label class="pick"><input type="checkbox" name="blessures" value="Épaules"><span>Épaules</span></label>
+              <label class="pick"><input type="checkbox" name="blessures" value="Coudes, poignets"><span>Coudes, poignets</span></label>
+              <label class="pick"><input type="checkbox" name="blessures" value="Hanches"><span>Hanches</span></label>
+              <label class="pick"><input type="checkbox" name="blessures" value="Chevilles"><span>Chevilles</span></label>
+            </div>
+          </fieldset>
+          <div class="field">
+            <label for="sante-detail">Précisions <span class="hint">(facultatif)</span></label>
+            <textarea id="sante-detail" name="santeDetail" maxlength="300" rows="3" placeholder="Ex. : entorse de la cheville l’an dernier, opération du genou en 2022, asthme"></textarea>
+          </div>
+        </section>
+
+        <section class="panel form profil-bloc">
+          <div class="panel-head"><h2><span class="etape">F</span>Autres contraintes</h2></div>
+          <div class="field">
+            <label for="contraintes">Ce que Claude doit savoir <span class="hint">(facultatif)</span></label>
+            <textarea id="contraintes" name="contraintes" maxlength="500" rows="5" placeholder="Ex. : horaires décalés, enfants le mercredi, déplacements fréquents, je fais déjà du vélo le dimanche"></textarea>
+            <p class="hint"><span id="contraintes-compteur">0</span>/500 caractères.</p>
+          </div>
+        </section>
+      </form>
+
+      <div class="generer">
+        <button type="button" class="cta-final" id="generer">
+          <span class="etape">3</span>
+          <span><small>Étape suivante</small><b id="generer-texte">Générer mon programme</b></span>
+          <span class="fleche" aria-hidden="true">→</span>
+        </button>
+        <p class="generer-statut" id="generer-statut" role="status"></p>
+        <p class="hint">Vos réponses à cette étape sont envoyées à Claude (Anthropic), qui choisit votre programme parmi ceux du site et l’adapte à votre profil. Votre âge, votre poids et votre taille ne sont pas transmis.</p>
       </div>
-
-      <!-- ADAPTATION PAR CLAUDE : la page envoie la demande à /api/programme (fonction serveur Vercel) -->
-      <section class="panel ia" id="ia" aria-labelledby="ia-titre-section">
-        <div class="ia-grid">
-          <div class="ia-saisie">
-            <div class="panel-head">
-              <p class="res-label">Avec l’API Claude</p>
-              <h2 id="ia-titre-section">Adaptez ce programme à vos contraintes</h2>
-              <p class="hint">Décrivez ce que le questionnaire ne couvre pas&nbsp;: une douleur, des horaires, un sport que vous pratiquez déjà. Claude ajuste le programme recommandé ci-dessus.</p>
-            </div>
-            <div class="field">
-              <label for="ia-contraintes">Vos contraintes</label>
-              <textarea id="ia-contraintes" maxlength="500" rows="4" placeholder="Ex. : genou fragile, pas plus de 40 minutes le matin, je fais déjà du vélo le dimanche"></textarea>
-              <p class="hint"><span id="ia-compteur">0</span>/500 caractères. Ce texte et vos réponses au questionnaire sont envoyés à Claude (Anthropic) pour générer la réponse. Votre âge et votre poids ne sont pas transmis.</p>
-            </div>
-            <button type="button" class="btn" id="ia-bouton">Adapter mon programme</button>
-            <p class="ia-statut" id="ia-statut" role="status"></p>
-          </div>
-          <div class="ia-sortie" aria-live="polite">
-            <p class="ia-perime" id="ia-perime" hidden>Vos critères ont changé depuis cette adaptation&nbsp;: relancez-la.</p>
-            <div class="ia-vide" id="ia-vide">La réponse de Claude s’affichera ici.</div>
-            <div class="ia-resultat" id="ia-resultat" hidden></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- GUIDE DES MOUVEMENTS : animations dessinées par le script (section 5) -->
-      <section class="panel guide" id="guide" aria-labelledby="guide-titre">
-        <div class="panel-head">
-          <p class="res-label">Guide des mouvements</p>
-          <h2 id="guide-titre">Comment bien faire chaque exercice</h2>
-          <p class="hint">Choisissez un mouvement. L’animation montre l’exécution vue de profil, avec en orange les muscles qui travaillent.</p>
-        </div>
-        <div class="guide-choix" id="guide-choix" role="group" aria-label="Mouvements"></div>
-        <div class="guide-grid">
-          <figure class="guide-scene">
-            <svg id="guide-svg" viewBox="0 -34 240 248" role="img" aria-labelledby="guide-nom"></svg>
-            <figcaption class="guide-ctrl">
-              <button type="button" class="guide-play" id="guide-play" aria-label="Mettre en pause">❚❚</button>
-              <input type="range" id="guide-curseur" min="0" max="1000" value="0" aria-label="Étape du mouvement">
-              <span class="guide-phase" id="guide-phase" aria-live="off"></span>
-            </figcaption>
-          </figure>
-          <div class="guide-texte">
-            <h3 id="guide-nom"></h3>
-            <p class="guide-muscles"><span class="dot dot-bmr"></span><span id="guide-muscles"></span></p>
-            <ol class="guide-etapes">
-              <li><b>Position de départ</b><span id="guide-depart"></span></li>
-              <li><b>Le mouvement</b><span id="guide-mouvement"></span></li>
-              <li class="eviter"><b>À éviter</b><span id="guide-eviter"></span></li>
-            </ol>
-          </div>
-        </div>
-      </section>
-
-      <section class="catalogue" aria-labelledby="cat-titre">
-        <h2 id="cat-titre">Les autres programmes</h2>
-        <p class="note">Classés selon leur compatibilité avec vos critères.</p>
-        <div class="cards" id="autres"></div>
-      </section>
     </div>
 
     <!-- =====================================================
@@ -1466,9 +1471,9 @@
         <p class="lede">Votre programme se construit à partir des deux premières étapes : votre dépense énergétique donne vos calories et vos macros, le questionnaire choisit vos séances.</p>
         <ol class="etapes-liste">
           <li><span class="etape">1</span><span><b>Dépense énergétique</b> <span id="vide-calcul"></span></span><a href="#calculateur">Vérifier</a></li>
-          <li><span class="etape">2</span><span><b>Programme sportif</b> <span id="vide-programme"></span></span><a href="#programme">Répondre</a></li>
+          <li><span class="etape">2</span><span><b>Programme sportif</b> <span id="vide-programme"></span></span><a href="#profil">Répondre</a></li>
         </ol>
-        <a class="btn btn-large" href="#programme">Continuer vers l’étape 2</a>
+        <a class="btn btn-large" href="#profil">Continuer vers l’étape 2</a>
       </section>
 
       <div class="plan" id="plan" hidden>
@@ -1517,7 +1522,7 @@
             <div class="recap-bloc">
               <h3><span class="etape">2</span>Vos réponses au questionnaire</h3>
               <dl id="recap-questionnaire"></dl>
-              <a href="#programme">Modifier mes réponses</a>
+              <a href="#profil">Modifier mes réponses</a>
             </div>
           </div>
         </section>
@@ -1552,7 +1557,36 @@
               <div id="jour-repas"></div>
             </div>
           </div>
-          <div id="guide-place-plan"></div>
+          <div id="guide-place-plan">
+          <!-- GUIDE DES MOUVEMENTS : animations dessinées par le script (section 5) -->
+          <section class="panel guide" id="guide" aria-labelledby="guide-titre">
+            <div class="panel-head">
+              <p class="res-label">Guide des mouvements</p>
+              <h2 id="guide-titre">Comment bien faire chaque exercice</h2>
+              <p class="hint">Choisissez un mouvement. L’animation montre l’exécution vue de profil, avec en orange les muscles qui travaillent.</p>
+            </div>
+            <div class="guide-choix" id="guide-choix" role="group" aria-label="Mouvements"></div>
+            <div class="guide-grid">
+              <figure class="guide-scene">
+                <svg id="guide-svg" viewBox="0 -34 240 248" role="img" aria-labelledby="guide-nom"></svg>
+                <figcaption class="guide-ctrl">
+                  <button type="button" class="guide-play" id="guide-play" aria-label="Mettre en pause">❚❚</button>
+                  <input type="range" id="guide-curseur" min="0" max="1000" value="0" aria-label="Étape du mouvement">
+                  <span class="guide-phase" id="guide-phase" aria-live="off"></span>
+                </figcaption>
+              </figure>
+              <div class="guide-texte">
+                <h3 id="guide-nom"></h3>
+                <p class="guide-muscles"><span class="dot dot-bmr"></span><span id="guide-muscles"></span></p>
+                <ol class="guide-etapes">
+                  <li><b>Position de départ</b><span id="guide-depart"></span></li>
+                  <li><b>Le mouvement</b><span id="guide-mouvement"></span></li>
+                  <li class="eviter"><b>À éviter</b><span id="guide-eviter"></span></li>
+                </ol>
+              </div>
+            </div>
+          </section>
+          </div>
         </section>
 
         <!-- Catalogue de plats -->
@@ -1788,7 +1822,7 @@
 
 
       /* =====================================================
-         3. PAGE 2 : PROGRAMME SPORTIF
+         3. PAGE 2 : VOTRE PROFIL
          ===================================================== */
       const OBJECTIFS = {
         perte: "la perte de poids",
